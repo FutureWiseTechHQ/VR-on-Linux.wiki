@@ -1,6 +1,6 @@
 ## How to Add and Pin a Window in-game using Quest 3, ALVR, and WayVR
 
-By default for other headsets and using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here.
+By default when using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here.
 
 A better and more stable way to add and pin a window is to use **WayVR**. However, it has major limitations because it really prefers WiVRn and Monado’s OpenXR runtime.
 
