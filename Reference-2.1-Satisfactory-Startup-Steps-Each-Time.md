@@ -26,5 +26,8 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/52
 Et voila.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [UEVR Game Tutorial 2 GTA San Andreas Definitive Edition](UEVR-Game-Tutorial-2-GTA-San-Andreas-Definitive-Edition)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
