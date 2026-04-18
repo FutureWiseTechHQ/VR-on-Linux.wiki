@@ -1,6 +1,6 @@
-### Reference 1.2 – Best-quality ALVR and SteamVR settings
+## Reference 1.2 – Best-quality ALVR and SteamVR settings
 
-## 1. On the Presets page
+### 1. On the Presets page
 
 - Resolution preset: **Medium**
 - Refresh rate: **72 Hz**
@@ -8,7 +8,7 @@
 - Foveation preset: **Light**
 - Codec: **H.264**
 
-## 2. On the Video page
+### 2. On the Video page
 
 - Passthrough: **Off**
 - Bitrate mode: **Constant**
@@ -28,7 +28,7 @@
 - Client-side post-processing: **Off**
 - Upscaling: **Off**
 
-### Encoder config
+#### Encoder config
 
 - Leave Quality preset on **Quality**
 - Enable VBAQ/CAQ: **Off**
@@ -40,17 +40,17 @@
 - Encoding gamma: leave at default of **1**
 - Leave the rest as-is
 
-### Resolution scale notes
+#### Resolution scale notes
 
 - Want a sharper image: try **1.1 to 1.2**
 - Getting stutter: drop to **0.9**
 
-## 3. On the Connection page
+### 3. On the Connection page
 
 - Client discovery: **ON**
 - Wired client autolaunch: **ON**
 
-## 4. On the Extra page
+### 4. On the Extra page
 
 - Open and close SteamVR with dashboard: **ON**
 
