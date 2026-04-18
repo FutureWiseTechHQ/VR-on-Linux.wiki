@@ -187,7 +187,12 @@ Navigate to `Satisfactory → Right-click → Properties → Compatibility`, for
 Run:
 
 ```bash
-SteamAppId=526870 SteamGameId=526870 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" "$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run "$HOME/VRonMint/SatisfactoryVR/windowsdesktop-runtime-6.0.25-win-x64.exe"
+SteamAppId=526870 \
+SteamGameId=526870 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" \
+"$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run \
+"$HOME/VRonMint/SatisfactoryVR/windowsdesktop-runtime-6.0.25-win-x64.exe"
 ```
 
 It may throw some warnings, but it’s been successful if the Microsoft installer window comes up. Click **Install**, let it install, then click **Close**.
