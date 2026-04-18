@@ -1,4 +1,4 @@
-### UEVR Game Tutorial 2 – GTA San Andreas Definitive Edition
+### UEVR Game Tutorial 2 - GTA San Andreas Definitive Edition
 
 Represents a typical UEVR game that only needs UEVR injection and no additional mods.
 
@@ -149,6 +149,6 @@ That should be more than sufficient to get the principle of using UEVR on Linux 
 ---
 ## *Navigation*
 
-Next Page: [UEVR Game Tutorial 3 Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
+Next Page: [UEVR Game Tutorial 3 - Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
