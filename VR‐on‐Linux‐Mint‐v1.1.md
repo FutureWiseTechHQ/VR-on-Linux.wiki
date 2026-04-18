@@ -1,14 +1,10 @@
 # How to get SteamVR working on Linux
-..including..
+## including standard UEVR games, Satisfactory with Dortamur’s mod, and Resident Evil games with REFramework
 
-- standard UEVR games, 
-- Satisfactory with Dortamur’s mod, and 
-- Resident Evil games with REFramework.
-
-**For Quest 3 + Linux Mint 22.3 + Nvidia 5080**  
-**Wireless and cabled**  
+## **--For Quest 3 + Linux Mint 22.3 + Nvidia 5080--**  
+**--Wireless and cabled--**  
 by **FutureOnVR**  
-v1.1 – First viable public release version (finalised 16 April 2026)
+*v1.1 – First viable public release version (finalised 16 April 2026)*
 
 ## Contents
 
