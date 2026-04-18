@@ -101,5 +101,8 @@ Only then was I able to see the REFramework menu by pointing my right controller
 Now you can close the bindings overlay, load into a game, and open this menu at any time to adjust settings.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Conclusion](Conclusion)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
