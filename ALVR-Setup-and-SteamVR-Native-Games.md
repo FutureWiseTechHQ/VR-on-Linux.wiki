@@ -1,4 +1,4 @@
-# ALVR Setup and SteamVR Native Games
+> Note: The numbering system continues on from the Mint installation page, onwards, and is kept in this Wiki to replicate the original PDF Guide.
 
 ## 7. Install ALVR on Quest 3 from the in-headset store
 
