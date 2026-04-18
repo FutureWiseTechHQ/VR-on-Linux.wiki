@@ -1,4 +1,4 @@
-# UEVR Game Tutorial 1 – Satisfactory with Dortamur’s mod
+# UEVR Game Tutorial 1 - Satisfactory with Dortamur’s mod
 
 ## Step 0: Install Satisfactory on Steam
 
@@ -255,6 +255,6 @@ Once stable, **experiment with switching in-game graphics settings back to Direc
 ---
 ## *Navigation*
 
-Next Page: [Reference 2.1 Satisfactory Startup Steps Each Time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
+Next Page: [Reference 2.1 - Satisfactory Startup Steps Each Time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
