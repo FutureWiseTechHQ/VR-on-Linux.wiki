@@ -9,4 +9,5 @@ My sincere appreciation to:
 
 You can find them all on Twitch.
 
-### [Click Here to Go Back To Contents Page](VR-on-Linux-Mint-v1.1)
+### Page Navigation:
+[Click Here to Go Back To Contents Page](VR-on-Linux-Mint-v1.1)
