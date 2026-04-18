@@ -11,6 +11,8 @@
 
 ## Contents
 
+## Part 1
+
 - [Acknowledgements](Acknowledgements)
 - [Linux Mint Installation, Setup, and Configuration](Linux-Mint-Installation-Setup-and-Configuration)
 - [ALVR Setup and SteamVR Native Games](ALVR-Setup-and-SteamVR-Native-Games)
