@@ -76,7 +76,10 @@ Try it out and find what gives you the best visual experience.
 # How To Try Different Proton / Proton-GE versions:
 
 You could also try modifying which version of Proton is used in the command to launch UEVRInjector.exe 
-One source to get an idea of which proton versions others have successfully used to get the game running, at least flatscreen on their (different distros of) Linux systems is <https://www.protondb.com/>
+One source to get an idea of which proton versions others have successfully used to get the game running, at least flatscreen on their (different distros of) Linux systems is:
+
+<https://www.protondb.com/>
+
 ..where you can search for the game to get an idea of the consensus of the most commonly used proton/proton-GE version used.
 
 The reliable way to ensure things work as expected when switch proton versions for a game is (for example with Proton 9.0):
