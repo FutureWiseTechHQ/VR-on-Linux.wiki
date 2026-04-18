@@ -19,7 +19,12 @@ For example, with **Proton 9.0**:
 ### Example: install .NET 6.x with Proton 9.0
 
 ```bash
-SteamAppId=1547000 SteamGameId=1547000 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" "$HOME/.steam/debian-installation/steamapps/common/Proton 9.0 (Beta)/proton" run "$HOME/VRonMint/windowsdesktop-runtime-6.0.25-win-x64.exe"
+SteamAppId=1547000 \
+SteamGameId=1547000 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" \
+"$HOME/.steam/debian-installation/steamapps/common/Proton 9.0 (Beta)/proton" run \
+"$HOME/VRonMint/windowsdesktop-runtime-6.0.25-win-x64.exe"
 ```
 
 Adapt the command to fit your chosen Proton version.
@@ -35,7 +40,12 @@ Inside that folder will be the main executable called simply `proton`.
 For me, Proton 9.0 (Beta) was installed on my second NVMe drive, so my injector command became:
 
 ```bash
-SteamAppId=1547000 SteamGameId=1547000 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" "/mnt/1TBnvme/SteamLibrary/steamapps/common/Proton 9.0 (Beta)/proton" run "$HOME/VRonMint/uevrNightly01127/UEVRInjector.exe"
+SteamAppId=1547000 \
+SteamGameId=1547000 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" \
+"/mnt/1TBnvme/SteamLibrary/steamapps/common/Proton 9.0 (Beta)/proton" run \
+"$HOME/VRonMint/uevrNightly01127/UEVRInjector.exe"
 ```
 
 If GTA is launched by Steam with Proton 9.0, but you inject with Experimental, you are mixing runtimes. Sometimes that still works, but it is not the clean setup and can absolutely be a source of weird detection or injection issues.
@@ -49,7 +59,8 @@ A similar principle applies to the Microsoft .NET 6.x runtime. It might still wo
 A later example in the guide uses a GE-Proton path such as:
 
 ```bash
-"$HOME/steam/steam/compatbilitytools.d/GE_Proton10-34/proton" run "$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
+"$HOME/steam/steam/compatbilitytools.d/GE_Proton10-34/proton" run \
+"$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
 ```
 
 Use your actual install path and version.
