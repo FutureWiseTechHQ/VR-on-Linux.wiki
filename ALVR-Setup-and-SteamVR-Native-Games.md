@@ -116,6 +116,6 @@ First, as an initial setup, start SteamVR once to establish initial files, then 
 ---
 ## *Navigation*
 
-Next Page: [Reference 1.0 Connect to SteamVR over Wireless ALVR](Reference-1.0-Connect-to-SteamVR-over-Wireless-ALVR)
+Next Page: [Reference 1.0 - Wireless ALVR Startup Steps, each time](Reference-1.0-Wireless-ALVR-Startup-Steps-Each-Time)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
