@@ -11,4 +11,4 @@ You can find them all on Twitch.
 
 ---
 ### *Navigation*
-[← Back to Contents page](VR-on-Linux-Mint-v1.1)
+[← Back to Contents page](VR‐on‐Linux‐Mint‐v1.1)
