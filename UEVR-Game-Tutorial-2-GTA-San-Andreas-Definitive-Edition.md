@@ -73,7 +73,7 @@ With default graphics settings, everything looked a little shiny in a weird way.
 
 Try it out and find what gives you the best visual experience.
 
-# How To Try Different Proton versions, including Proton-GE:
+# How To Try Different Proton / Proton-GE versions:
 
 You could also try modifying which version of Proton is used in the command to launch UEVRInjector.exe 
 One source to get an idea of which proton versions others have successfully used to get the game running, at least flatscreen on their (different distros of) Linux systems is <https://www.protondb.com/>
