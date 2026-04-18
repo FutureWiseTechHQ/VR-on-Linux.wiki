@@ -13,6 +13,6 @@ First, let’s test UEVR on a game that not only requires it, but an extra mod a
 ---
 ## *Navigation*
 
-Next Page: [UEVR Game Tutorial 1: Satisfactory with Dortamurs Mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
+Next Page: [UEVR Game Tutorial 1 - Satisfactory with Dortamurs Mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
