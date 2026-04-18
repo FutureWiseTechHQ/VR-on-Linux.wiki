@@ -10,7 +10,7 @@ If pairing, video, or controls act bizarrely:
 
 ## 13. If wireless graphics quality still looks significantly worse than PCVR with Quest 3 on Windows, use ALVR cabled
 
-> But **try** applying ALVR and SteamVR settings from [Reference 1.2 Best quality ALVR and SteamVR Settings] first!
+> But **try** applying ALVR and SteamVR settings from [Reference 1.2 Best quality ALVR and SteamVR Settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings) first!
 
 ALVR has a wired USB mode. USB 2.0 works, but 3.0+ is better.
 
