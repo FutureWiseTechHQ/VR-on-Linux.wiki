@@ -12,5 +12,8 @@ My sincere appreciation to:
 You can find them all on Twitch.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Linux Mint Installation Setup and Configuration](Linux-Mint-Installation-Setup-and-Configuration)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
