@@ -248,9 +248,9 @@ Also ensure SteamVR resolution is set to roughly **150–250%**, and Satisfactor
 
 Enjoy.
 
-## Note
+## Tenth
 
-Once stable, experiment with switching in-game graphics settings back to DirectX 12. DipiVR says he got a lot better performance using DX12 in Satisfactory.
+Once stable, **experiment with switching in-game graphics settings back to DirectX 12**. DipiVR says he got a lot **better performance** using DX12 in Satisfactory.
 
 ---
 ### *Navigation*
