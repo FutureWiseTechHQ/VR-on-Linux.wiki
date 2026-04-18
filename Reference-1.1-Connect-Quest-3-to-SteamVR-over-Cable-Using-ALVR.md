@@ -13,5 +13,8 @@ This will launch SteamVR in the headset. Otherwise do it using the ALVR Dashboar
 If it crashes, simply return to the ALVR Dashboard on Linux and click **Launch SteamVR**.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Reference 1.2 Best quality ALVR and SteamVR Settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
