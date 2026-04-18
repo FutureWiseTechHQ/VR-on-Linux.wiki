@@ -10,5 +10,5 @@ My sincere appreciation to:
 You can find them all on Twitch.
 
 ---
-### Page Navigation
+### *Navigation*
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
