@@ -1,4 +1,4 @@
-## Reference 1.2 – Best-quality ALVR and SteamVR settings
+## Reference 1.2 - Best-quality ALVR and SteamVR settings
 
 ### 1. On the Presets page
 
