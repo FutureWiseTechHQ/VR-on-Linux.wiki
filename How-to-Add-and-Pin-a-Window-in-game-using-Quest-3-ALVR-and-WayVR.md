@@ -94,6 +94,6 @@ For example, a thin and tall Twitch-style chat window is **not** possible withou
 ---
 ## *Navigation*
 
-Next Page: PART 2: [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
+Next Page: [PART 2: UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
