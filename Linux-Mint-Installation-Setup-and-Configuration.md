@@ -1,7 +1,3 @@
-# Linux Mint Installation, Setup, and Configuration
-
-
-
 ## 1. Prepare the install USB
 
 > Note: If you want to keep Windows, either move it to a slower drive, or have another NVMe drive available to install Linux to.
