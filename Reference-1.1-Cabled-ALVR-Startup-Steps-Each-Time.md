@@ -1,4 +1,4 @@
-### Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR
+### Reference 1.1 – Reference 1.1 Cabled ALVR Startup Steps, Each Time
 
 1. Make sure Quest 3 and PC are on the same network, even if the PC connects via Ethernet.
 2. Open the ALVR app on Quest 3. Wi-Fi needs to be on for this, even if you’ll use the cable.
