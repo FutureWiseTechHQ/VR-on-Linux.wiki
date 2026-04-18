@@ -29,7 +29,12 @@ unzip ~/VRonMint/uevrNightly01127.zip -d ~/VRonMint/uevrNightly01127/
 Now install .NET 6.x into GTA SA’s compat folder:
 
 ```bash
-SteamAppId=1547000 SteamGameId=1547000 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" "$HOME/.steam/debian-installation/steamapps/common/Proton - Experimental/proton" run "$HOME/VRonMint/windowsdesktop-runtime-6.0.25-win-x64.exe"
+SteamAppId=1547000 \
+SteamGameId=1547000 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" \
+"$HOME/.steam/debian-installation/steamapps/common/Proton - Experimental/proton" run \
+"$HOME/VRonMint/windowsdesktop-runtime-6.0.25-win-x64.exe"
 ```
 
 The Microsoft Windows Desktop Runtime installer will come up. Click **Install**. Once it’s done, click **Close**.
@@ -45,7 +50,12 @@ On very first launch, you’ll have to look at the desktop to complete setup, su
 Now alt-tab to the Terminal on Linux and run:
 
 ```bash
-SteamAppId=1547000 SteamGameId=1547000 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" "$HOME/.steam/debian-installation/steamapps/common/Proton - Experimental/proton" run "$HOME/VRonMint/uevrNightly01127/UEVRInjector.exe"
+SteamAppId=1547000 \
+SteamGameId=1547000 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/1547000" \
+"$HOME/.steam/debian-installation/steamapps/common/Proton - Experimental/proton" run \
+"$HOME/VRonMint/uevrNightly01127/UEVRInjector.exe"
 ```
 
 In UEVR:
