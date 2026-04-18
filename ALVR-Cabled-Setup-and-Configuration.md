@@ -16,7 +16,7 @@ ALVR has a wired USB mode. USB 2.0 works, but 3.0+ is better.
 
 Cabled ALVR supports a higher bandwidth than wireless, and is said to be the more stable and robust cabled solution compared to an alternative Quest-3-to-Linux-PC solution called WiVRn.
 
-> Note: WiVRn isn’t included in v1.1 of this guide due to the warnings reported with Nvidia GPUs and the time it would take to implement it here.
+> Note: WiVRn isn’t included in v1.1 of this guide due to the warnings reported with Nvidia GPUs and the time it would have taken to test it. But I will give it a shot and if it works, I'll include it in a future version of this guide.
 
 ## Preparation steps
 
