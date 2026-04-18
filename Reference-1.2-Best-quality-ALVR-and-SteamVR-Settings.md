@@ -65,5 +65,8 @@ Why? Because it makes a night-and-day difference to how crisp the visuals look i
 Adjust as necessary for different games. You can do this on a per-game basis for SteamVR native games, but must adjust the global value for flatscreen-modded-to-VR games.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Why ALVR and not WiVRn](Why-ALVR-and-not-WiVRn)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
