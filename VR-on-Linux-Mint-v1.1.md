@@ -7,7 +7,7 @@
 
 *by FutureOnVR*
 
-*v1.1 – First viable public release version (finalised 16 April 2026)*
+*v1.1 Revision 1 - Updated on this Wiki **ONLY** Saturday 18th April 2026*
 
 ## Contents
 
