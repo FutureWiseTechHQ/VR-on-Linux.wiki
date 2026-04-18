@@ -84,8 +84,6 @@ So your ideal setup is:
 - PC → Ethernet to router
 - Quest 3 → Wi-Fi 6/6E to same router
 
-That gives you the best chance of matching or beating your old Mint result.
-
 ## 11. How to play SteamVR-native games on Quest 3
 
 > Note: This is using the default public version of SteamVR at the time of writing.
