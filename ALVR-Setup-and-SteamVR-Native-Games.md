@@ -34,7 +34,7 @@ Click **Next** until you get to the Firewall page. Click **Add firewall rules**.
 
 Keep clicking next until you reach the ALVR Dashboard screen which has a prompt to start SteamVR, and lists things like Wired Connection, New Wireless Devices, and Trusted Wireless Devices.
 
-### Make ALVR into a real app
+## Make ALVR into a real app
 
 Open Terminal and enter:
 
