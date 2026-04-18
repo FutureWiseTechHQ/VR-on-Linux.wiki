@@ -116,5 +116,8 @@ On later launch attempts, if SteamVR launches and crashes, make sure you’ve qu
 First, as an initial setup, start SteamVR once to establish initial files, then quit it.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Reference 1.0 Connect to SteamVR over Wireless ALVR](Reference-1.0-Connect-to-SteamVR-over-Wireless-ALVR)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
