@@ -32,16 +32,3 @@
 - [UEVR Game Tutorial 3 – Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
 - [Conclusion](Conclusion)
 
-## License
-
-© 2026 FutureOnVR
-
-This guide is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
-
-## How to share this guide
-
-You are welcome to copy, share, and adapt this guide under the terms of the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
-
-Please credit **FutureOnVR** as the original author, link back to the original source where possible, and clearly indicate if you made any changes.
-
-If you adapt this guide, you must share your version under the same license: **CC BY-SA 4.0**.
