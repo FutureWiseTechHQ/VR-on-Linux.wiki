@@ -7,7 +7,7 @@
 **After completing part 2**, you now have the tools to play any of the modern Resident Evil games supported by PrayDog’s REFramework mods at <https://github.com/praydog/REFramework>
 
 
-Besides that, **you’ve learned** how to play **Satisfactory** with its custom Dortamur mod on top of the typical UEVR install, and you’ve also seen **how to play a "vanilla" UEVR game** that only requires UEVR injection to function, using GTA San Andreas DE as the example.
+Besides that, **you’ve learned** how to play **Satisfactory** with its custom Dortamur mod on top of the typical UEVR install, and you’ve also seen **how to play "vanilla" UEVR games** that only require UEVR injection to function, using GTA San Andreas DE as the example.
 
 > **All on Linux.**
 > 
