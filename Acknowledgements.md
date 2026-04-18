@@ -1,4 +1,3 @@
-# Acknowledgements
 
 My sincere appreciation to:
 
