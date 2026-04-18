@@ -1,4 +1,4 @@
-# UEVR Game Tutorial 1: Satisfactory with Dortamur’s mod
+# UEVR Game Tutorial 1 - Satisfactory with Dortamur’s mod
 
 ## Step 0: Install Satisfactory on Steam
 
