@@ -1,4 +1,4 @@
-### Reference 1.0 – Connect to SteamVR over Wireless ALVR
+### Reference 1.0 – Wireless ALVR Startup Steps, Each Time
 
 1. Start Steam.
 2. Start ALVR on the Quest 3, with no cable between Quest 3 and PC.
