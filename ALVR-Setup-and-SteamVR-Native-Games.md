@@ -20,9 +20,7 @@ Read the instructions for **Manually installing ALVR streamer** for Linux.
 
 1. Download `alvr_streamer_linux.tar.gz` from the linked download page.
 2. Extract it by right-clicking it, opening with Archive Manager, clicking **Extract**, choosing your home folder, creating a new folder called `VRonMint`, and extracting to there.
-3. Run `bin/alvr_dashboard`.
-
-Right-click empty space in the `VRonMint` folder and click **Open in Terminal**. Then run:
+3. Right-click empty space in the `VRonMint` folder and click **Open in Terminal**. Then run:
 
 ```bash
 ./bin/alvr_dashboard
