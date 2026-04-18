@@ -253,5 +253,8 @@ Enjoy.
 Once stable, **experiment with switching in-game graphics settings back to DirectX 12**. DipiVR says he got a lot **better performance** using DX12 in Satisfactory.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: PART 2: [Reference 2.1 Satisfactory Startup Steps Each Time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
