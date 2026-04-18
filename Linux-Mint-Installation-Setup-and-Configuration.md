@@ -1,6 +1,6 @@
 # Linux Mint Installation, Setup, and Configuration
 
-> **Important Note:** Wherever you see **multiple commands** in a code block in this Wiki version of the guide, remember to copy and paste them **one-by-one**, not all at once, which doesn't work!
+
 
 ## 1. Prepare the install USB
 
