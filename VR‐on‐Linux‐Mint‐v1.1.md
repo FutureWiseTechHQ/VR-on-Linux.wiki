@@ -9,9 +9,7 @@
 
 *v1.1 – First viable public release version (finalised 16 April 2026)*
 
-## Contents
-
-## Part 1
+## Contents (Part 1):
 
 - [Acknowledgements](Acknowledgements)
 - [Linux Mint Installation, Setup, and Configuration](Linux-Mint-Installation-Setup-and-Configuration)
