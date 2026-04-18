@@ -83,8 +83,9 @@ One source to get an idea of which proton versions others have successfully used
 ..where you can search for the game to get an idea of the consensus of the most commonly used proton/proton-GE version used.
 
 The reliable way to ensure things work as expected when switch proton versions for a game is (for example with Proton 9.0):
-1. In Steam, set GTA San Andreas Definitive Edition to Proton 9.0 in Properties > Compatibility.
-2. Reinsatll the Microsoft .Net 6.x runtime using the proton version of your choice. 
+- 1. In Steam, set GTA San Andreas Definitive Edition to Proton 9.0 in Properties > Compatibility.
+- 2. Reinsatll the Microsoft .Net 6.x runtime using the proton version of your choice. 
+
 In this case, the command would be:
 
 ```bash
@@ -95,11 +96,18 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/15
 "$HOME/VRonMint/windowsdesktop-runtime-6.0.25-win-x64.exe"
 ```
 
----Adapt the command to fit your chosen proton version.
-3. In your injector command, also change the Proton path to Proton 9.0.
---To find the path to Proton 9.0’s installation folder, in Steam Library, ensure “Tools” is checkmarked, then right-click Proton 9.0: Manage: Browse Local Files.
+*..Adapt the command to fit your chosen proton version.*
+
+- 3. In your injector command, also change the Proton path to Proton 9.0.
+
+To find the path to Proton 9.0’s installation folder, in Steam Library, ensure “Tools” is checkmarked, then right-click Proton 9.0: Manage: Browse Local Files.
+
 In that folder will be the main executable for Proton 9.0 called simply “proton”.
-For me, for some reason my Proton 9.0 (Beta) installation folder was installed on my second nvme drive, at /mnt/1TBnvme/SteamLibrary/steamapps/common/Proton 9.0 (Beta)/
+
+For me, for some reason my Proton 9.0 (Beta) installation folder was installed on my second nvme drive, at:
+
+'/mnt/1TBnvme/SteamLibrary/steamapps/common/Proton 9.0 (Beta)/'
+
 Therefore, my new UEVRInjector.exe launch command that I Alt-tab and enter in the terminal when ready to inject a game into UEVR, for GTA SA DE, would be:
 
 ```bash
@@ -110,11 +118,16 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/15
 "$HOME/VRonMint/uevrNightly01127/UEVRInjector.exe"
 ```
 
-If GTA were to be launched by Steam with Proton 9.0, but you inject with Experimental, you are mixing runtimes. Sometimes that still works, but it is not the clean setup and can absolutely be a source of weird detection/injection issues. Matching the injector Proton to the game Proton is the safer approach. A similar principle applies to the Microsoft .NET 6.x runtime - it might work just fine as-is, but it’s the path-of-least-error to do step 2 above, for each new version of proton you want to try, to avoid any potential issues.
+If GTA were to be launched by Steam with Proton 9.0, but you inject with Experimental, you are mixing runtimes. Sometimes that still works, but it is not the clean setup and can absolutely be a source of weird detection/injection issues. 
+
+**Matching the injector Proton to the game Proton is the safer approach.** 
+
+A similar principle applies to the Microsoft .NET 6.x runtime - it might work just fine as-is, but it’s the path-of-least-error to do step 2 above, for each new version of proton you want to try, to avoid any potential issues.
 
 ## Proton GE Versions:
 
-If you want to make use of a GE-Proton version, to try and see if one of those would be any better, you can download any version at:  
+If you want to make use of a GE-Proton version, to try and see if one of those would be any better, you can download any version at: 
+ 
 <https://github.com/GloriousEggroll/proton-ge-custom/releases>
 
 Download the ‘GE-Proton(VersionNumber).tar.gz’ file to your ~/VRonMint/ folder, and extract it using the Terminal to the already-existent steam compatibility tools folder, using command:
