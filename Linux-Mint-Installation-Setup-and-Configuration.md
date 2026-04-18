@@ -172,5 +172,8 @@ Just note that the only times it would not persist across shutdown-startup cycle
 A small gotcha: some inside-terminal-apps intercept `Ctrl+v` differently, and in terminal programs like `vim`, `nano`, `tmux`, or `screen`, pasting behavior can still depend on that app’s own key handling. But the Terminal shortcut itself should remain saved after reboot.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [ALVR Setup and SteamVR Native Games](ALVR-Setup-and-SteamVR-Native-Games)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
