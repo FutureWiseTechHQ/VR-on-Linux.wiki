@@ -1,4 +1,3 @@
-# ALVR Cabled Setup and Configuration
 
 ## 12. If ALVR is acting weirdly, consistently, reset its config
 
