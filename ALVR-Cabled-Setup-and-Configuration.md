@@ -118,5 +118,8 @@ So the lesson for each SteamVR native game you try is: **try different compatibi
 - WRATH: Aeon of Ruin VR – Brutal Edition
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Reference 1.1 Connect Quest 3 to SteamVR over Cable Using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
