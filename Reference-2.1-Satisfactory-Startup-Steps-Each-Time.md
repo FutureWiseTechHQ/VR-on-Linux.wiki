@@ -1,4 +1,4 @@
-# Reference 2.1 – Satisfactory startup steps, each time
+### Reference 2.1 – Satisfactory startup steps, each time
 
 1. Make sure Quest 3 and PC are on the same network, even if the PC connects via Ethernet.
 2. Open the ALVR app on Quest 3. Wi-Fi needs to be on for this, even when using cable.
