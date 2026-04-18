@@ -73,7 +73,7 @@ With default graphics settings, everything looked a little shiny in a weird way.
 
 Try it out and find what gives you the best visual experience.
 
-## A note on trying different proton versions for best fit experimentation:
+# How To Try Different Proton versions, including Proton-GE:
 
 You could also try modifying which version of Proton is used in the command to launch UEVRInjector.exe 
 One source to get an idea of which proton versions others have successfully used to get the game running, at least flatscreen on their (different distros of) Linux systems is <https://www.protondb.com/>
@@ -108,17 +108,16 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/15
 ```
 
 If GTA were to be launched by Steam with Proton 9.0, but you inject with Experimental, you are mixing runtimes. Sometimes that still works, but it is not the clean setup and can absolutely be a source of weird detection/injection issues. Matching the injector Proton to the game Proton is the safer approach. A similar principle applies to the Microsoft .NET 6.x runtime - it might work just fine as-is, but it’s the path-of-least-error to do step 2 above, for each new version of proton you want to try, to avoid any potential issues.
-Proton GE Versions:
-If you want to make use of a GE-Proton version, to try and see if one of those would be any better, you can download any version at: 
+
+## Proton GE Versions:
+
+If you want to make use of a GE-Proton version, to try and see if one of those would be any better, you can download any version at:  
 <https://github.com/GloriousEggroll/proton-ge-custom/releases>
+
 Download the ‘GE-Proton(VersionNumber).tar.gz’ file to your ~/VRonMint/ folder, and extract it using the Terminal to the already-existent steam compatibility tools folder, using command:
-    • tar -xf ~/VRonMint/GE-Proton(VersionNumber).tar.gz -C ~/.steam/steam/compatibilitytools.d/
-(Remember the -C option between the two locations).
-Exit Steam.
-Launch steam again, after at least 30 seconds.
-First, Navigate to the game you’d like to try this GE-Proton version on: Right-click: Properties: Compatibility: Click Force use of a specific Steam Play compatibility tool, click the drop-down list, and scroll all the way to the bottom and click GE-Proton(VersionNumber). You’ll see the game getting updated via steam download. Now close the properties box.
-Second, if it’s a GE-Proton version you have not previously installed Microsoft .NET 6.x into for that particular game (as each game has its own compat folder), then do so now, using step “2.” above, below the title of “A note on trying different proton versions for best fit experimentation”.
-Third, you would modify your UEVRInjector.exe launch command to include the new GE-Proton version, so for example, having used the extraction command above, GE-Proton10-34 (the latest at time of writing), would be installed at ~/.steam/steam/compatbilitytools.d/GE_Proton10-34/, so AFTER changing proton version in Steam Library for GTA SA DE Properties, and installing .NET 6.x runtime, you would launch the game, then alt-tab and issue the following command block, as one:
+
+```bash
+tar -xf ~/VRonMint/GE-Proton(VersionNumber).tar.gz -C ~/.steam/steam/compatibilitytools.d/
 
 ```bash
 SteamAppId=1547000 SteamGameId=1547000 \
