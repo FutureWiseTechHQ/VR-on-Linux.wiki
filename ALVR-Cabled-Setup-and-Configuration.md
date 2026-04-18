@@ -3,10 +3,10 @@
 
 If pairing, video, or controls act bizarrely:
 
-- close ALVR, SteamVR, and Steam
-- even restart the PC and relaunch everything to see if that fixes it
-- otherwise delete `session.json` found in `~/.config/alvr`
-- relaunch ALVR Dashboard and re-pair the Quest 3
+- Close ALVR, SteamVR, and Steam
+- Restart the PC and relaunch everything to see if that fixes it
+- Otherwise delete `session.json` found in `~/.config/alvr`
+- Relaunch ALVR Dashboard and re-pair the Quest 3
 
 ## 13. If wireless graphics quality still looks significantly worse than PCVR with Quest 3 on Windows, use ALVR cabled
 
