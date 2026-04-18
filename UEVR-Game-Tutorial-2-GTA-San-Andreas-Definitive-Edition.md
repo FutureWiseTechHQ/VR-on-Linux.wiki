@@ -16,7 +16,7 @@ Do this for each UEVR game you want to play. The rest of the command is mostly t
 
 This assumes your default compatibility tool in `Steam → Settings → Compatibility` is set to **Proton Experimental**, and that you don’t add anything or change any settings in GTA’s properties.
 
-## Install .NET 6.x into the GTA prefix using the Proton version you plan to try first
+## Install .NET 6.x into the GTA prefix using the current Proton version
 
 First, copy `windowsdesktop-runtime-6.0.25-win-x64.exe` into `~/VRonMint/` for use across UEVR games.
 
