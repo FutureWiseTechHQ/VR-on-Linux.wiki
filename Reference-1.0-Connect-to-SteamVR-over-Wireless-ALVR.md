@@ -10,5 +10,8 @@
 > Note: Set ALVR Dashboard settings to those found in [Reference 1.2 – Best-quality ALVR + SteamVR settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings), except remember to lower the bitrate to 200–300 Mbps for wireless and increase from there only if still stable.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [ALVR Cabled Setup and Configuration](ALVR-Cabled-Setup-and-Configuration)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
