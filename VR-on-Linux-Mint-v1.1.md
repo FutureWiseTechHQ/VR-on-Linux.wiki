@@ -32,3 +32,6 @@
 - [UEVR Game Tutorial 3 – Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
 - [Conclusion](Conclusion)
 
+---
+### *Next Page*
+[Acknowledgements](Acknowledgements)
