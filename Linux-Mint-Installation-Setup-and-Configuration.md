@@ -1,6 +1,6 @@
 # Linux Mint Installation, Setup, and Configuration
 
-### **Important Note:** Wherever you see **multiple commands** in a code block in this Wiki version of the guide, you **MUST** copy and paste them **one-by-one**, not all at once, which doesn't work!
+**Important Note:** Wherever you see **multiple commands** in a code block in this Wiki version of the guide, you **MUST** copy and paste them **one-by-one**, not all at once, which doesn't work!
 
 ## 1. Prepare the install USB
 
@@ -137,7 +137,7 @@ Use your actual installed version number, not 580 blindly.
 
 Use the official Steam package from Mint/Ubuntu repos or Steam’s official Linux installer. Then install SteamVR, launch it once, and close it.
 
-### Optional: Harden Mint without wrecking usability
+## Optional: Harden Mint without wrecking usability
 
 ```bash
 sudo apt install apparmor apparmor-utils unattended-upgrades
@@ -161,7 +161,7 @@ To set it to `Ctrl+V` permanently:
 4. In the sidebar, click **Shortcuts**.
 5. Make sure **Enable shortcuts** is on.
 6. Click just to the right of **Paste**.
-7. Press `Ctrl+V`.
+7. Press `Ctrl+v`.
 
 This change is saved automatically and stays in place for all future Terminal windows and sessions.
 
