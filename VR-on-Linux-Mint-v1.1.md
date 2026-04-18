@@ -16,7 +16,7 @@
 - [ALVR Setup and SteamVR Native Games](ALVR-Setup-and-SteamVR-Native-Games)
 - [Reference 1.0 - Wireless ALVR Startup Steps, each time](Reference-1.0-Wireless-ALVR-Startup-Steps-Each-Time)
 - [ALVR Cabled Setup and Configuration](ALVR-Cabled-Setup-and-Configuration)
-- [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR)
+- [Reference 1.1 - Cabled ALVR Startup Steps Each Time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time)
 - [Reference 1.2 – Best-quality ALVR + SteamVR settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings)
 - [Why ALVR and not WiVRn?](Why-ALVR-and-not-WiVRn)
 - [Clean up unwanted .desktop files from Cinnamon menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
