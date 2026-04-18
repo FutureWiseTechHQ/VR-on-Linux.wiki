@@ -92,5 +92,8 @@ WayVR using this setup is extremely limited.
 For example, a thin and tall Twitch-style chat window is **not** possible without Wayland or WiVRn. Since WiVRn is not included in this version of the guide, this section stays limited to the working ALVR approach.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: PART 2: [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
