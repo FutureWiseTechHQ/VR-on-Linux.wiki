@@ -96,7 +96,7 @@ In the dashboard:
 
 - under Wireless Devices, remove the Quest 3’s entry to ensure it does not connect wirelessly
 - set **Wired Connection** to **ON**
-- click **Launch SteamVR**
+- click **Launch SteamVR** if you haven't already enabled auto-connect in ALVR settings.
 
 This will automatically launch Steam, SteamVR, and connect the Quest 3 to it.
 
