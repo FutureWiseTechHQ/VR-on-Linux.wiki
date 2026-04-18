@@ -1,6 +1,6 @@
 # Linux Mint Installation, Setup, and Configuration
 
-**Important Note:** Wherever you see **multiple commands** in a code block in this Wiki version of the guide, you **MUST** copy and paste them **one-by-one**, not all at once, which doesn't work!
+> **Important Note:** Wherever you see **multiple commands** in a code block in this Wiki version of the guide, remember to copy and paste them **one-by-one**, not all at once, which doesn't work!
 
 ## 1. Prepare the install USB
 
@@ -174,3 +174,7 @@ Just note that the only times it would not persist across shutdown-startup cycle
 - Linux Mint swaps you to a different terminal app than the one you changed
 
 A small gotcha: some inside-terminal-apps intercept `Ctrl+v` differently, and in terminal programs like `vim`, `nano`, `tmux`, or `screen`, pasting behavior can still depend on that app’s own key handling. But the Terminal shortcut itself should remain saved after reboot.
+
+---
+### *Navigation*
+[← Back to Contents page](VR-on-Linux-Mint-v1.1)
