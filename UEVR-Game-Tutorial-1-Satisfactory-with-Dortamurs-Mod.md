@@ -222,7 +222,12 @@ It will say **Ready for UEVR injection** in the top right.
 Now alt-tab to the Terminal on Linux and run:
 
 ```bash
-SteamAppId=526870 SteamGameId=526870 STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" "$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run "$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
+SteamAppId=526870 \
+SteamGameId=526870 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" \
+"$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run \
+"$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
 ```
 
 This opens the UEVR injector app.
