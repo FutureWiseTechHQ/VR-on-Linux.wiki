@@ -28,7 +28,7 @@
 - [UEVR Game Tutorial 1 – Satisfactory with Dortamur’s mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
 - [Reference 2.1 – Satisfactory startup steps, each time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
 - [UEVR Game Tutorial 2 – GTA San Andreas Definitive Edition](UEVR-Game-Tutorial-2-GTA-San-Andreas-Definitive-Edition)
-- [How to try different Proton versions (including GE Proton) with UEVR games](How-to-Try-Different-Proton-Versions-with-UEVR-Games)
+- [How to try different Proton versions (including GE Proton) with UEVR games](UEVR-Game-Tutorial-2-GTA-San-Andreas-Definitive-Edition#how-to-try-different-proton--proton-ge-versions)
 - [UEVR Game Tutorial 3 – Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
 - [Conclusion](Conclusion)
 
