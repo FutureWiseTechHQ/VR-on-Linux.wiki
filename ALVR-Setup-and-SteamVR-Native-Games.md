@@ -93,13 +93,20 @@ Open Steam.
 Add this to the launch options box for SteamVR via **SteamVR → right-click → Properties**:
 
 ```bash
-__GLX_VENDOR_LIBRARY_NAME=nvidia __NV_PRIME_RENDER_OFFLOAD=1 VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json ~/.steam/debian-installation/steamapps/common/SteamVR/bin/vrmonitor.sh %command%
+__GLX_VENDOR_LIBRARY_NAME=nvidia \
+__NV_PRIME_RENDER_OFFLOAD=1 \
+VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json \
+~/.steam/debian-installation/steamapps/common/SteamVR/bin/vrmonitor.sh %command%
 ```
 
 Next, **only if you have two GPUs** (one CPU-based, one dedicated), right-click each SteamVR native game and add this launch option:
 
 ```bash
-__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json %command%
+__NV_PRIME_RENDER_OFFLOAD=1 \
+__VK_LAYER_NV_optimus=NVIDIA_only \
+__GLX_VENDOR_LIBRARY_NAME=nvidia \
+VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json \
+%command%
 ```
 
 Launch SteamVR, then still on PC open SteamVR settings, go to **OpenXR**, and set SteamVR as the current OpenXR runtime.
