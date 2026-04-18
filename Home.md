@@ -1,4 +1,4 @@
-# Welcome to the VR on Linux Mint wiki!
+# Welcome to the VR on Linux Mint wiki
 
 Here you can read the full text of "How To Play VR on Linux (with a Quest 3 and Nvidia GPU)" Guide:
 
