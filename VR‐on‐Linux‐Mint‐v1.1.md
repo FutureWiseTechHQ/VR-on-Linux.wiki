@@ -1,4 +1,9 @@
-# How to get SteamVR working on Linux, including standard UEVR games, Satisfactory with Dortamur’s mod, and Resident Evil games with REFramework.
+# How to get SteamVR working on Linux
+..including..
+
+- standard UEVR games, 
+- Satisfactory with Dortamur’s mod, and 
+- Resident Evil games with REFramework.
 
 **For Quest 3 + Linux Mint 22.3 + Nvidia 5080**  
 **Wireless and cabled**  
