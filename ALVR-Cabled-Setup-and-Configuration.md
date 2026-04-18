@@ -122,6 +122,6 @@ So the lesson for each SteamVR native game you try is: **try different compatibi
 ---
 ## *Navigation*
 
-Next Page: [Reference 1.1 Connect Quest 3 to SteamVR over Cable Using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR)
+Next Page: [Reference 1.1 - Cabled ALVR Startup Steps, each time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
