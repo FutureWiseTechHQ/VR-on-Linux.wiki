@@ -1,5 +1,3 @@
-# Why ALVR and not WiVRn?
-
 ## Answer
 
 ### 1. Benefits of WiVRn vs ALVR
