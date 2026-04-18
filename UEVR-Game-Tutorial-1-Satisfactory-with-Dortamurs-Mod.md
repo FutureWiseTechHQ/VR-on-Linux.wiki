@@ -250,7 +250,7 @@ Enjoy.
 
 ## Note
 
-Once stable, experiment with switching in-game graphics back to DX12. DipiVR says he got a lot better performance using DX12.
+Once stable, experiment with switching in-game graphics settings back to DirectX 12. DipiVR says he got a lot better performance using DX12 in Satisfactory.
 
 ---
 ### *Navigation*
