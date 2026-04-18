@@ -18,7 +18,7 @@ Cabled ALVR supports a higher bandwidth than wireless, and is said to be the mor
 
 > Note: WiVRn isn’t included in v1.1 of this guide due to the warnings reported with Nvidia GPUs and the time it would have taken to test it. But I will give it a shot and if it works, I'll include it in a future version of this guide.
 
-## Preparation steps
+## ALVR Cabled Installation Instructions
 
 Pair your Quest 3 with your Meta Horizon mobile app if you have not already.
 
