@@ -23,5 +23,8 @@ WiVRn often has the better reputation for wireless image quality and latency, bu
 At least for version 1.1 of this guide, I have not included instructions on how to replace ALVR with WiVRn or run both. I may include a full step-by-step guide in the next version of this document.
 
 ---
-### *Navigation*
+## *Navigation*
+
+Next Page: [Clean up Unwanted Desktop Files from Cinnamon Menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
+
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
