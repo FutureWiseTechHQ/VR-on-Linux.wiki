@@ -149,11 +149,11 @@ That gives you a meaningfully stronger baseline without turning the setup into a
 
 > Note: My guide was written without installing AppArmor.
 
-## Optional 2: Set Terminal to paste with Ctrl+V instead of Shift+Ctrl+V
+## Optional 2: Set Terminal to paste with Ctrl+v instead of Shift+Ctrl+v
 
 This will save you a lot of finger-gymnastics pasting in Terminal commands.
 
-To set it to `Ctrl+V` permanently:
+To set it to `Ctrl+v` permanently:
 
 1. Open Terminal.
 2. Click the menu button in the top-right of Terminal.
@@ -165,7 +165,7 @@ To set it to `Ctrl+V` permanently:
 
 This change is saved automatically and stays in place for all future Terminal windows and sessions.
 
-While you’re at it, follow the same steps for **Copy** and press `Ctrl+C`.
+While you’re at it, follow the same steps for **Copy** and press `Ctrl+c`.
 
 Just note that the only times it would not persist across shutdown-startup cycles are if:
 
@@ -173,4 +173,4 @@ Just note that the only times it would not persist across shutdown-startup cycle
 - your home/profile settings get wiped or restored from backup
 - Linux Mint swaps you to a different terminal app than the one you changed
 
-A small gotcha: some terminal apps intercept `Ctrl+V` differently, and in terminal programs like `vim`, `nano`, `tmux`, or `screen`, pasting behavior can still depend on that app’s own key handling. But the Terminal shortcut itself should remain saved after reboot.
+A small gotcha: some inside-terminal-apps intercept `Ctrl+v` differently, and in terminal programs like `vim`, `nano`, `tmux`, or `screen`, pasting behavior can still depend on that app’s own key handling. But the Terminal shortcut itself should remain saved after reboot.
