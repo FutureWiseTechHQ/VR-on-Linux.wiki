@@ -63,6 +63,8 @@
 
 Why? Because it makes a night-and-day difference to how crisp the visuals look in most games, such as Bootstrap Island.
 
+> Note: If the SteamVR resolution is too high, it could cause issues, so play with it to see what's best for graphics AND stability.
+
 Adjust as necessary for different games. You can do this on a per-game basis for SteamVR native games, but must adjust the global value for flatscreen-modded-to-VR games.
 
 ---
