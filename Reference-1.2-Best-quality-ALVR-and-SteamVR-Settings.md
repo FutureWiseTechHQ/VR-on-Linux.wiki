@@ -12,7 +12,7 @@
 
 - Passthrough: **Off**
 - Bitrate mode: **Constant**
-- Bitrate: **1000 Mbps**  
+- Bitrate: **1000 Mbps**  (for cabled ALVR) - For Wireless, start with 200Mbps.
   If any issues with connection, start with **800 Mbps**
 - Adapt to framerate: **Off**
 - History size: **256**
