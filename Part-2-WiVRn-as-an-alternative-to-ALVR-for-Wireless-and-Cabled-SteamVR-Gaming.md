@@ -107,6 +107,7 @@ sudo apt install pavucontrol
 Then, 
 - Connect to WiVRn desktop from the Quest 3 WiVRn app
 - With the connection established, launch pavucontrol from the Cinnamon Menu, by searching for "pavucontrol" or "PulseAudio Volume Control" which is the app's actual name on the (GUI) desktop.
+- Before changing anything, right-click the app icon on the Cinnamon panel (or dock if you have one) and select Pin To Panel (or Keep in Dock), for easy audio switching later on.
 - In Output Devices, set WiVRn as the DEFAULT by clicking the green checkmark to the right of the WiVRn entry, which is last on the list of output devices, for me.
 - In Input Devices, select WiVRn (microphone) as the default, in the same way, if the microphone is needed.
 - On the headset, enable microphone permission if it pops up.
