@@ -94,7 +94,26 @@ sudo ufw status verbose
 PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn %command%
 ```
 
-## 7) Every-Time Quest 3 to PC wireless WiVRn Connection Steps
+## 7) Make VR game audio come through the Quest 3 speakers instead of desktop
+
+First install the audio controller:
+
+```bash
+sudo apt install pavucontrol
+```
+
+Then, 
+- Connect to WiVRn desktop from the Quest 3 WiVRn app
+- With the connection established, launch pavucontrol from the Cinnamon Menu, by searching for "pavucontrol" or "PulseAudio Volume Control" which is the app's actual name on the (GUI) desktop.
+- In Output Devices, set WiVRn as DEFAULT
+- On the headset, enable microphone permission if you haven't already
+- In Input Devices, select WiVRn (microphone) if needed
+
+Now, follow the step in step 8 below to connect and play a VR game.
+
+> Note: To access the WiVRn menu while in VR, click the two Quest 3 thumbsticks down at the same time.
+
+## 8) Every-Time Quest 3 to PC wireless WiVRn Connection Steps
 
 > Ensure your Quest 3 and PC are on the same network, ideally with the PC connected via Ethernet cable, and with a 5 or 6 GHz wireless network.
 
