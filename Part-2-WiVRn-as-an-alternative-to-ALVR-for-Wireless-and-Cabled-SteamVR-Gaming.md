@@ -147,6 +147,6 @@ If, after setup and initial successful connection, there are connection issues,
 
 > To **quit the current game** from the WiVRn menu, open it and click the red "X" on the first screen.
 
-The above is all you need on the Linux side to get started playing on-PC VR games on Quest 3 using WiVRn wirelessly. 
+The above is all you need on the Linux side to get started playing PCVR games on Quest 3 using WiVRn wirelessly. 
 
 But, **you may want smoother, higher fidelity graphics**, so let's get cabled WiVRn sorted next...
