@@ -1,4 +1,4 @@
-# Use WiVRn for Wireless and Cabled SteamVR Quest 3 Gaming
+# Part 2A: Set up WiVRn for Wireless PCVR Gaming on Quest 3
 
 > Introductory information: WiVRn is its own Linux VR streaming stack (instead of ALVR). The desktop side is the WiVRn Flatpak, the headset side is the WiVRn Quest app, and for Steam games you use the launch options shown by the WiVRn dashboard when needed. The Flatpak build already includes xrizer/OpenComposite support for OpenVR compatibility, and WiVRn supports Quest 3 plus Nvidia hardware acceleration including NVENC and Vulkan video encoding.
 
@@ -150,3 +150,10 @@ If, after setup and initial successful connection, there are connection issues,
 The above is all you need on the Linux side to get started playing PCVR games on Quest 3 using WiVRn wirelessly. 
 
 But, **you may want smoother, higher fidelity graphics**, so let's get cabled WiVRn sorted next...
+
+---
+## *Navigation*
+
+Next Page: [Part 2B: Set up and play Cabled WiVRn](Part-2B-Set-Up-And-Play-Cabled-WiVRn)
+
+[← Back to Contents page](VR-on-Linux-Mint-v1.1)
