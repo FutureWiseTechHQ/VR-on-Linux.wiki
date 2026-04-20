@@ -72,7 +72,9 @@ sudo systemctl enable --now avahi-daemon
 systemctl status avahi-daemon
 ```
 
-> The last command should respond with Active status "active (running)". Now, open the necessary firewall ports:
+> The last command should respond with Active status "active (running)". Tap "Q" to return to Terminal prompt.
+
+Now, open the necessary firewall ports:
 
 ```bash
 sudo ufw allow 5353/udp
