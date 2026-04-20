@@ -142,7 +142,9 @@ If, after setup and initial successful connection, there are connection issues,
 ## 10) WiVRn usage guide
 
 > To **MOVE any WiVRn windows**, in-headset, point your touch controller at it, hold the grab button, and move it.
+
 > To **open the WiVRn menu while in game**, click in both thumbsticks.
+
 > From the WiVRn menu, you can **quit the current game** by pointing at and clicking the red "X" on the first screen of the menu.
 
 The above is all you need on the Linux side to get started playing on-PC VR games on Quest 3 using WiVRn wirelessly. 
