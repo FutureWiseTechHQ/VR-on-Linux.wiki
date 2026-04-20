@@ -17,6 +17,14 @@ sudo apt install android-tools-adb android-tools-fastboot
 
 > If Terminal response says adb and fastboot are already the newest version, and set to manually installed, then you already installed them during the ALVR setup portion of this Guide, and can probably skip the rest of this section, resuming at "Next: Do These Steps In Any Case" below).
 
-## 2) 
+## 2) Enable Developer Mode for the Quest 3 if you haven't already
+
+Use the Meta Horizon app on your phone and make sure Developer Mode is enabled for the headset.
+
+> If you already followed the cabled ALVR setup steps in this guide, your Quest 3 is already on Developer Mode.
+
+(Continue Tuesday)
+
+
 
 # Next: Do These Steps In Any Case:
