@@ -84,7 +84,17 @@ sudo ufw reload
 sudo ufw status verbose
 ```
 
-## 6) Connect your Quest 3 to PC wirelessly using WiVRn
+## 6) Ensure Steam Games will run via WiVRn instead of just launching on your flatscreens
+
+- Open the WiVRn desktop app, if not open.
+- If there's still a firewall warning with a "fix" button, click it and enter your user password.
+- Now, right-click every SteamVR game you want to try to play via WiVRn, and in Properties, enter this launch option line from Step 4 above:
+
+```bash
+PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn %command%
+```
+
+## 7) Every-Time Quest 3 to PC wireless WiVRn Connection Steps
 
 > Ensure your Quest 3 and PC are on the same network, ideally with the PC connected via Ethernet cable, and with a 5 or 6 GHz wireless network.
 
