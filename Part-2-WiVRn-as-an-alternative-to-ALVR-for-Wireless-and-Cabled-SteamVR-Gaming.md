@@ -124,14 +124,27 @@ Now, follow the step in step 8 below to connect and play a VR game.
 
 The startup steps are (for Wireless):
 
-- 1) Start the WiVRn app on desktop
-- 2) Start WiVRn on Quest 3
-- 3) Connect to the PC from the headset
-- 4) Enter PIN shown from this screen.
+- 1) Start the WiVRn app on desktop.
+- 2) Start WiVRn on Quest 3.
+- 3) Connect to the PC from the headset.
+- 4) Enter PIN shown from this screen (this is only necessary the first time, as the apps remember the pairing).
 - 5) Start a VR application on the PC.
 
-> Remember: To access the WiVRn menu while in VR, click the two Quest 3 thumbsticks down at the same time.
+## 9) Troubleshooting the connection
 
-The above is all you need on the Linux side to get started with connecting Quest 3 and PC **wirelessly** using WiVRn. 
+If, after setup and initial successful connection, there are connection issues,
 
-But, **sometimes you may want higher fidelity graphics**, so...
+- Close both WiVRn apps
+- Launch the app on desktop
+- Launch the app on Quest 3
+- Ensure on the desktop app that the server "running" button is ON
+
+## 10) WiVRn usage guide
+
+> To **MOVE any WiVRn windows**, in-headset, point your touch controller at it, hold the grab button, and move it.
+> To **open the WiVRn menu while in game**, click in both thumbsticks.
+> From the WiVRn menu, you can **quit the current game** by pointing at and clicking the red "X" on the first screen of the menu.
+
+The above is all you need on the Linux side to get started playing on-PC VR games on Quest 3 using WiVRn wirelessly. 
+
+But, **you may want smoother, higher fidelity graphics**, so let's get cabled WiVRn sorted next...
