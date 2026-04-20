@@ -130,6 +130,8 @@ The startup steps are (for Wireless):
 - 4) Enter PIN shown from this screen.
 - 5) Start a VR application on the PC.
 
+> Remember: To access the WiVRn menu while in VR, click the two Quest 3 thumbsticks down at the same time.
+
 The above is all you need on the Linux side to get started with connecting Quest 3 and PC **wirelessly** using WiVRn. 
 
 But, **sometimes you may want higher fidelity graphics**, so...
