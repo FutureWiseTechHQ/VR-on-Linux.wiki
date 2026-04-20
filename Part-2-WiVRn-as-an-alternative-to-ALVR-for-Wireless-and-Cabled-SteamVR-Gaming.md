@@ -37,7 +37,7 @@ flatpak install flathub io.github.wivrn.wivrn -y
 
 ## 3) Install the WiVRn app on your Quest 3 from the in-headset Meta store
 
-Just search for WiVRn - it’s the only app with that name, and its icon is a dragonling with a VR headset on.
+> Just search for WiVRn - it’s the only app with that name, and its icon is a dragonling with a VR headset on.
 
 ## 4) Open WiVRn desktop app and complete Getting Started steps
 
@@ -50,15 +50,49 @@ PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/l
 
 - Note down the startup steps and PIN, which may be different for each instance of the app.
 
-The startup steps are (for Wireless):
-
-- 1) Start WiVRn on Quest 3
-- 2) Connect to (Your PC name)
-- 3) Enter PIN shown from this screen.
-
 Now you can safely click Skip and Finish, to get to the main WiVRn dashboard screen that will appear each time you open the app.
 
-(NOTE TO SELF- TRY TO CONNECT WIRELESSLY TOMORROW SUNDAY AND NOTE DOWN ANYTHING THAT NEEDS  NOTING DOWN TO GET IT WORKING - THEN TEST SOME STEAMVR NATIVE GAMES).
+**Right-click the still-open WiVRn desktop app in the panel or dock and select Pin to Panel / Keep in Dock.
+
+## 5) Ensure Connectivity Between Quest 3 and desktop WiVRn app:
+
+Three common issues that can be encountered are:
+
+- i) The PC not appearing in the Quest 3 WiVRn app
+- ii) Port 5353/UDP being blocked by the firewall
+- iii) The Quest 3 WiVRn app can see your Linux Mint PC but cannot connect, due to port 9757 being blocked
+
+Here's how to fix these potential issues easily:
+
+> Note: Your Mint install may already have avahi-daemon installed. Issuing these commands will not reinstall it, nor overwrite the service configuration.
+
+```bash
+sudo apt install avahi-daemon
+sudo systemctl enable --now avahi-daemon
+systemctl status avahi-daemon
+```
+
+> The last command should respond with Active status "active (running)". Now, open the necessary firewall ports:
+
+```bash
+sudo ufw allow 5353/udp
+sudo ufw allow 9757/tcp
+sudo ufw allow 9757/udp
+sudo ufw reload
+sudo ufw status verbose
+```
+
+## 6) Connect your Quest 3 to PC wirelessly using WiVRn
+
+> Ensure your Quest 3 and PC are on the same network, ideally with the PC connected via Ethernet cable, and with a 5 or 6 GHz wireless network.
+
+The startup steps are (for Wireless):
+
+- 1) Start the WiVRn app on desktop
+- 2) Start WiVRn on Quest 3
+- 3) Connect to the PC from the headset
+- 4) Enter PIN shown from this screen.
+- 5) Start a VR application on the PC.
 
 The above is all you need on the Linux side to get started with connecting Quest 3 and PC **wirelessly** using WiVRn. 
 
