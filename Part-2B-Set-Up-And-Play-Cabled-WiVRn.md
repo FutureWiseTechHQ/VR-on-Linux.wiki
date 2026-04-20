@@ -6,10 +6,17 @@ Try cabled WiVRn if your WiFi setup between PC, Quest 3, and nearest WiFi point,
 
 > This page's tutorial assumes you've already actioned all the steps in the wireless WiVRn tutorial.
 
-## 1) Install ADB on Linux Mint, if not installed already
+# Only Do These Steps If you have NOT set up ALVR before:
 
+## 1) Install ADB on Linux Mint, if not installed already
 
 ```bash
 sudo apt update
 sudo apt install android-tools-adb android-tools-fastboot
 ```
+
+> If Terminal response says adb and fastboot are already the newest version, and set to manually installed, then you already installed them during the ALVR setup portion of this Guide, and can probably skip the rest of this section, resuming at "Next: Do These Steps In Any Case" below).
+
+## 2) 
+
+# Next: Do These Steps In Any Case:
