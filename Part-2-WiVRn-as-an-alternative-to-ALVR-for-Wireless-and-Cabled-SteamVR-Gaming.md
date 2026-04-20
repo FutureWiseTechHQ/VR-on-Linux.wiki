@@ -39,6 +39,8 @@ flatpak install flathub io.github.wivrn.wivrn -y
 
 > Just search for WiVRn - it’s the only app with that name, and its icon is a dragonling with a VR headset on.
 
+> If you open the app at this or a later point, the "enable microphone permission" prompt will pop up in-headset. Allow.
+
 ## 4) Open WiVRn desktop app and complete Getting Started steps
 
 Keep clicking Next until you get to the **Important information** screen.
@@ -105,9 +107,11 @@ sudo apt install pavucontrol
 Then, 
 - Connect to WiVRn desktop from the Quest 3 WiVRn app
 - With the connection established, launch pavucontrol from the Cinnamon Menu, by searching for "pavucontrol" or "PulseAudio Volume Control" which is the app's actual name on the (GUI) desktop.
-- In Output Devices, set WiVRn as DEFAULT
-- On the headset, enable microphone permission if you haven't already
-- In Input Devices, select WiVRn (microphone) if needed
+- In Output Devices, set WiVRn as the DEFAULT by clicking the green checkmark to the right of the WiVRn entry, which is last on the list of output devices, for me.
+- In Input Devices, select WiVRn (microphone) as the default, in the same way, if the microphone is needed.
+- On the headset, enable microphone permission if it pops up.
+- You can now safely close the PulseAudio Volume Control app on the destkop, and return to WiVRn in your headset.
+
 
 Now, follow the step in step 8 below to connect and play a VR game.
 
