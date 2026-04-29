@@ -1,4 +1,4 @@
-# Part 2B: Set up WiVRn for Cabled PCVR Gaming on Quest 3
+# Part 2B: Cabled WiVRn Setup and Usage
 
 > Recommended: A cable and PC port with at least 5GBps throughput.
 
