@@ -199,7 +199,7 @@ It may throw some warnings, but it’s been successful if the Microsoft installe
 
 ## Ninth, test the game, launch UEVR, configure and inject it
 
-If using ALVR, see [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR [Reference 1.1 - Cabled ALVR Startup Steps Each Time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time)) to get connected to in-headset SteamVR. Then launch Satisfactory from Quest 3’s SteamVR.
+If using ALVR, see [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR [Reference 1.1 - Cabled ALVR Startup Steps Each Time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time) to get connected to in-headset SteamVR. Then launch Satisfactory from Quest 3’s SteamVR.
 
 If using WiVRn, refer to one of the following to get started and WiVRn launched:
 
