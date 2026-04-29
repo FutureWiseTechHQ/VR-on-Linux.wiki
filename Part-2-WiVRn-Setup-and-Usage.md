@@ -4,6 +4,35 @@
 
 > The only viable option on Linux Mint is the WiVRn Flatpak, because there seem to only be distro-native options for Arch Linux, Fedora, Gentoo, and NixOS. For all other distros, such as ours, the Flatpak is recommended.
 
+## WiVRn does NOT use SteamVR
+
+WiVRn is an OpenXR streaming runtime, meaning one is not using SteamVR as the runtime.
+
+This means that **SteamVR settings generally do NOT affect gaming via WiVRn**.
+
+Changing these in SteamVR will usually not affect wiVRn gameplay:
+
+- SteamVR render resolution / per-application resolution
+- SteamVR motion smoothing
+- SteamVR refresh-rate settings
+- SteamVR dashboard settings
+- SteamVR video bitrate/streaming settings
+- SteamVR OpenXR runtime setting
+- SteamVR chaperone/boundary settings
+
+Those belong to **SteamVR’s compositor/runtime**, and wiVRn is **bypassing** that.
+
+### What controls wiVRn quality instead
+
+For wiVRn, the important settings are:
+
+- wiVRn headset settings: refresh rate, render resolution, codec, bitrate, foveated encoding, post-processing
+- wiVRn dashboard/server settings
+- OpenXR runtime selection / wiVRn launch parameters
+- xrizer/OpenComposite choice for OpenVR games
+in-game graphics settings
+- Proton/game launch options
+
 ### Prerequisite: Get and configure Flatpak with Flathub, if you haven’t already got them
 
 ```bash
