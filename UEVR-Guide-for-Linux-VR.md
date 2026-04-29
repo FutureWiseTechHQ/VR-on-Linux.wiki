@@ -12,7 +12,7 @@ First, let’s test UEVR on a game that not only requires it, but an extra mod a
 
 Note:
 
-> If you are going through this portion of the guide via WiVRn, then wherever you see ALVR referenced, just replace it with WiVRn.
+> If you are going through this portion of the guide via WiVRn, then wherever you see ALVR referenced, just replace it with WiVRn. I have updated most steps that refer to ALVR with what to do via WiVRn. 
 
 ---
 ## *Navigation*
