@@ -11,6 +11,10 @@
 
 ## Contents
 
+This guide comes in three parts:
+
+## Part 1: Linux Mint install and ALVR
+
 - [Acknowledgements](Acknowledgements)
 - [Linux Mint Installation, Setup, and Configuration](Linux-Mint-Installation-Setup-and-Configuration)
 - [ALVR Setup and SteamVR Native Games](ALVR-Setup-and-SteamVR-Native-Games)
@@ -22,7 +26,12 @@
 - [Clean up unwanted .desktop files from Cinnamon menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
 - [How to Add and Pin a Window in-game using Quest 3, ALVR, and WayVR](How-to-Add-and-Pin-a-Window-in-game-using-Quest-3-ALVR-and-WayVR)
 
-## Part 2: UEVR-based modding guide
+## Part 2: WiVRn Setup and Usage
+
+- [Part 2A: WiVRn for wireless Quest 3 PCVR Gaming](Part-2:-WiVRn-Setup-and-Usage)
+- [Part 2B: Cabled WiVRn Setup and Usage](Part-2B:-Cabled-WiVRn-Setup-and-Usage)
+
+## Part 3: UEVR-based Modding Guide
 
 - [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
 - [UEVR Game Tutorial 1 - Satisfactory with Dortamur’s mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
