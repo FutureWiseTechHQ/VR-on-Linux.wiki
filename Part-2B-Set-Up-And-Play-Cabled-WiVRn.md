@@ -102,7 +102,7 @@ Copied from the previous page, for convenience...
 
 ## 5) UEVR modded games
 
-See [UEVR Guide for Linux VR](UEVR Guide for Linux VR) and replace each "ALVR" reference with WiVRn
+See [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR) and replace each "ALVR" reference with WiVRn
 
 ## 6) Getting a thin and tall overlay, useful for streamers
 
