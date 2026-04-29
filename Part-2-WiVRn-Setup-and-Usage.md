@@ -183,6 +183,6 @@ But, **you may want smoother, higher fidelity graphics**, so let's get cabled Wi
 ---
 ## *Navigation*
 
-Next Page: [Cabled WiVRn Setup and Usage](Part-2B-Cabled-WiVRn-Setup-and-Usage)
+Next Page: [Cabled WiVRn Setup and Usage](Cabled-WiVRn-Setup-and-Usage)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
