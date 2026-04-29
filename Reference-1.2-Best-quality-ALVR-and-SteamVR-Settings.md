@@ -72,4 +72,4 @@ Adjust as necessary for different games. You can do this on a per-game basis for
 
 Next Page: [Clean up Unwanted Desktop Files from Cinnamon Menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
 
-[← Back to Contents page](VR-on-Linux-Mint-v1.1)
+[← Back to Contents page](VR-on-Linux-Mint-v1.2)
