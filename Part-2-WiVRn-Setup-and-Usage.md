@@ -1,4 +1,4 @@
-# Part 2A: WiVRn for wireless Quest 3 PCVR Gaming
+# WiVRn for wireless Quest 3 PCVR Gaming
 
 > Introductory information: WiVRn is its own Linux VR streaming stack (instead of ALVR). The desktop side is the WiVRn Flatpak, the headset side is the WiVRn Quest app, and for Steam games you use the launch options shown by the WiVRn dashboard when needed. The Flatpak build already includes xrizer/OpenComposite support for OpenVR compatibility, and WiVRn supports Quest 3 plus Nvidia hardware acceleration including NVENC and Vulkan video encoding.
 
