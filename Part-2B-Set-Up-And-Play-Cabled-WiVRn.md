@@ -54,7 +54,7 @@ Native SteamVR games tested:
 
 Once you've confirmed everything functions, optimise the graphics:
 
-## 5) Best Graphics settings for WiVRn gaming
+## Reference 2.2: Best Graphics settings for WiVRn gaming
 
 - Launch WiVRn in headset
 - Ensure you're not connected to PC from the Quest 3 app
@@ -75,9 +75,9 @@ Now click Settings, and ensure the following:
 
 If you encounter any instability, experiment with lower bitrates and if still not stable, try changing the codec.
 
-## 6) Reference 2.2 Cabled WiVRn Connection Steps Each Time
+## 6) Reference 2.3 - Cabled WiVRn Connection Steps Each Time
 
-Click here to view [Reference 2.2 Cabled WiVRn Connection Steps Each Time](Reference 2.2 Cabled WiVRn Connection Steps Each Time)
+Click here to view [Reference 2.3 Cabled WiVRn Connection Steps Each Time](Reference 2.3 Cabled WiVRn Connection Steps Each Time)
 
 ## 7) UEVR modded games
 
