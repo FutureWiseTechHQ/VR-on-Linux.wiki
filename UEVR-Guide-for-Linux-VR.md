@@ -19,4 +19,4 @@ Note:
 
 Next Page: [UEVR Game Tutorial 1 - Satisfactory with Dortamurs Mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
 
-[← Back to Contents page](VR-on-Linux-Mint-v1.1)
+[← Back to Contents page](VR-on-Linux-Mint-v1.2)
