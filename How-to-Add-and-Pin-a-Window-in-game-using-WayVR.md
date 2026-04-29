@@ -1,8 +1,8 @@
 ## How to Add and Pin a Window in-game using WayVR
 
-By default when using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here.
+By default when using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here on Linux.
 
-A better and more stable way to add and pin a window is to use **WayVR**. However, it has major limitations because it really prefers WiVRn and Monado’s OpenXR runtime.
+The best way I've found to add and pin a window is to use **WayVR**. However, it has major limitations with ALVR because it really prefers WiVRn. This page of the Guide is for each runtime method...
 
 ### Install WayVR
 
@@ -34,6 +34,8 @@ You should see the AppImage marked executable, such as `-rwxr-xr-x`.
 
 Double-click the file in the file manager to start it.
 
+## ALVR instructions
+
 ### Test it with SteamVR
 
 Get into SteamVR in the headset using [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR).
@@ -47,9 +49,20 @@ With SteamVR open in-headset:
 
 If it doesn’t appear, exit SteamVR and relaunch it.
 
+## WiVRn instructions
+
+1. Launch the WiVRn desktop app, then click Settings
+2. Click Autostart application and click Custom
+3. Click Browse, and navigate to ~/Applications/ folder, and double-click the WayVR... AppImage file
+4. Click OK to return to the main WiVRn dashboard view
+
+Now follow the usual WiVRn steps to connect Quest 3 and PC and launch into the WiVRn dashboard in headset.
+
 ### Use WayVR
 
-To open the interface in-game, double tap the **Y** button on your left Quest 3 controller.
+To open the interface in-game, double tap the **Y** button on your left Quest 3 controller. 
+
+Double-tapping **B** on the right controller also works.
 
 ### How to open a browser window
 
