@@ -72,7 +72,9 @@ In UEVR:
 
 After a few seconds, GTA San Andreas Definitive Edition will open in the background. Use SteamVR’s bottom panel to switch to it.
 
-I found that setting SteamVR’s resolution to **300%** worked well for GTA SA DE, and in-game graphics set to **High**.
+For ALVR (which uses SteamVR), I found that setting SteamVR’s resolution to **300%** worked well for GTA SA DE, and in-game graphics set to **High**.
+
+For WiVRn, use the best graphical settings found here: [Reference 2.2: Best Graphics settings for WiVRn Gaming](VR-on-Linux-Mint/wiki/Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming)
 
 With default graphics settings, everything looked a little shiny in a weird way. I turned a bunch of the lower graphics options **OFF**, and that made the strange reflectiveness go away. I also turned **Clouds** down to **Volumetric** instead of the highest setting.
 
