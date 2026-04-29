@@ -55,7 +55,7 @@ REFramework’s Proton/Linux instructions say to add this exact launch option in
 WINEDLLOVERRIDES="dinput8.dll=n,b" %command%
 ```
 
-But if using WiVRn, it needs to be **in addition to** the default WiVRn specifying command. 
+**But if using WiVRn**, it needs to be **in addition to** the default WiVRn specifying command. 
 
 So the full launch option string of text for WiVRn is:
 
