@@ -55,8 +55,12 @@ If it doesn’t appear, exit SteamVR and relaunch it.
 2. Click Autostart application and click Custom
 3. Click Browse, and navigate to ~/Applications/ folder, and double-click the WayVR... AppImage file
 4. Click OK to return to the main WiVRn dashboard view
+5. Use the usual WiVRn steps to connect Quest 3 and PC and launch into the WiVRn dashboard in headset.
+6. If the dashboard isn't open in headset, click in both thumbsticks at the same time
+7. You'll only see WayVR as a running application. To access your VR games, click the START left-side tab button.
+8. Launch a game.
 
-Now follow the usual WiVRn steps to connect Quest 3 and PC and launch into the WiVRn dashboard in headset.
+
 
 ### Use WayVR
 
