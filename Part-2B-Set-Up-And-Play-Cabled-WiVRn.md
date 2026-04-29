@@ -90,6 +90,16 @@ With everything disconnected and apps closed:
 - Optional: Turn off Wi-Fi on the Quest 3 and return to WiVRn app. It will still work.
 - Play!
 
+## Reference 2.4: WiVRn Usage Guide
+
+Copied from the previous page, for convenience...
+
+> To **MOVE any WiVRn windows**, in-headset, point your touch controller at it, hold the grab button, and move it.
+
+> To **open the WiVRn menu while in game**, click in both thumbsticks.
+
+> To **quit the current game** from the WiVRn menu, open it and click the red "X" on the first screen.
+
 ## 5) UEVR modded games
 
 See [UEVR Guide for Linux VR](UEVR Guide for Linux VR) and replace each "ALVR" reference with WiVRn
