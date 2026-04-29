@@ -201,7 +201,7 @@ It may throw some warnings, but it’s been successful if the Microsoft installe
 
 If using ALVR, see [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR) to get connected to in-headset SteamVR. Then launch Satisfactory from Quest 3’s SteamVR.
 
-If using WiVRn, refer to one of the following to get started and wiVRn launched:
+If using WiVRn, refer to one of the following to get started and WiVRn launched:
 
 - [Reference 2.1: Wireless WiVRn Connection Steps, Every Time](Part-2-WiVRn-Setup-and-Usage#reference-21-wireless-wivrn-connection-steps-every-time)
 - [Reference 2.3 - Cabled WiVRn Connection Steps Each Time](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-23---cabled-wivrn-connection-steps-each-time)
