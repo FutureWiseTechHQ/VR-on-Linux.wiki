@@ -172,7 +172,23 @@ update-desktop-database ~/.local/share/applications
 cinnamon -r &
 ```
 
-Now you can search for Chatty in the Menu, launch it, and pin it to the panel or dock for easier access.
+Now, launch Chatty from the Cinnamon desktop Menu and right-click the app in the panel or dock if you have one and select "pin to panel" (or "keep in dock").
+
+Back to the app itself; click "Connect Twitch Account", then Open URL, followed by Open URL (lol).
+
+Click Authorize from Twitch's integration website, and if successful, Chatty will show a popup with "Login verified and ready to connect".
+
+Click Close.
+
+In the top menu-bar, click Channels: Join Channel. Now paste in a twitch URL (i.e. a live channel, or your own if streaming).
+
+Now fully **close** the Chatty app.
+
+Finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - open Apps and open Chatty, using Native mode, 480p, and the right-most shape option. Then click launch.
+
+
+
+
 
 
 ---
