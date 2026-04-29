@@ -21,9 +21,33 @@ sudo apt install android-tools-adb android-tools-fastboot
 
 Use the Meta Horizon app on your phone and make sure Developer Mode is enabled for the headset.
 
-> If you already followed the cabled ALVR setup steps in this guide, your Quest 3 is already on Developer Mode.
+> If you already followed the cabled ALVR setup steps in this guide, your Quest 3 is already in Developer Mode.
 
-(Continue Tuesday)
+## 3) Connect the Quest 3 to PC via cable
+
+> Make sure it's at least USB 3.0 with at least 5Gbps throughput in terms of cable and PC port. Avoid the front panel, generally.
+
+## 4) Initial connection steps
+
+- Start WiVRn dashboard on desktop
+- Connect the cable
+- Allow USB debugging / click the USB Detected notification in-headset
+- Optional if needed: Check the Quest 3 is detected with Terminal command "adb devices" - should be listed there as "device" rather than "unauthorized"
+- Launch the WiVRn app in-headset; you should see your PC's name there
+- Back on desktop WiVRn, click "Connect (wired)" next to USB. If successful, you'll see a grid of games in your headset and the desktop WiVRn dashboard will show, under Headset Status, "Headset : Meta Quest 3 : Disconnect".
+- Optional: Turn off Wi-Fi on the Quest 3 and return to WiVRn app. It will still work. 
+
+### Now sort audio:
+
+- Launch pavucontrol from the Cinnamon Menu, aka "PulseAudio Volume Control".
+- Click the Output devices tab and click the green tick to the right of the WiVRn entry.
+- Optionally check the Input Devices tab and set it to WiVRn in the same way, if needed.
+
+### Lastly, put your headset back on and you can now play any SteamVR native games!
+
+Native SteamVR games tested:
+
+
 
 
 
