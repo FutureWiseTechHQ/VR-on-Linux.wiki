@@ -41,7 +41,12 @@ The Microsoft Windows Desktop Runtime installer will come up. Click **Install**.
 
 ## Launch and inject
 
-Use [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR) to get into SteamVR on your Quest 3.
+If using ALVR, use [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR) to get into SteamVR on your Quest 3.
+
+If using WiVRn, refer to one of the following to get started and WiVRn launched:
+
+- [Reference 2.1: Wireless WiVRn Connection Steps, Every Time](Part-2-WiVRn-Setup-and-Usage#reference-21-wireless-wivrn-connection-steps-every-time)
+- [Reference 2.3 - Cabled WiVRn Connection Steps Each Time](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-23---cabled-wivrn-connection-steps-each-time)
 
 Launch **GTA San Andreas Definitive Edition**.
 
