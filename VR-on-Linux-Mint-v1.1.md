@@ -28,8 +28,8 @@ This guide comes in three parts:
 
 ## Part 2: WiVRn Setup and Usage
 
-- [Part 2A: WiVRn for wireless Quest 3 PCVR Gaming](Part-2:-WiVRn-Setup-and-Usage)
-- [Part 2B: Cabled WiVRn Setup and Usage](Part-2B:-Cabled-WiVRn-Setup-and-Usage)
+- [Wireless WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
+- [Cabled WiVRn Setup and Usage](Part-2B-Cabled-WiVRn-Setup-and-Usage)
 
 ## Part 3: UEVR-based Modding Guide
 
