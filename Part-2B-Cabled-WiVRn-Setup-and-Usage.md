@@ -54,7 +54,7 @@ Native SteamVR games tested:
 
 Once you've confirmed everything functions, optimise the graphics:
 
-## Reference 2.2: Best Graphics settings for WiVRn gaming
+## Reference 2.2: Best Graphics settings for WiVRn Gaming
 
 - Launch WiVRn in headset
 - Ensure you're not connected to PC from the Quest 3 app
