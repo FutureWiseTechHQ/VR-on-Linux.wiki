@@ -43,9 +43,40 @@ Use the Meta Horizon app on your phone and make sure Developer Mode is enabled f
 - Click the Output devices tab and click the green tick to the right of the WiVRn entry.
 - Optionally check the Input Devices tab and set it to WiVRn in the same way, if needed.
 
-### Lastly, put your headset back on and you can now play any SteamVR native games!
+### Now put your headset on and test a game / some games
 
 Native SteamVR games tested:
+
+- Beatsaber
+- Ragnarok
+- Bootstrap Island
+- Wrath: Aeon of Ruin VR - Brutal Edition
+
+Once you've confirmed everything functions, optimise the graphics:
+
+## 5) Best Graphics settings for WiVRn gaming
+
+- Launch WiVRn in headset
+- Ensure you're not connected to PC from the Quest 3 app
+- Motion-controller-click Post Processing and set both OpenXR options to Quality
+
+Now click Settings, and ensure the following:
+
+- Refresh rate: 120
+- Render resolution: Slide all the way to the right (max) which is 150%
+- Leave Foveated encoding at default (50%)
+- Code: AV1, 10-bit
+- Slide Bitrate all the way to the right (200Mb/s)
+- Enable High power mode
+- Optionally keep microphone enabled
+- Deselect hand and body tracking if not needed
+
+> Now, test a graphically demanding game and notice the difference! Huge difference for me testing Bootstrap Island before and after applying these settings!
+
+
+
+
+
 
 
 
