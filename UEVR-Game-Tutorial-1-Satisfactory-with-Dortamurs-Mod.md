@@ -250,7 +250,7 @@ After a few seconds, Satisfactory will open in the background. Use SteamVR’s b
 
 Also, if using ALVR, ensure SteamVR resolution is set to roughly **150–250%**, and Satisfactory in-game graphics are set to **High** or **Ultra** if your performance allows.
 
-If using WiVRn, see [Reference 2.2: Best Graphics settings for WiVRn Gaming](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming) for the best graphical settings.
+If using WiVRn, see [Reference 2.2 - Best Graphics settings for WiVRn Gaming](Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming) for the best graphical settings.
 
 
 Enjoy.
