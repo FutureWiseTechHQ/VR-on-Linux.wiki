@@ -1,4 +1,4 @@
-## How to Add and Pin a Window in-game using Quest 3, ALVR, and WayVR
+## How to Add and Pin a Window in-game using WayVR
 
 By default when using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here.
 
@@ -57,9 +57,9 @@ To open the interface in-game, double tap the **Y** button on your left Quest 3 
 2. The keyboard will appear and you can twist your left wrist to access the controls.
 3. Add a new set using the keyboard hamburger menu.
 4. Use your wrist to open the bottom-left icon’s link to Monado.
-5. Navigate to apps and choose your browser of choice.
+5. Navigate to apps and choose your browser or app of choice.
 
-I tested with Ungoogled Chromium, but feel free to test with any browser.
+For ALVR, with its WayVR limitations, I tested with Ungoogled Chromium, but feel free to test with any browser.
 
 Once selected, that browser will come up.
 
@@ -85,11 +85,21 @@ Grab and move the window to above where you normally look.
 6. Use your right controller to position the window to the left of your left hand.
 7. Untwist your wrist again so that the window stays fairly hidden during normal gameplay.
 
-### Limitations
+### Limitations when using ALVR with WayVR
 
 WayVR using this setup is extremely limited.
 
-For example, a thin and tall Twitch-style chat window is **not** possible without Wayland or WiVRn. Since WiVRn is not included in this version of the guide, this section stays limited to the working ALVR approach.
+For example, a thin and tall Twitch-style chat window is **not** possible when using ALVR.
+
+## If using WiVRn
+
+If you're coming from the new WiVRn part of this guide, you have much more functionality with WayVR than with ALVR.
+
+If you're a streamer and want to pin a thin and tall window in the environment or your wrist:
+
+- Select the app to use such as a browser or a chat application (Dipi recommends the java based Chatty app)
+- Choose all the options on the right of the setup window (e.g. tall, etc)
+- Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
 
 ---
 ## *Navigation*
