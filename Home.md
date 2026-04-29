@@ -4,11 +4,11 @@ Here you can read the full text of "How To Play VR on Linux (with a Quest 3 and 
 
 ## Versions:
 
-- [VR on Linux Mint, v1.1-rev1](VR-on-Linux-Mint-v1.1)
+- [VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
 
-> *Released Satuday 18th April 2026.*
+> *Released Wednesday 29th April 2026.*
 
-> Note: this supercedes the PDF version with a couple of lines that have been updated.
+> Note: this supersedes both v1.1-rev1 on the wiki, and the PDF version.
 
 Cheers!
 
