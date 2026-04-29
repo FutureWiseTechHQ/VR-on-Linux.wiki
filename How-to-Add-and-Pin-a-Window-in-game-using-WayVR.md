@@ -158,7 +158,9 @@ Comment=Twitch chat for WayVR
 Exec=/usr/bin/java -jar /home/(YourUsername)/Applications/Chatty/Chatty.jar
 Icon=/home/(YourUsername)/Applications/Chatty/img/chatty_new_4.png
 Terminal=false
-Categories=Utility;
+StartupNotify=false
+Categories=Network;Chat;X-WiVRn-VR;
+NoDisplay=false
 ```
 
 Save and close the text editor.
