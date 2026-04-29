@@ -108,11 +108,9 @@ See [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR) and replace each "ALVR" r
 
 See [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR) for the full WayVR usage guide, including notes specific to WiVRn, which gives much more functionality than ALVR does!
 
+---
+## *Navigation*
 
+Next Page: [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR)
 
-
-
-
-
-
-# Next: Do These Steps In Any Case:
+[← Back to Contents page](VR-on-Linux-Mint-v1.1)
