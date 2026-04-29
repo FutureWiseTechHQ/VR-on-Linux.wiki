@@ -33,7 +33,7 @@ For wiVRn, the important settings are:
 in-game graphics settings
 - Proton/game launch options
 
-### Prerequisite: Get and configure Flatpak with Flathub, if you haven’t already got them
+## 1) Prerequisite: Get and configure Flatpak with Flathub, if you haven’t already got them
 
 ```bash
 sudo apt update
