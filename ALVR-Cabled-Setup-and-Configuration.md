@@ -124,4 +124,4 @@ So the lesson for each SteamVR native game you try is: **try different compatibi
 
 Next Page: [Reference 1.1 - Cabled ALVR Startup Steps, each time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time)
 
-[← Back to Contents page](VR-on-Linux-Mint-v1.1)
+[← Back to Contents page](VR-on-Linux-Mint-v1.2)
