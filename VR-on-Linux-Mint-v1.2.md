@@ -28,7 +28,7 @@ This guide comes in three parts:
 ## Part 2: WiVRn Setup and Usage
 
 - [Wireless WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
-- [Reference 2. - Wireless WiVRn Connection Steps, Every Time](Part-2-WiVRn-Setup-and-Usage#reference-21-wireless-wivrn-connection-steps-every-time)
+- [Reference 2.1 - Wireless WiVRn Connection Steps, Every Time](Part-2-WiVRn-Setup-and-Usage#reference-21-wireless-wivrn-connection-steps-every-time)
 - [Cabled WiVRn Setup and Usage](Cabled-WiVRn-Setup-and-Usage)
 - [Reference 2.2 - Best Graphics settings for WiVRn Gaming](Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming)
 - [Reference 2.3 - Cabled WiVRn Connection Steps Each Time](Cabled-WiVRn-Setup-and-Usage#reference-23---cabled-wivrn-connection-steps-each-time)
@@ -39,7 +39,7 @@ This guide comes in three parts:
 
 - [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
 - [UEVR Game Tutorial 1 - Satisfactory with Dortamur’s mod](UEVR-Game-Tutorial-1-Satisfactory-with-Dortamurs-Mod)
-- [Reference 2.1 - Satisfactory startup steps, each time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
+- [Reference 3.1 - Satisfactory startup steps, each time](Reference-2.1-Satisfactory-Startup-Steps-Each-Time)
 - [UEVR Game Tutorial 2 - GTA San Andreas Definitive Edition](UEVR-Game-Tutorial-2-GTA-San-Andreas-Definitive-Edition)
 - [How to try different Proton versions (including GE Proton) with UEVR games](UEVR-Game-Tutorial-2-GTA-San-Andreas-Definitive-Edition#how-to-try-different-proton--proton-ge-versions)
 - [UEVR Game Tutorial 3 - Resident Evil 2 Remake](UEVR-Game-Tutorial-3-Resident-Evil-2-Remake)
