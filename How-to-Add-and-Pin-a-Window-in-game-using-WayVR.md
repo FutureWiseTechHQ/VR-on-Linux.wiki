@@ -2,7 +2,7 @@
 
 By default when using Windows SteamVR, there’s usually a `+` button on the bottom panel of the in-headset SteamVR interface, but it’s missing here on Linux.
 
-The best way I've found to add and pin a window is to use **WayVR**. However, it has major limitations with ALVR because it really prefers WiVRn. This page of the Guide is for each runtime method...
+The best way I've found to add and pin a window is to use **WayVR**. However, it has major limitations with ALVR , and even with wiVRn, it fails to open tall and narrow browser windows. This page of the Guide is for each runtime method...
 
 ### Install WayVR
 
@@ -60,13 +60,9 @@ If it doesn’t appear, exit SteamVR and relaunch it.
 7. You'll only see WayVR as a running application. To access your VR games, click the START left-side tab button.
 8. Launch a game.
 
-
-
 ### Use WayVR
 
 To open the interface in-game, double tap the **Y** button on your left Quest 3 controller. 
-
-Double-tapping **B** on the right controller also works.
 
 ### How to open a browser window
 
@@ -102,11 +98,11 @@ Grab and move the window to above where you normally look.
 6. Use your right controller to position the window to the left of your left hand.
 7. Untwist your wrist again so that the window stays fairly hidden during normal gameplay.
 
-### Limitations when using ALVR with WayVR
+### Limitations with WayVR for both ALVR **and** WiVRn
 
 WayVR using this setup is extremely limited.
 
-For example, a thin and tall Twitch-style chat window is **not** possible when using ALVR.
+For example, a thin and tall Twitch-style chat window is **not** possible when using ALVR for browser app and not even for dedicated Twitch chat apps.
 
 ## If using WiVRn
 
@@ -115,8 +111,69 @@ If you're coming from the new WiVRn part of this guide, you have much more funct
 If you're a streamer and want to pin a thin and tall window in the environment or your wrist:
 
 - Select the app to use such as a browser or a chat application (Dipi recommends the java based Chatty app)
-- Choose all the options on the right of the setup window (e.g. tall, etc)
+- Choose all the options on the right of the setup window (e.g. tall, etc) - except keep Native mode **on** as Compatibility mode doesn't let any app window launch correctly.
 - Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
+
+## How to get a thin and narrow chat window using WiVRn + Chatty
+
+You have to download and install an app called Chatty:
+
+First, make sure you have the java runtime on your system:
+
+```bash
+sudo apt install default-jre
+```
+Make sure you have the unzip command-line program:
+
+```bash
+sudo apt install unzip
+```
+
+Second, visit https://github.com/chatty/chatty/releases and download the standard .zip file. At the time of writing it's "Chatty_0.28.zip".
+
+Download it to your Downloads folder.
+
+Run this command to extract it to your Applications folder:
+
+```bash
+unzip ~/Downloads/Chatty*.zip -d ~/Applications/Chatty
+```
+
+### Third, make Chatty a 'real' app:
+
+Open Terminal and enter:
+
+```bash
+xed ~/.local/share/applications/Chatty.desktop
+```
+
+Paste in the following, replacing `(YourUsername)` with your actual home folder username:
+
+```ini
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Chatty
+Comment=Twitch chat for WayVR
+Exec=/usr/bin/java -jar /home/(YourUsername)/VRonMint/Chatty/Chatty.jar
+Icon=/home/(YourUsername)/VRonMint/Chatty/img/chatty_new_4.png
+Terminal=false
+Categories=Utility;
+```
+
+Save and close the text editor.
+
+> Note: `Exec` must be an absolute path. It cannot be relative.
+
+Now update the app database, and restart Cinnamon:
+
+```bash
+update-desktop-database ~/.local/share/applications
+cinnamon -r &
+```
+
+Now you can search for Chatty in the Menu, launch it, and pin it to the panel or dock for easier access.
+
 
 ---
 ## *Navigation*
