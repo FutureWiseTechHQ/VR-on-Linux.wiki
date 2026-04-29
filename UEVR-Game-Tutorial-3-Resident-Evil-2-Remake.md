@@ -55,6 +55,14 @@ REFramework’s Proton/Linux instructions say to add this exact launch option in
 WINEDLLOVERRIDES="dinput8.dll=n,b" %command%
 ```
 
+But if using WiVRn, it needs to be **in addition to** the default WiVRn specifying command. 
+
+So the full launch option string of text for WiVRn is:
+
+```bash
+PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 PRESSURE_VESSEL_FILESYSTEMS_RW=/var/lib/flatpak/app/io.github.wivrn.wivrn WINEDLLOVERRIDES="dinput8.dll=n,b" %command%
+```
+
 Add it in:
 
 `Steam Library → RE2 → Right-click → Properties → General`
