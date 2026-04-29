@@ -22,7 +22,6 @@ This guide comes in three parts:
 - [ALVR Cabled Setup and Configuration](ALVR-Cabled-Setup-and-Configuration)
 - [Reference 1.1 - Cabled ALVR Startup Steps Each Time](Reference-1.1-Cabled-ALVR-Startup-Steps-Each-Time)
 - [Reference 1.2 - Best quality ALVR and SteamVR Settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings)
-- [Why ALVR and not WiVRn?](Why-ALVR-and-not-WiVRn)
 - [Clean up unwanted .desktop files from Cinnamon menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
 - [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR)
 
