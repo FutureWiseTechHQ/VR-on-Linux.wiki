@@ -65,7 +65,7 @@ Once selected, that browser will come up.
 
 You can then log in to Twitch or YouTube, for example, to have some accompaniment while gaming in VR. You can float the window anywhere you like.
 
-### Streamer use
+## Streamer use
 
 If you are a streamer, log in to Twitch, go to your chat, click the cog, and pop out a chat window.
 
