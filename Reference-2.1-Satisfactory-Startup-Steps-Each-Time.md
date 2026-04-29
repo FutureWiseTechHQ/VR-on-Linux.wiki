@@ -1,5 +1,7 @@
 ### Reference 2.1 - Satisfactory startup steps, each time
 
+## ALVR version:
+
 1. Make sure Quest 3 and PC are on the same network, even if the PC connects via Ethernet.
 2. Open the ALVR app on Quest 3. Wi-Fi needs to be on for this, even when using cable.
 3. Start Steam independently on Linux Mint.
@@ -24,6 +26,35 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/52
 12. Click **Inject**. Wait a few seconds, and Satisfactory will appear in 3D behind SteamVR’s interface. Use the SteamVR bottom panel to click the Satisfactory app icon.
 
 Et voila.
+
+## Wireless WiVRn version:
+
+> Ensure your Quest 3 and PC are on the same network, ideally with the PC connected via Ethernet cable, and with a 5 or 6 GHz wireless network.
+
+The startup steps are (for Wireless):
+
+- 1) Start the WiVRn app on desktop.
+- 2) Start WiVRn on Quest 3.
+- 3) Connect to the PC from the headset.
+- 4) Enter PIN shown from this screen (this is only necessary the first time, as the apps remember the pairing).
+- 5) Start a VR application on the PC.
+- 6) Launch **Satisfactory** from the WiVRn dashboard.
+- 7) Using the mouse, open your save file or create a new one and load into the world.
+- 8) Pause using the Escape key, alt-tab to the Terminal, and paste in this command:
+
+```bash
+SteamAppId=526870 \
+SteamGameId=526870 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" \
+"$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run \
+"$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
+```
+
+- 9) Review UEVR settings if needed.
+- 10) Click **Inject**. Wait a few seconds, and Satisfactory will appear in 3D behind SteamVR’s interface. Use the SteamVR bottom panel to click the Satisfactory app icon.
+
+Et voila, aussi!
 
 ---
 ## *Navigation*
