@@ -75,7 +75,17 @@ Now click Settings, and ensure the following:
 
 If you encounter any instability, experiment with lower bitrates and if still not stable, try changing the codec.
 
+## 6) Reference 2.2 Cabled WiVRn Connection Steps Each Time
 
+Click here to view [Reference 2.2 Cabled WiVRn Connection Steps Each Time](Reference 2.2 Cabled WiVRn Connection Steps Each Time)
+
+## 7) UEVR modded games
+
+See [UEVR Guide for Linux VR](UEVR Guide for Linux VR) and replace each "ALVR" reference with WiVRn
+
+## 8) Getting a thin and tall overlay, useful for streamers
+
+to complete....
 
 
 
