@@ -102,11 +102,11 @@ Copied from the previous page, for convenience...
 
 ## 5) UEVR modded games
 
-See [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR) and replace each "ALVR" reference with WiVRn
+See [UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR) and replace each "ALVR" reference with WiVRn.
 
 ## 6) Getting a thin and tall overlay, useful for streamers
 
-to complete....
+See [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR) for the full WayVR usage guide, including notes specific to WiVRn, which gives much more functionality than ALVR does!
 
 
 
