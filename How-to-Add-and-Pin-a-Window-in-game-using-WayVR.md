@@ -155,8 +155,8 @@ Version=1.0
 Type=Application
 Name=Chatty
 Comment=Twitch chat for WayVR
-Exec=/usr/bin/java -jar /home/(YourUsername)/VRonMint/Chatty/Chatty.jar
-Icon=/home/(YourUsername)/VRonMint/Chatty/img/chatty_new_4.png
+Exec=/usr/bin/java -jar /home/(YourUsername)/Applications/Chatty/Chatty.jar
+Icon=/home/(YourUsername)/Applications/Chatty/img/chatty_new_4.png
 Terminal=false
 Categories=Utility;
 ```
