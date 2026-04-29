@@ -62,7 +62,7 @@ Once you've confirmed everything functions, optimise the graphics:
 
 Now click Settings, and ensure the following:
 
-- Refresh rate: 120
+- Refresh rate: 90
 - Render resolution: Slide all the way to the right (max) which is 150%
 - Leave Foveated encoding at default (50%)
 - Code: AV1, 10-bit
