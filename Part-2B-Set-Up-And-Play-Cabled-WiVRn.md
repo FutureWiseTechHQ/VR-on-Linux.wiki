@@ -73,6 +73,8 @@ Now click Settings, and ensure the following:
 
 > Now, test a graphically demanding game and notice the difference! Huge difference for me testing Bootstrap Island before and after applying these settings!
 
+If you encounter any instability, experiment with lower bitrates and if still not stable, try changing the codec.
+
 
 
 
