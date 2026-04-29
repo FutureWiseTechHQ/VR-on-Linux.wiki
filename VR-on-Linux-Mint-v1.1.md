@@ -29,7 +29,10 @@ This guide comes in three parts:
 ## Part 2: WiVRn Setup and Usage
 
 - [Wireless WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
+- [Reference 2.1: Wireless WiVRn Connection Steps, Every Time](Part-2-WiVRn-Setup-and-Usage#reference-21-wireless-wivrn-connection-steps-every-time)
 - [Cabled WiVRn Setup and Usage](Part-2B-Cabled-WiVRn-Setup-and-Usage)
+- [Reference 2.2: Best Graphics settings for WiVRn Gaming](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming)
+- [Reference 2.3 - Cabled WiVRn Connection Steps Each Time](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-23---cabled-wivrn-connection-steps-each-time)
 
 ## Part 3: UEVR-based Modding Guide
 
