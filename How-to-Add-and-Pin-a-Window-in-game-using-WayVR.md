@@ -104,6 +104,8 @@ If you're a streamer and want to pin a thin and tall window in the environment o
 ---
 ## *Navigation*
 
-Next Page: [Part 2: WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
+Option 1: [Part 2: WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
+
+Option 2: [Part 3: UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
