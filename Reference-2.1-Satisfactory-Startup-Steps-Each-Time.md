@@ -56,6 +56,33 @@ STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/52
 
 Et voila, aussi!
 
+## Cabled WiVRn version:
+
+With everything disconnected and apps closed:
+
+- 1) Start WiVRn dashboard on desktop
+- 2) Connect the cable from PC to Quest 3
+- 3) In headset, click the USB Detected notification. A file manager window should appear on the desktop.
+- 4) Launch the WiVRn app in-headset; you should see your PC's name there
+- 5)Back on desktop WiVRn, click "Connect (wired)" next to USB.
+- 6) Launch **Satisfactory** from the WiVRn dashboard.
+- 7) Using the mouse, open your save file or create a new one and load into the world.
+- 8) Pause using the Escape key, alt-tab to the Terminal, and paste in this command:
+
+```bash
+SteamAppId=526870 \
+SteamGameId=526870 \
+STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.steam/debian-installation" \
+STEAM_COMPAT_DATA_PATH="$HOME/.steam/debian-installation/steamapps/compatdata/526870" \
+"$HOME/.steam/steam/compatibilitytools.d/GE-Proton10-17/proton" run \
+"$HOME/VRonMint/SatisfactoryVR/uevrNightly01127/UEVRInjector.exe"
+```
+
+- 9) Review UEVR settings if needed.
+- 10) Click **Inject**. Wait a few seconds, and Satisfactory will appear in 3D behind SteamVR’s interface. Use the SteamVR bottom panel to click the Satisfactory app icon.
+
+Et voila, aussi aussi!
+
 ---
 ## *Navigation*
 
