@@ -90,7 +90,7 @@ With everything disconnected and apps closed:
 - Optional: Turn off Wi-Fi on the Quest 3 and return to WiVRn app. It will still work.
 - Play!
 
-## Reference 2.4: WiVRn Usage Guide
+## Reference 2.4: WiVRn in-game usage guide
 
 Copied from the previous page, for convenience...
 
