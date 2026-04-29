@@ -24,7 +24,7 @@ This guide comes in three parts:
 - [Reference 1.2 - Best quality ALVR and SteamVR Settings](Reference-1.2-Best-quality-ALVR-and-SteamVR-Settings)
 - [Why ALVR and not WiVRn?](Why-ALVR-and-not-WiVRn)
 - [Clean up unwanted .desktop files from Cinnamon menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
-- [How to Add and Pin a Window in-game using Quest 3, ALVR, and WayVR](How-to-Add-and-Pin-a-Window-in-game-using-Quest-3-ALVR-and-WayVR)
+- [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR)
 
 ## Part 2: WiVRn Setup and Usage
 
@@ -33,6 +33,7 @@ This guide comes in three parts:
 - [Cabled WiVRn Setup and Usage](Part-2B-Cabled-WiVRn-Setup-and-Usage)
 - [Reference 2.2: Best Graphics settings for WiVRn Gaming](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-22-best-graphics-settings-for-wivrn-gaming)
 - [Reference 2.3 - Cabled WiVRn Connection Steps Each Time](Part-2B-Cabled-WiVRn-Setup-and-Usage#reference-23---cabled-wivrn-connection-steps-each-time)
+- [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR)
 
 ## Part 3: UEVR-based Modding Guide
 
