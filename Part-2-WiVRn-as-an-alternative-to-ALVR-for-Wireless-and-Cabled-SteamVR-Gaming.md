@@ -118,7 +118,7 @@ Now, follow the step in step 8 below to connect and play a VR game.
 
 > Note: To access the WiVRn menu while in VR, click the two Quest 3 thumbsticks down at the same time.
 
-## 8) Every-Time Quest 3 to PC wireless WiVRn Connection Steps
+## Reference 2.1: Wireless WiVRn Connection Steps, Every Time
 
 > Ensure your Quest 3 and PC are on the same network, ideally with the PC connected via Ethernet cable, and with a 5 or 6 GHz wireless network.
 
@@ -130,7 +130,7 @@ The startup steps are (for Wireless):
 - 4) Enter PIN shown from this screen (this is only necessary the first time, as the apps remember the pairing).
 - 5) Start a VR application on the PC.
 
-## 9) Troubleshooting the connection
+## 8) Troubleshooting the connection
 
 If, after setup and initial successful connection, there are connection issues,
 
@@ -139,7 +139,7 @@ If, after setup and initial successful connection, there are connection issues,
 - Launch the app on Quest 3
 - Ensure on the desktop app that the server "running" button is ON
 
-## 10) WiVRn usage guide
+## 9) WiVRn usage guide
 
 > To **MOVE any WiVRn windows**, in-headset, point your touch controller at it, hold the grab button, and move it.
 
