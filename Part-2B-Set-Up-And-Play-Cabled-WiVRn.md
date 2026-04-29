@@ -75,15 +75,26 @@ Now click Settings, and ensure the following:
 
 If you encounter any instability, experiment with lower bitrates and if still not stable, try changing the codec.
 
-## 6) Reference 2.3 - Cabled WiVRn Connection Steps Each Time
+## Reference 2.3 - Cabled WiVRn Connection Steps Each Time
 
-Click here to view [Reference 2.3 Cabled WiVRn Connection Steps Each Time](Reference 2.3 Cabled WiVRn Connection Steps Each Time)
+With everything disconnected and apps closed:
 
-## 7) UEVR modded games
+- Start WiVRn dashboard on desktop
+- Connect the cable from PC to Quest 3
+- In headset, click the USB Detected notification. A file manager window should appear on the desktop.
+- Launch the WiVRn app in-headset; you should see your PC's name there
+- Back on desktop WiVRn, click "Connect (wired)" next to USB. 
+
+> If successful, you'll see a grid of games in your headset and the desktop WiVRn dashboard will show, under Headset Status, "Headset : Meta Quest 3 : Disconnect".
+
+- Optional: Turn off Wi-Fi on the Quest 3 and return to WiVRn app. It will still work.
+- Play!
+
+## 5) UEVR modded games
 
 See [UEVR Guide for Linux VR](UEVR Guide for Linux VR) and replace each "ALVR" reference with WiVRn
 
-## 8) Getting a thin and tall overlay, useful for streamers
+## 6) Getting a thin and tall overlay, useful for streamers
 
 to complete....
 
