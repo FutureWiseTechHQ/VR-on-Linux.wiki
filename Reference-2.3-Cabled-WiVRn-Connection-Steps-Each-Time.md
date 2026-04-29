@@ -1,4 +1,4 @@
-# Reference 2.2: Cabled WiVRn Connection Steps, Each Time
+# Reference 2.3: Cabled WiVRn Connection Steps, Each Time
 
 With everything disconnected and apps closed:
 
