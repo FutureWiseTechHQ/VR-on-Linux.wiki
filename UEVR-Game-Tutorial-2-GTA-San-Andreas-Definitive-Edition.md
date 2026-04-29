@@ -89,6 +89,10 @@ One source to get an idea of which proton versions others have successfully used
 
 ..where you can search for the game to get an idea of the consensus of the most commonly used proton/proton-GE version used.
 
+### Important Note
+
+> Changing compatibility options (such as Proton version) in Steam DOES apply to WiVRn as well. It's only SteamVR that doesn't. The rest of Steam proper, does.
+
 The reliable way to ensure things work as expected when switch proton versions for a game is (for example with Proton 9.0):
 - 1. In Steam, set GTA San Andreas Definitive Edition to Proton 9.0 in Properties > Compatibility.
 - 2. Reinsatll the Microsoft .Net 6.x runtime using the proton version of your choice. 
