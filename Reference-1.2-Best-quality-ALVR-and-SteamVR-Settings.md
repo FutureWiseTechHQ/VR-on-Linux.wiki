@@ -70,6 +70,6 @@ Adjust as necessary for different games. You can do this on a per-game basis for
 ---
 ## *Navigation*
 
-Next Page: [Why ALVR and not WiVRn](Why-ALVR-and-not-WiVRn)
+Next Page: [Clean up Unwanted Desktop Files from Cinnamon Menu](Clean-up-Unwanted-Desktop-Files-from-Cinnamon-Menu)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.1)
