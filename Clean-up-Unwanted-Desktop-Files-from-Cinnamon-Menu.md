@@ -18,4 +18,4 @@ Now open **System Settings**, go to **Privacy**, and switch off **Remember recen
 
 Next Page: [How to Add and Pin a Window in game using WayVR](How-to-Add-and-Pin-a-Window-in-game-using-WayVR)
 
-[← Back to Contents page](VR-on-Linux-Mint-v1.1)
+[← Back to Contents page](VR-on-Linux-Mint-v1.2)
