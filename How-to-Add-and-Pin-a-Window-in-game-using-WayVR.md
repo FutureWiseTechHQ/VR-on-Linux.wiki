@@ -139,7 +139,7 @@ WayVR using this setup is extremely limited.
 
 For example, a thin and tall Twitch-style chat window is **not** possible for browser apps and not even for dedicated Twitch chat apps, **except for Firefox** running using the compatibility (cage) option, which seems to be the only working solution for a tall and narrow window.
 
-### Troubleshooting
+## Troubleshooting
 
 Initially, despite following all the steps above with WiVRn's path, even Firefox would not open in the virtual environment. 
 
