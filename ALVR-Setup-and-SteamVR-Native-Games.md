@@ -1,3 +1,13 @@
+## Important Note
+
+If, after trying WiVRn, you decide, like me, that ALVR is better in every way, **remember** to do the following:
+
+- Launch SteamVR on desktop
+- Click the horizontal three lines hamburger menu in the small SteamVR popup box
+- Click Settings
+- Click the OpenXR side tab, and set "Current OpenXR Runtime" to SteamVR
+- You can leave any and all **WiVRn launch options** (including combined Nvidia-selecting AND wiVRn-selecting text) just as they are - ALVR still works just fine with them there, on each game's right-click **properties: general** launch options.
+
 > Note: The numbering system continues on from the Mint installation page, onwards, and is kept in this Wiki to replicate the original PDF Guide.
 
 ## 7. Install ALVR on Quest 3 from the in-headset store
