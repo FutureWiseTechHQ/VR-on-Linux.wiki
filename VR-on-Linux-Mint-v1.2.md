@@ -7,7 +7,7 @@
 
 *by FutureOnVR*
 
-*v1.2 - Updated on this Wiki **ONLY**, Wednesday, 29th April 2026*
+*v1.2 - Updated on this Wiki **ONLY**, Thursday 30th April 2026*
 
 ## Contents
 
