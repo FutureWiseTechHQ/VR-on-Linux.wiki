@@ -103,7 +103,7 @@ To open the interface in-game, double tap the **Y** button on your left Quest 3 
 4. Use your wrist to open the bottom-left icon’s link to Monado.
 5. Navigate to apps and choose your browser or app of choice.
 
-For ALVR, with its WayVR limitations, I tested with Ungoogled Chromium, but feel free to test with any browser.
+For standard normal widescreen windows, I tested with UnGoogled Chromium, Brave, and Firefox, all of which worked fine in **native compatibility* mode and default launch options (1440p and 
 
 Once selected, that browser will come up.
 
