@@ -186,7 +186,30 @@ In the top menu-bar, click Channels: Join Channel. Now paste in a twitch URL (i.
 
 Now fully **close** the Chatty app.
 
-Finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - open Apps and open Chatty, using Native mode, 480p, and the right-most shape option. Then click launch.
+## Install the 'cage' compatibility layer
+
+This was the missing piece to getting a tall and narrow window working for browsers and the Chatty app.
+
+```bash
+sudo apt update
+sudo apt install cage -y
+```
+
+Check it's install path is /usr/bin/cage and what version number it is:
+
+
+```bash
+which cage
+cage -v
+```
+
+### What is cage, exactly?
+
+> Cage is a minimal Wayland kiosk compositor. Some WayVR/wiVRn overlay workflows require it, such as WayVR, to function properly, especially on Linux Mint Cinnamon with its X11 windowing system, because it provides a simple Wayland (a newer windowing system) environment for VR overlay windows/apps to launch into.
+
+Now, finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - open Apps and open Chatty or a web browser, using **compatibility mode**, 480p, and the right-most shape option, named **tall**. Then click launch. 
+
+That will now open a tall and narrow window (or the Chatty app). Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
 
 
 
