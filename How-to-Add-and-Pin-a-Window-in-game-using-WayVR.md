@@ -226,8 +226,8 @@ Now fully **close** the Chatty app.
 ---
 ## *Navigation*
 
-Option 1: [Part 2: WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
+Option 1: If you've just finished ALVR setup, and want to try WiVRn: [Part 2: WiVRn Setup and Usage](Part-2-WiVRn-Setup-and-Usage)
 
-Option 2: [Part 3: UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
+Option 2: If you've finished WiVRn setup, or want to skip it: [Part 3: UEVR Guide for Linux VR](UEVR-Guide-for-Linux-VR)
 
 [← Back to Contents page](VR-on-Linux-Mint-v1.2)
