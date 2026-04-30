@@ -211,8 +211,20 @@ Now, finally, connect Quest to PC using the usual steps, and once in-game, or ev
 
 That will now open a tall and narrow window (or the Chatty app). Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
 
+### Troubleshooting
 
+The first time I tried to launch Chatty or Degoogled Chromium browser in WayVR, nothing happened, and when back on desktop, they wouldn't launch at all. When I restarted and opened Degoogled Chromium, it started maximised and when I clicked the maximise button, it went into a tall and narrow shape! 
 
+Here are some troubleshooting steps. First, kill any stuck browser/cage/wayVR remnants:
+
+```bash
+pkill -f cage
+pkill -f wayvr
+pkill -f chromium
+pkill -f chrome
+pkill -f brave
+pkill -f chatty
+```
 
 
 
