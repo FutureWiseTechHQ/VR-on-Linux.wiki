@@ -1,6 +1,6 @@
 ## Important Note
 
-If, after trying WiVRn, you decide, like me, that ALVR is better in every way, **remember** to do the following:
+If, after trying WiVRn, you decide, like me, that ALVR is better in every way, (including for streamers) **remember** to do the following:
 
 - Launch SteamVR on desktop
 - Click the horizontal three lines hamburger menu in the small SteamVR popup box
