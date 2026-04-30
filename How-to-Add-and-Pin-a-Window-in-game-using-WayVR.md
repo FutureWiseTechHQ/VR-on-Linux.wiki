@@ -34,6 +34,35 @@ You should see the AppImage marked executable, such as `-rwxr-xr-x`.
 
 Double-click the file in the file manager to start it.
 
+## Install the 'cage' compatibility layer
+
+This was the missing piece to getting a tall and narrow window working.
+
+```bash
+sudo apt update
+sudo apt install cage -y
+```
+
+Check it's install path is /usr/bin/cage and what version number it is:
+
+
+```bash
+which cage
+cage -v
+```
+
+### What is cage, exactly?
+
+> Cage is a minimal Wayland kiosk compositor. Some WayVR/wiVRn overlay workflows require it, such as WayVR, to function properly, especially on Linux Mint Cinnamon with its X11 windowing system, because it provides a simple Wayland (a newer windowing system) environment for VR overlay windows/apps to launch into.
+
+Now, finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - open Apps and open Chatty or a web browser, using **compatibility mode**, 480p, and the right-most shape option, named **tall**. Then click launch. 
+
+That will now open a tall and narrow window (or the Chatty app). Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
+
+### Important note
+
+With our Quest 3 + Linux Mint + Nvidia GPU setup, **only Firefox** works in attempting to get a tall and narrow window in the virtual environment. I tried the java based Chatty app (install instructions below, in case you want to try to get it working), and Brave and DeGoogled Chromium browsers, none of which launched in a tall and narrow shape - the browsers DO launch in standard widescreen, though, but the Chatty app doesn't launch at all for me.
+
 ## ALVR instructions
 
 ### Test it with SteamVR
@@ -82,9 +111,9 @@ You can then log in to Twitch or YouTube, for example, to have some accompanimen
 
 If you are a streamer, log in to Twitch, go to your chat, click the cog, and pop out a chat window.
 
-Then you have two options:
+Then you have two positioning options:
 
-#### A. Float it above your normal field of view
+#### A. Float it above/below/to-the-side-of your normal field of view
 
 Grab and move the window to above where you normally look.
 
@@ -102,21 +131,17 @@ Grab and move the window to above where you normally look.
 
 WayVR using this setup is extremely limited.
 
-For example, a thin and tall Twitch-style chat window is **not** possible when using ALVR for browser app and not even for dedicated Twitch chat apps.
+For example, a thin and tall Twitch-style chat window is **not** possible for browser app and not even for dedicated Twitch chat apps, except for Firefox running using the compatibility (cage) option, which seems to be the only working solution for a tall and narrow window.
 
-## If using WiVRn
-
-If you're coming from the new WiVRn part of this guide, you have much more functionality with WayVR than with ALVR.
+## How to get a tall and narrow chat window
 
 If you're a streamer and want to pin a thin and tall window in the environment or your wrist:
 
-- Select the app to use such as a browser or a chat application (Dipi recommends the java based Chatty app)
-- Choose all the options on the right of the setup window (e.g. tall, etc) - except keep Native mode **on** as Compatibility mode doesn't let any app window launch correctly.
+- Select Firefox as the WayVR monado application 
+- Choose compatibility (cage) mode, 720p, and the "tall" shape option. Click launch.
 - Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
 
-## How to get a thin and narrow chat window using WiVRn + Chatty
-
-You have to download and install an app called Chatty:
+## Non-functioning Chatty on our setup. Left here in case you want to try getting it to work
 
 First, make sure you have the java runtime on your system:
 
@@ -135,11 +160,12 @@ Download it to your Downloads folder.
 
 Run this command to extract it to your Applications folder:
 
+
 ```bash
 unzip ~/Downloads/Chatty*.zip -d ~/Applications/Chatty
 ```
 
-### Third, make Chatty a 'real' app:
+Third, make Chatty a 'real' app:
 
 Open Terminal and enter:
 
@@ -186,45 +212,10 @@ In the top menu-bar, click Channels: Join Channel. Now paste in a twitch URL (i.
 
 Now fully **close** the Chatty app.
 
-## Install the 'cage' compatibility layer
-
-This was the missing piece to getting a tall and narrow window working for browsers and the Chatty app.
-
-```bash
-sudo apt update
-sudo apt install cage -y
-```
-
-Check it's install path is /usr/bin/cage and what version number it is:
+> Despite it working fine on a setup with an AMD GPU and Valve's Index VR headset, it does not launch on our setup. I have left these instructions here in case you want to try getting it to work anyway. As mentioned above, the one working solution for a tall and narrow chat window is the Firefox option in compatibility mode and then visiting Twitch and popping out the chat window.
 
 
-```bash
-which cage
-cage -v
-```
 
-### What is cage, exactly?
-
-> Cage is a minimal Wayland kiosk compositor. Some WayVR/wiVRn overlay workflows require it, such as WayVR, to function properly, especially on Linux Mint Cinnamon with its X11 windowing system, because it provides a simple Wayland (a newer windowing system) environment for VR overlay windows/apps to launch into.
-
-Now, finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - open Apps and open Chatty or a web browser, using **compatibility mode**, 480p, and the right-most shape option, named **tall**. Then click launch. 
-
-That will now open a tall and narrow window (or the Chatty app). Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
-
-### Troubleshooting
-
-The first time I tried to launch Chatty or Degoogled Chromium browser in WayVR, nothing happened, and when back on desktop, they wouldn't launch at all. When I restarted and opened Degoogled Chromium, it started maximised and when I clicked the maximise button, it went into a tall and narrow shape! 
-
-Here are some troubleshooting steps. First, kill any stuck browser/cage/wayVR remnants:
-
-```bash
-pkill -f cage
-pkill -f wayvr
-pkill -f chromium
-pkill -f chrome
-pkill -f brave
-pkill -f chatty
-```
 
 
 
