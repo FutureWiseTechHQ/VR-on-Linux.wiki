@@ -71,9 +71,7 @@ With our Quest 3 + Linux Mint + Nvidia GPU setup, **only Firefox** works in atte
 
 I tried the java based Chatty app (install instructions below, in case you want to try to get it working), and Brave and DeGoogled Chromium browsers, none of which launched in a tall and narrow shape - the browsers DO launch in standard widescreen, though, but the Chatty app doesn't launch at all. At the end of this page, I have left instructions on how to install and configure Chatty, just in case you want to try getting it to work.
 
-## ALVR instructions
-
-### Test it with SteamVR
+### ALVR initial step: Test it with SteamVR
 
 Get into SteamVR in the headset using [Reference 1.1 – Connect Quest 3 to SteamVR over cable using ALVR](Reference-1.1-Connect-Quest-3-to-SteamVR-over-Cable-Using-ALVR).
 
@@ -86,7 +84,7 @@ With SteamVR open in-headset:
 
 If it doesn’t appear, exit SteamVR and relaunch it.
 
-## WiVRn instructions
+### WiVRn initial step instructions
 
 1. Launch the WiVRn desktop app, then click Settings
 2. Click Autostart application and click Custom
@@ -97,21 +95,19 @@ If it doesn’t appear, exit SteamVR and relaunch it.
 7. You'll only see WayVR as a running application. To access your VR games, click the START left-side tab button.
 8. Launch a game.
 
-### Use WayVR
+## How to open a browser window
 
-To open the interface in-game, double tap the **Y** button on your left Quest 3 controller. 
-
-### How to open a browser window
-
-1. Open WayVR in-game by double-tapping **Y**.
+1. Open WayVR in-game by double-tapping **Y** on your left Quest 3 motion controller.
 2. The keyboard will appear and you can twist your left wrist to access the controls.
 3. Add a new set using the keyboard hamburger menu.
 4. Use your wrist to open the bottom-left icon’s link to Monado.
-5. Navigate to apps and choose your browser or app of choice.
+5. Navigate to apps and choose an app to launch.
 
-For standard normal widescreen windows, I tested with UnGoogled Chromium, Brave, and Firefox, all of which worked fine in **native compatibility** mode and default launch options (1440p and Wide shape, for me).
+For standard normal widescreen windows, I tested with UnGoogled Chromium, Brave, and Firefox, all of which worked fine in **native compatibility** mode and default launch options (1440p for me, and Wide for all).
 
 Once selected, that browser will come up.
+
+**To close the keyboard** if it's attached to your chosen app, click the three-horizontal-lines hamburger menu on the keyboard, and select "toggle edit mode" and then select "remove from current set" on the window floating in front of the keyboard.
 
 You can then log in to Twitch or YouTube, for example, to have some accompaniment while gaming in VR. You can float the window anywhere you like.
 
