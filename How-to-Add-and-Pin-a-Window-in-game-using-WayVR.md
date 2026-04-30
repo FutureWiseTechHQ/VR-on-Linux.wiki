@@ -137,11 +137,13 @@ Grab and move the window to above where you normally look.
 
 WayVR using this setup is extremely limited.
 
-For example, a thin and tall Twitch-style chat window is **not** possible for browser app and not even for dedicated Twitch chat apps, except for Firefox running using the compatibility (cage) option, which seems to be the only working solution for a tall and narrow window.
+For example, a thin and tall Twitch-style chat window is **not** possible for browser apps and not even for dedicated Twitch chat apps, **except for Firefox** running using the compatibility (cage) option, which seems to be the only working solution for a tall and narrow window.
 
-## How to get a tall and narrow chat window
+### Troubleshooting
 
-If you're a streamer and want to pin a thin and tall window in the environment or your wrist.
+Initially, despite following all the steps above with WiVRn's path, even Firefox would not open in the virtual environment. 
+
+I resolved this by opening the calculator app in WayVR's monado dashboard and then other native apps using native compatibility. Somehow, after doing this, Firefox opened in the tall shape using compatibility mode. You may need to restart the PC and try again, as another troubleshooting step. But the good news is that it **does work**, even if getting it to work properly for the first time requires a bit of fiddling around.
 
 ## Non-functioning Chatty on our setup. Left here in case you want to try getting it to work
 
