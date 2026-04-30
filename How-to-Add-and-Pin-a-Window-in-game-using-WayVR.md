@@ -103,7 +103,7 @@ To open the interface in-game, double tap the **Y** button on your left Quest 3 
 4. Use your wrist to open the bottom-left icon’s link to Monado.
 5. Navigate to apps and choose your browser or app of choice.
 
-For standard normal widescreen windows, I tested with UnGoogled Chromium, Brave, and Firefox, all of which worked fine in **native compatibility* mode and default launch options (1440p and 
+For standard normal widescreen windows, I tested with UnGoogled Chromium, Brave, and Firefox, all of which worked fine in **native compatibility** mode and default launch options (1440p and Wide shape, for me).
 
 Once selected, that browser will come up.
 
@@ -111,7 +111,11 @@ You can then log in to Twitch or YouTube, for example, to have some accompanimen
 
 ## Streamer use
 
-If you are a streamer, log in to Twitch, go to your chat, click the cog, and pop out a chat window.
+If you are a streamer, open the Firefox browser from WayVR's monado dashboard, using the options below, log in to Twitch, go to your chat, click the cog, and pop out a chat window.
+
+- Select Firefox as the WayVR monado application 
+- Choose compatibility (cage) mode, 720p, and the "tall" shape option. Click launch.
+- Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
 
 Then you have two positioning options:
 
@@ -137,11 +141,7 @@ For example, a thin and tall Twitch-style chat window is **not** possible for br
 
 ## How to get a tall and narrow chat window
 
-If you're a streamer and want to pin a thin and tall window in the environment or your wrist:
-
-- Select Firefox as the WayVR monado application 
-- Choose compatibility (cage) mode, 720p, and the "tall" shape option. Click launch.
-- Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
+If you're a streamer and want to pin a thin and tall window in the environment or your wrist.
 
 ## Non-functioning Chatty on our setup. Left here in case you want to try getting it to work
 
