@@ -4,9 +4,11 @@ By default when using Windows SteamVR, there’s usually a `+` button on the bot
 
 The best way I've found to add and pin a window is to use **WayVR**. 
 
-> I initially thought that WayVR with ALVR suffered from major limitations, which would seemingly be resolved by using WiVRn instead. That turned out to be **false**. With the missing piece of the 'cage' compatibility layer, the BEST option for everyone running a Quest 3 + Nvidia GPU setup on Linux Mint is **definitely ALVR**. The reason is that there are game compatibility limitations using WiVRn that simply do not exist with ALVR, which has much better compatibility with native and non-native VR games. Add to that the fact that I have now tested and proved that getting a tall and narrow Twitch chat window in virtual space means ALVR is **also the best choice for streamers**.
+## Important Note
 
-Nonetheless, this page of the Guide provides instructions for both runtimes...
+I initially thought that WayVR with ALVR suffered from major limitations, which would seemingly be resolved by using WiVRn instead. That turned out to be **false**. With the missing piece of the 'cage' compatibility layer, the BEST option for everyone running a Quest 3 + Nvidia GPU setup on Linux Mint is **definitely ALVR**. The reason is that there are game compatibility limitations using WiVRn that simply do not exist with ALVR, which has much better compatibility with native and non-native VR games. Add to that the fact that I have now tested and proved that getting a tall and narrow Twitch chat window in virtual space means ALVR is **also the best choice for streamers**.
+
+> Nonetheless, this page of the Guide provides instructions for both runtimes...
 
 ### Install WayVR
 
