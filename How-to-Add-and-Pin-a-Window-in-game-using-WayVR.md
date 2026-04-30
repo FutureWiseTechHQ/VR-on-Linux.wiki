@@ -61,15 +61,15 @@ cage -v
 
 > Cage is a minimal Wayland kiosk compositor. Some WayVR/wiVRn overlay workflows require it, such as WayVR, to function properly, especially on Linux Mint Cinnamon with its X11 windowing system, because it provides a simple Wayland (a newer windowing system) environment for VR overlay windows/apps to launch into.
 
-Now, finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - you can **try** different apps but the **only one that actually functions as expected is **Firefox**, using **compatibility mode**, 480p, and the right-most shape option, named **tall**. Then click launch. 
+Now, finally, connect Quest to PC using the usual steps, and once in-game, or even from the wiVRn menu, use your wrist to open the Monado dashboard - you can **try** different apps but the **only one that actually functions as expected is **Firefox**, using **compatibility mode**, 720p, and the right-most shape option, named **tall**. Then click launch. 
 
-That will now open a tall and narrow window (or the Chatty app). Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
+That will now open a tall and narrow window. Then, use the grab trigger on your Quest 3 motion controller to move it around and use the pin function to pin it in the environment, such as above normal view, below it, to the side, or attached to the wrist. You can twist your wrist and pin it so that it only appears clearly when you twist your wrist again.
 
 ### Important note
 
 With our Quest 3 + Linux Mint + Nvidia GPU setup, **only Firefox** works in attempting to get a tall and narrow window in the virtual environment. **Just make sure it is not open on the desktop, and then launch it from WayVR's monado dashboard**. 
 
-I tried the java based Chatty app (install instructions below, in case you want to try to get it working), and Brave and DeGoogled Chromium browsers, none of which launched in a tall and narrow shape - the browsers DO launch in standard widescreen, though, but the Chatty app doesn't launch at all for me.
+I tried the java based Chatty app (install instructions below, in case you want to try to get it working), and Brave and DeGoogled Chromium browsers, none of which launched in a tall and narrow shape - the browsers DO launch in standard widescreen, though, but the Chatty app doesn't launch at all. At the end of this page, I have left instructions on how to install and configure Chatty, just in case you want to try getting it to work.
 
 ## ALVR instructions
 
