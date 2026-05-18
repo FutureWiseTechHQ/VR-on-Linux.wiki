@@ -116,7 +116,7 @@ You can then log in to Twitch or YouTube, for example, to have some accompanimen
 If you are a streamer, open the Firefox browser from WayVR's monado dashboard, using the options below, log in to Twitch, go to your chat, click the cog, and pop out a chat window.
 
 - Select Firefox as the WayVR monado application 
-- Choose compatibility (cage) mode, 720p, and the "tall" shape option. Click launch.
+- Choose compatibility (cage) mode, 480p, and the "tall" shape option. Click launch.
 - Once the app is launched, pin it to somewhere in your view or connected to your twisted wrist so that when you twist your wrist back the app window appears.
 
 Then you have two positioning options:
