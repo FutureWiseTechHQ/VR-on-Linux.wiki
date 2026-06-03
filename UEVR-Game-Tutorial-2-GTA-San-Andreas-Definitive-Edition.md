@@ -8,13 +8,13 @@ Launch and run the game one time in flatscreen. Make sure it’s working.
 
 Now for the VR steps.
 
+This assumes your default compatibility tool in `Steam → Settings → Compatibility` is set to **Proton Experimental**, and that you don’t add anything or change any settings in GTA’s properties.
+
 Right-click GTA San Andreas in your Steam Library on desktop and click **Properties → Updates**.
 
 There, you’ll find the App ID, which I’ve included in the long command for `SteamAppId=`, `SteamGameId=`, and the line that starts with `STEAM_COMPAT_DATA_PATH=`.
 
 Do this for each UEVR game you want to play. The rest of the command is mostly the same each time.
-
-This assumes your default compatibility tool in `Steam → Settings → Compatibility` is set to **Proton Experimental**, and that you don’t add anything or change any settings in GTA’s properties.
 
 ## Install .NET 6.x into the GTA prefix using the current Proton version
 
