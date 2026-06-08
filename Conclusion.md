@@ -14,19 +14,10 @@ Besides that, **you’ve learned** how to play **Satisfactory** with its custom 
 > 
 > **Without Windows.**
 > 
-> **Ever again.**
-> 
-> **If preferred.**
-> 
 > **At the cost of a bit of graphical fidelity.**
-> 
-> **But at the gain of your freedom from Microsoft.**
 > 
 > **And experience using the Operating System of the future.**
 
-**Which all leads me to ask…**
-
-> I wonder what your final straw will be?
 
 If you’ve found this guide helpful, come find me on one of the acknowledgement Twitch streams sometime and say Hi. Perhaps I’ll stream myself sometime, so that I can include a how-to on streaming to Twitch from Linux Mint in either another guide document, or a future version of this one.
 
