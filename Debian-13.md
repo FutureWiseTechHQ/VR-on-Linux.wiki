@@ -1,4 +1,4 @@
-Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
 
 ## Contents
 
@@ -794,4 +794,4 @@ This setup has one major advantage over running an Android automation applicatio
 
 Debian simply uses the already-authorised ADB connection to apply the required Quest power-manager state whenever the headset connects.
 
-Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
