@@ -1,5 +1,32 @@
 Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
 
+## Contents
+
+- [How it works](#how-it-works)
+- [Why not MacroDroid?](#why-not-macrodroid)
+- [1. Install the Debian prerequisites](#1-install-the-debian-prerequisites)
+- [2. Check your `plugdev` group](#2-check-your-plugdev-group)
+- [3. Download Google's current Platform Tools](#3-download-googles-current-platform-tools)
+- [4. Prepare the Quest 3](#4-prepare-the-quest-3)
+- [5. Test the wear-detection override](#5-test-the-wear-detection-override)
+- [6. Test restoring normal behaviour](#6-test-restoring-normal-behaviour)
+- [7. Create the automatic Quest watcher](#7-create-the-automatic-quest-watcher)
+- [8. Test the watcher manually](#8-test-the-watcher-manually)
+- [9. Create the automatic systemd user service](#9-create-the-automatic-systemd-user-service)
+- [10. Verify the service](#10-verify-the-service)
+- [Normal operation](#normal-operation)
+- [ADB troubleshooting](#adb-troubleshooting)
+- [Fix Linux USB permissions](#fix-linux-usb-permissions)
+- [USB3 `error: closed`, `errno 71` or timeout fix](#usb3-error-closed-errno-71-or-timeout-fix)
+- [Disable USB3 Link Power Management for Quest](#disable-usb3-link-power-management-for-quest)
+- [Temporarily restore normal Quest wear detection](#temporarily-restore-normal-quest-wear-detection)
+- [Turn automatic wear-detection blocking back on](#turn-automatic-wear-detection-blocking-back-on)
+- [Permanently disable the automatic fix](#permanently-disable-the-automatic-fix)
+- [Remove the automatic service completely](#remove-the-automatic-service-completely)
+- [Notes](#notes)
+
+---
+
 # Quest 3 PCVR Wear Detection Fix — Debian 13 KDE
 
 This is a complete setup from a fresh Debian 13 installation.
