@@ -1,3 +1,5 @@
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
+
 # Quest 3 PCVR Wear Detection Fix — Linux Mint
 
 This guide disables the Quest 3 headset proximity / wear-detection behaviour while using PCVR.
@@ -635,3 +637,6 @@ The `prox_close` and `automation_disable` broadcasts are community-discovered Qu
 A future Horizon OS update could therefore change their behaviour.
 
 The configuration described above was tested successfully with Quest 3 PCVR and avoided the phantom-window behaviour produced by MacroDroid.
+
+
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
