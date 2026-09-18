@@ -1,3 +1,5 @@
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
+
 # Quest 3 PCVR Wear Detection Fix — Windows 10 / 11
 
 This guide disables the Quest 3 headset proximity / wear-detection behaviour while using PCVR on Windows 10 or Windows 11.
@@ -694,3 +696,5 @@ Microsoft ScheduledTasks PowerShell documentation:
 https://learn.microsoft.com/powershell/module/scheduledtasks/
 
 ---
+
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
