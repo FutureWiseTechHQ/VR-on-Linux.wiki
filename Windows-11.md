@@ -2,7 +2,7 @@
 
 This guide disables the Quest 3 headset proximity / wear-detection behaviour while using PCVR on Windows 10 or Windows 11.
 
-The purpose is to stop the Quest from sleeping, changing state, or interfering with an active PCVR session when the headset is briefly removed from your face.
+The purpose is to stop the Quest from sleeping, changing state, or interfering with an active PCVR session when the headset is briefly removed from your face, which is even more important for streaming stability.
 
 The working solution uses Google's current ADB Platform Tools and sends the Quest power manager this broadcast:
 
