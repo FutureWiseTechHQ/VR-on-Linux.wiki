@@ -1,4 +1,4 @@
-Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
 
 ## Contents
 
@@ -663,4 +663,4 @@ A future Horizon OS update could therefore change their behaviour.
 The configuration described above was tested successfully with Quest 3 PCVR and avoided the phantom-window behaviour produced by MacroDroid.
 
 
-Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
+Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
