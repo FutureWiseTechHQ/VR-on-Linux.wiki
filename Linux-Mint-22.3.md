@@ -1,5 +1,30 @@
 Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
 
+## Contents
+
+* [[Why this method?](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#why-this-method)](#why-this-method)
+* [[1. Install the required Linux packages](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#1-install-the-required-linux-packages)](#1-install-the-required-linux-packages)
+* [2. Check `plugdev` membership](#2-check-plugdev-membership)
+* [[3. Download Google's current Platform Tools](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#3-download-googles-current-platform-tools)](#3-download-googles-current-platform-tools)
+* [[4. Connect the Quest 3](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#4-connect-the-quest-3)](#4-connect-the-quest-3)
+* [[5. Test the Quest wear-detection override](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#5-test-the-quest-wear-detection-override)](#5-test-the-quest-wear-detection-override)
+* [[6. Restore normal proximity behaviour](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#6-restore-normal-proximity-behaviour)](#6-restore-normal-proximity-behaviour)
+* [[7. Create the automatic watcher](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#7-create-the-automatic-watcher)](#7-create-the-automatic-watcher)
+* [[8. Test the watcher](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#8-test-the-watcher)](#8-test-the-watcher)
+* [[9. Create the systemd user service](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#9-create-the-systemd-user-service)](#9-create-the-systemd-user-service)
+* [[10. Verify the automatic service](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#10-verify-the-automatic-service)](#10-verify-the-automatic-service)
+* [[How the automatic system works](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#how-the-automatic-system-works)](#how-the-automatic-system-works)
+* [[USB permission troubleshooting](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#usb-permission-troubleshooting)](#usb-permission-troubleshooting)
+* [[USB3 troubleshooting](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#usb3-protocol-error--error-closed-fix)](#usb3-protocol-error--error-closed-fix)
+
+  * [[Disable USB3 Link Power Management for both Quest IDs](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#disable-usb3-link-power-management-for-both-quest-ids)](#disable-usb3-link-power-management-for-both-quest-ids)
+* [[Temporarily restore normal wear detection](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#temporarily-restore-normal-wear-detection)](#temporarily-restore-normal-wear-detection)
+* [[Re-enable the automatic override](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#re-enable-the-automatic-override)](#re-enable-the-automatic-override)
+* [[Permanently disable the automatic override](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#permanently-disable-the-automatic-override)](#permanently-disable-the-automatic-override)
+* [[Important note](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3/_edit#important-note)](#important-note)
+
+---
+
 # Quest 3 PCVR Wear Detection Fix — Linux Mint
 
 This guide disables the Quest 3 headset proximity / wear-detection behaviour while using PCVR.
