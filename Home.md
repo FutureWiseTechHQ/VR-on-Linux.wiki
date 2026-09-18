@@ -1,18 +1,19 @@
 # Welcome to the VR on Linux wiki
 
-Here you can read the full text of "How To Play VR on Linux (with a Quest 3 and Nvidia GPU)" Guide:
+OLD: [VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
 
-## Versions:
-
-- [VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
-
-> *Released Wednesday 29th April 2026.*
-
-> Note: this supersedes both v1.1-rev1 on the wiki, and the PDF version.
+NEW: [[How To Disable Quest 3 Wear Detection on Linux Mint 22.3 and Debian 13]]
 
 Cheers!
 
-*FutureOnVR*
+*FutureWise*
+
+You can find me on Twitch and my music at the links below:
+
+- [FutureWise on Twitch](https://www.twitch.tv/futurewise_)
+- [My artist page on Youtube](https://www.youtube.com/@FutureWiseMusic)
+- [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
+- [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
 
 
 ## License
