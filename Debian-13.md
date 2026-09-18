@@ -467,6 +467,8 @@ prox_close is automatically reapplied
 
 Nothing needs to be launched manually before SteamVR or ALVR.
 
+> You can stop here if everything is working. The rest of this wiki page is just for troubleshooting.
+
 ---
 
 ## ADB troubleshooting
