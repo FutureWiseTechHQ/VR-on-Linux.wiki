@@ -1,6 +1,6 @@
 # Welcome to the VR on Linux wiki
 
-OLD: [VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
+[VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
 
 NEW: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
 
