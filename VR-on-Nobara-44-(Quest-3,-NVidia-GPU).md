@@ -29,9 +29,12 @@
 25. [Update Steam's secondary library path](#25-update-steams-secondary-library-path)
 26. [Disable Quest 3 wear detection temporarily](#26-disable-quest-3-wear-detection-temporarily)
 27. [Disable Quest 3 Wear Detection Permanently](#27-disable-quest-3-wear-detection-permanently)
-28. [Useful diagnostics](#28-useful-diagnostics)
-29. [Troubleshooting](#29-troubleshooting)
-30. [Known results from this setup](#30-known-results-from-this-setup)
+28. [Install and configure WayVR](#28-install-and-configure-wayvr)
+29. [Beat Saber latest-version pause issue — working fix with BSManager 1.40.8](#29-beat-saber-latest-version-pause-issue--working-fix-with-bsmanager-1408)
+30. [Arizona Sunshine Remake black-screen fix with xrizer](#30-arizona-sunshine-remake-black-screen-fix-with-xrizer)
+31. [Useful diagnostics](#31-useful-diagnostics)
+32. [Troubleshooting](#32-troubleshooting)
+33. [Known results from this setup](#33-known-results-from-this-setup)
 
 [Final working ADB check](#final-working-adb-check)
 
@@ -61,7 +64,7 @@ It was tested successfully with:
 - WiVRn 26.9 on the Quest
 - WiVRn 26.9-2 native Fedora RPM on the PC
 - Native Steam
-- Beat Saber successfully rendering through WiVRn over USB
+- Beat Saber 1.40.8 via BSManager successfully playing through WiVRn over USB
 
 ---
 
@@ -665,7 +668,7 @@ Steam: running
 
 Launch a known VR title.
 
-Beat Saber was successfully rendered on the Quest through this configuration.
+For this tested setup, several titles are confirmed working over the wired WiVRn connection. The current/latest Beat Saber build had a separate game-specific pause problem; the working Beat Saber solution is documented in Section 29.
 
 If the game appears correctly while Quest Wi-Fi is disabled, you have verified that the VR stream is really travelling over USB.
 
@@ -1092,7 +1095,352 @@ sudo udevadm control --reload-rules
 
 The automatic wear-detection override is then removed.
 
-# 28. Useful diagnostics
+# 28. Install and configure WayVR
+
+WayVR provides a VR desktop/dashboard and overlay that can run alongside WiVRn.
+
+This guide uses the official **WayVR AppImage**, keeps it in a permanent location under the user's home folder, and creates a proper KDE application launcher so it behaves like a normal installed app.
+
+## Download the WayVR AppImage
+
+Download the latest WayVR AppImage from the official WayVR GitHub releases page.
+
+Once downloaded, create a permanent applications folder:
+
+```bash
+mkdir -p ~/Applications
+```
+
+Move the downloaded AppImage into it and give it a stable filename:
+
+```bash
+mv ~/Downloads/WayVR*.AppImage ~/Applications/WayVR.AppImage
+```
+
+Make it executable:
+
+```bash
+chmod +x ~/Applications/WayVR.AppImage
+```
+
+## Create a real KDE application launcher
+
+Create the local applications directory if it does not already exist:
+
+```bash
+mkdir -p ~/.local/share/applications
+```
+
+Open a new desktop launcher in Kate:
+
+```bash
+kate ~/.local/share/applications/wayvr.desktop
+```
+
+Paste:
+
+```ini
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WayVR
+Comment=VR desktop and overlay for WiVRn
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage
+Icon=applications-games
+Terminal=false
+StartupNotify=true
+Categories=Game;Utility;X-WiVRn-VR;
+NoDisplay=false
+```
+
+Replace:
+
+```text
+YOURUSERNAME
+```
+
+with your actual Linux username.
+
+For example, if your home directory is:
+
+```text
+/home/free
+```
+
+then the `Exec` line is:
+
+```ini
+Exec=/home/free/Applications/WayVR.AppImage
+```
+
+> **Important:** The `Exec` path in a `.desktop` launcher must be an absolute path. Do not use `~` there.
+
+Save and close Kate.
+
+Make the launcher executable:
+
+```bash
+chmod +x ~/.local/share/applications/wayvr.desktop
+```
+
+Refresh KDE's application database:
+
+```bash
+update-desktop-database ~/.local/share/applications
+kbuildsycoca6
+```
+
+A warning similar to:
+
+```text
+kf.config.core: Created a KConfigGroup on an inaccessible config location ...
+```
+
+may appear during `kbuildsycoca6`. This is unrelated to WayVR and can be ignored if WayVR appears normally in the KDE application menu.
+
+Search the KDE application menu for:
+
+```text
+WayVR
+```
+
+It should now appear and launch like a normal application.
+
+## Start WayVR in wait mode
+
+WayVR can be started before WiVRn and told to wait until the OpenXR runtime becomes available.
+
+Run:
+
+```bash
+~/Applications/WayVR.AppImage --wait
+```
+
+This is useful if you want WayVR ready before connecting the Quest.
+
+Once WiVRn becomes available, WayVR can attach to the VR session without needing SteamVR.
+
+## Optional: start WayVR automatically at login
+
+If you want WayVR waiting automatically every time you log into Nobara, create a KDE autostart launcher.
+
+Create the autostart directory:
+
+```bash
+mkdir -p ~/.config/autostart
+```
+
+Open:
+
+```bash
+kate ~/.config/autostart/wayvr-wait.desktop
+```
+
+Paste:
+
+```ini
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WayVR Wait
+Comment=Start WayVR and wait for WiVRn
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --wait
+Icon=applications-games
+Terminal=false
+StartupNotify=false
+X-KDE-autostart-after=panel
+```
+
+Again, replace:
+
+```text
+YOURUSERNAME
+```
+
+with your actual username.
+
+Save and close Kate.
+
+WayVR will then start automatically with your KDE session and wait for WiVRn.
+
+To disable this later, remove:
+
+```bash
+rm ~/.config/autostart/wayvr-wait.desktop
+```
+
+---
+
+# 29. Beat Saber latest-version pause issue — working fix with BSManager 1.40.8
+
+On the tested Nobara 44 + Quest 3 + WiVRn setup, the current/latest Steam version of Beat Saber launched correctly and rendered correctly, but starting a map immediately left the map permanently paused.
+
+The Beat Saber log showed the game itself entering:
+
+```text
+AudioTimeSyncController: state=Stopped->Paused songTime=0
+```
+
+while the OpenXR session remained focused.
+
+Forcing the Quest into the worn state did **not** fix the problem.
+
+The working solution was:
+
+```text
+Beat Saber 1.40.8
++
+BSManager
++
+OXR_PARALLEL_VIEWS=0
++
+WiVRn
+```
+
+This also makes sense for users who prefer custom maps and modded Beat Saber, because BSManager is designed to manage separate Beat Saber versions and their mods.
+
+## Install BSManager on Nobara
+
+Download the current Linux `.rpm` release of BSManager from the official BSManager GitHub releases page.
+
+Install the downloaded RPM with DNF.
+
+For example:
+
+```bash
+sudo dnf install ~/Downloads/<BSManager-RPM-filename>.rpm
+```
+
+After installation, launch **BSManager** from the KDE application menu.
+
+## Select a Proton version
+
+When BSManager asks for a Proton folder, select the actual version folder rather than the parent `compatibilitytools.d` directory.
+
+A typical GE-Proton installation from ProtonPlus is located under:
+
+```text
+/home/YOURUSERNAME/.local/share/Steam/compatibilitytools.d/GE-Proton10-XX
+```
+
+If hidden directories are not visible in the file picker, press:
+
+```text
+Ctrl + H
+```
+
+to show hidden files.
+
+The selected Proton directory should contain files such as:
+
+```text
+proton
+files/bin/wine64
+```
+
+On the tested setup, the latest installed **GE-Proton** build was used successfully.
+
+## Install Beat Saber 1.40.8
+
+In BSManager:
+
+1. Open **Add Versions**.
+2. Select **Beat Saber 1.40.8**.
+3. Select **Steam** as the platform if asked.
+4. Allow BSManager to download/install that version.
+5. Select the installed **1.40.8** version.
+
+## Add the required WiVRn launch environment variable
+
+Open BSManager's **Advanced Launch** options for Beat Saber 1.40.8.
+
+Add:
+
+```text
+OXR_PARALLEL_VIEWS=0
+```
+
+Then:
+
+1. Connect the Quest 3 to WiVRn.
+2. Confirm WiVRn is connected over USB.
+3. Launch Beat Saber **1.40.8 from BSManager**.
+4. Start a map.
+
+On the tested setup, Beat Saber 1.40.8 then played normally instead of remaining permanently paused.
+
+## Custom maps and mods
+
+Once 1.40.8 is confirmed working, use BSManager's mod-management features for that installed version.
+
+This lets you keep the working 1.40.8 VR setup while using custom songs/maps and version-compatible mods without depending on the current Steam Beat Saber build.
+
+> **Important:** Do not remove `OXR_PARALLEL_VIEWS=0` from the working 1.40.8 BSManager configuration unless you are deliberately testing whether a later WiVRn/Beat Saber update has made it unnecessary.
+
+---
+
+# 30. Arizona Sunshine Remake black-screen fix with xrizer
+
+On the tested setup, **Arizona Sunshine Remake** could reach its VR menu through WiVRn/OpenComposite, but entering the actual game resulted in a permanent black screen.
+
+The wired WiVRn connection itself was already known to be working, so the fix was to use **xrizer** for Arizona Sunshine Remake instead of OpenComposite.
+
+This can be done for Arizona only without changing the working global WiVRn/OpenComposite setup for every other game.
+
+## Install xrizer
+
+Enable the Fedora XR SIG xrizer COPR:
+
+```bash
+sudo dnf copr enable @xr-sig/xrizer
+```
+
+Install xrizer:
+
+```bash
+sudo dnf install xrizer
+```
+
+Verify:
+
+```bash
+rpm -q xrizer
+```
+
+A successfully installed package should return an installed `xrizer` version rather than:
+
+```text
+package xrizer is not installed
+```
+
+## Force Arizona Sunshine Remake to use xrizer
+
+In Steam:
+
+```text
+Arizona Sunshine Remake
+→ Properties
+→ General
+→ Launch Options
+```
+
+Set the launch options to:
+
+```bash
+VR_OVERRIDE=/run/host/usr/lib64/xrizer/runtime PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 %command%
+```
+
+This overrides the OpenVR compatibility layer **for Arizona Sunshine Remake only**.
+
+It does not require changing WiVRn's global OpenComposite configuration.
+
+Reconnect WiVRn if necessary and launch Arizona Sunshine Remake normally from Steam/WiVRn.
+
+On the tested Nobara 44 + Quest 3 setup, Arizona Sunshine Remake then worked correctly through xrizer rather than producing the in-game black screen.
+
+---
+
+# 31. Useful diagnostics
 
 ## Confirm Quest USB detection
 
@@ -1162,7 +1510,7 @@ The WiVRn Dashboard has a troubleshooting option for opening server logs.
 
 ---
 
-# 29. Troubleshooting
+# 32. Troubleshooting
 
 ## WiVRn only offers Wi-Fi and no Connect Wired button
 
@@ -1296,6 +1644,43 @@ is much better.
 
 ---
 
+## Beat Saber starts but every map remains permanently paused
+
+On the tested setup, the latest/current Beat Saber build entered the level but immediately remained paused at `songTime=0`.
+
+If this matches your problem, use the proven setup in:
+
+```text
+Section 29 — Beat Saber latest-version pause issue — working fix with BSManager 1.40.8
+```
+
+The working combination was:
+
+```text
+Beat Saber 1.40.8
+BSManager
+OXR_PARALLEL_VIEWS=0
+WiVRn
+```
+
+---
+
+## Arizona Sunshine Remake menu works but gameplay is a black screen
+
+If Arizona Sunshine Remake reaches its VR menu normally but entering the game produces a permanent black screen, use the xrizer per-game override described in:
+
+```text
+Section 30 — Arizona Sunshine Remake black-screen fix with xrizer
+```
+
+The working Steam launch option was:
+
+```bash
+VR_OVERRIDE=/run/host/usr/lib64/xrizer/runtime PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1 %command%
+```
+
+---
+
 ## A game starts but has game-specific problems
 
 If the Quest is connected wired and another VR title works, do not immediately blame:
@@ -1314,7 +1699,7 @@ Check what WiVRn reports while that game is running.
 
 ---
 
-# 30. Known results from this setup
+# 33. Known results from this setup
 
 The final working stack was:
 
@@ -1347,8 +1732,22 @@ The crucial fixes were:
 7. **Use WiVRn Dashboard → USB → Connect Wired.**
 8. **Turn Quest Wi-Fi off when verifying wired operation.**
 9. **Use stable LABEL-based mounts for secondary Steam libraries.**
+10. **Install WayVR as a permanent AppImage application and optionally start it with `--wait`.**
+11. **Use BSManager + Beat Saber 1.40.8 + `OXR_PARALLEL_VIEWS=0` for the Beat Saber permanent-pause issue.**
+12. **Use xrizer as a per-game override for Arizona Sunshine Remake if OpenComposite produces a black screen after the menu.**
 
-Once those were done, the Quest 3 successfully connected to WiVRn over USB on Nobara 44.
+Once those were done, the Quest 3 successfully connected to WiVRn over USB on Nobara 44 and the tested VR titles below were working.
+
+## Games tested and working
+
+The following games were personally tested and working on this Nobara 44 + Quest 3 + wired WiVRn setup:
+
+- **Arizona Sunshine Remake** — working with the xrizer per-game override described in Section 30.
+- **Beat Saber 1.40.8 via BSManager** — working with `OXR_PARALLEL_VIEWS=0`; suitable for the custom-map/modded Beat Saber workflow.
+- **Demeo x Dungeons & Dragons: Battlemarked** — tested and working through WiVRn.
+- **Electrician Simulator VR** — tested and working through WiVRn.
+
+These are confirmed results from this specific tested setup rather than a claim that every VR title will work identically.
 
 ---
 
