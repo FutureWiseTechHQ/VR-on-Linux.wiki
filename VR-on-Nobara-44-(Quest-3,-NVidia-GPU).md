@@ -816,7 +816,7 @@ Then restart WiVRn Dashboard and reconnect the Quest.
 
 ---
 
-# 26. Disable Quest 3 wear detection
+# 26. Disable Quest 3 wear detection temporarily
 
 This is useful if you want the Quest to remain awake while:
 
