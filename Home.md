@@ -1,6 +1,6 @@
 # Welcome to the VR on Linux wiki
 
-NEW: [[VR on Nobara 44 (Quest 3, NVidia GPU)]]
+NEW: How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU)]]
 
 NEW: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
