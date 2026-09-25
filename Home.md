@@ -1,8 +1,10 @@
 # Welcome to the VR on Linux wiki
 
-[VR on Linux Mint, v1.2](VR-on-Linux-Mint-v1.2)
+NEW: [[How to get VR working on Nobara 44 with a Quest 3 and NVidia GPU]]
 
 NEW: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
+
+OLD: [VR on Linux Mint, now OUTDATED](VR-on-Linux-Mint-v1.2)
 
 Cheers!
 
@@ -14,6 +16,7 @@ You can find me on Twitch and my music at the links below:
 - [My artist page on Youtube](https://www.youtube.com/@FutureWiseMusic)
 - [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
 - [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
+
 
 
 ## License
