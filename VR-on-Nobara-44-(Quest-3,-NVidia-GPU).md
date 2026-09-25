@@ -1332,7 +1332,7 @@ From now on, launching **WayVR normally from the KDE application menu** will sta
 
 This is the recommended setup because WayVR can be launched first and remain waiting until WiVRn becomes available. You can then connect the Quest 3 through WiVRn without needing to reopen or restart WayVR.
 
-nOTE: **This method will have the app show in the panel for a few seconds then disappear**. That is expected. WayVR is running in wait mode, and you can see it is running in the System Monitor, and test it is running by then launching WiVRn and see that it's there.
+Note: **This method will have the app show in the panel for a few seconds then disappear**. That is expected. WayVR is running in wait mode, and you can see it is running in the System Monitor, and test it is running by then launching WiVRn and see that it's there
 
 ---
 
