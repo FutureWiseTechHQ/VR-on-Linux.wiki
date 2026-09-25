@@ -27,8 +27,8 @@
 23. [OpenVR games](#23-openvr-games)
 24. [Secondary Steam libraries — use a stable mount path](#24-secondary-steam-libraries--use-a-stable-mount-path)
 25. [Update Steam's secondary library path](#25-update-steams-secondary-library-path)
-26. [Disable Quest 3 wear detection](#26-disable-quest-3-wear-detection)
-27. [Optional helper scripts for wear detection](#27-optional-helper-scripts-for-wear-detection)
+26. [Disable Quest 3 wear detection temporarily](#26-disable-quest-3-wear-detection-temporarily)
+27. [Disable Quest 3 Wear Detection Permanently](#27-disable-quest-3-wear-detection-permanently)
 28. [Useful diagnostics](#28-useful-diagnostics)
 29. [Troubleshooting](#29-troubleshooting)
 30. [Known results from this setup](#30-known-results-from-this-setup)
@@ -878,7 +878,9 @@ The override may also need to be reapplied after a headset reboot.
 
 ---
 
-# 27. Optional helper scripts for wear detection
+# 27. Disable Quest 3 Wear Detection Permanently
+
+These commands ensure every time the Quest 3 is connected via cable to the PC on Nobara 44, the Quest's wear detection is disabled, which is very useful for preventing state changes that can mess up game state / position states, and important if streaming on Twitch, for example.
 
 Create a command to force the Quest into the "worn" state:
 
