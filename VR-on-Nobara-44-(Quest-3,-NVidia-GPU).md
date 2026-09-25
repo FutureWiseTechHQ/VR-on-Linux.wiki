@@ -1,33 +1,5 @@
 # Quest 3 PCVR on Nobara 44 with WiVRn — Wired USB Guide
 
-This guide explains how to get a **Meta Quest 3 working with PCVR over USB on Nobara 44**, using:
-
-- Nobara 44 KDE / Wayland
-- NVIDIA GPU
-- Native Steam
-- Native WiVRn
-- Meta Quest 3
-- WiVRn 26.9
-- USB-C data cable
-- OpenXR
-- OpenComposite / other OpenVR compatibility layer where required
-
-This setup does **not require SteamVR for WiVRn itself**.
-
-It was tested successfully with:
-
-- Nobara 44
-- KDE Plasma / Wayland
-- NVIDIA RTX 5080
-- NVIDIA driver 595.99.02
-- Quest 3
-- WiVRn 26.9 on the Quest
-- WiVRn 26.9-2 native Fedora RPM on the PC
-- Native Steam
-- Beat Saber successfully rendering through WiVRn over USB
-
----
-
 ## Table of Contents
 
 1. [Fully update Nobara first](#1-fully-update-nobara-first)
@@ -62,6 +34,34 @@ It was tested successfully with:
 30. [Known results from this setup](#30-known-results-from-this-setup)
 
 [Final working ADB check](#final-working-adb-check)
+
+---
+
+This guide explains how to get a **Meta Quest 3 working with PCVR over USB on Nobara 44**, using:
+
+- Nobara 44 KDE / Wayland
+- NVIDIA GPU
+- Native Steam
+- Native WiVRn
+- Meta Quest 3
+- WiVRn 26.9
+- USB-C data cable
+- OpenXR
+- OpenComposite / other OpenVR compatibility layer where required
+
+This setup does **not require SteamVR for WiVRn itself**.
+
+It was tested successfully with:
+
+- Nobara 44
+- KDE Plasma / Wayland
+- NVIDIA RTX 5080
+- NVIDIA driver 595.99.02
+- Quest 3
+- WiVRn 26.9 on the Quest
+- WiVRn 26.9-2 native Fedora RPM on the PC
+- Native Steam
+- Beat Saber successfully rendering through WiVRn over USB
 
 ---
 
