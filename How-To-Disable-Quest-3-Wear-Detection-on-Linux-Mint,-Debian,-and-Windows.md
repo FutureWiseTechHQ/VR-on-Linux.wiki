@@ -1,7 +1,9 @@
 How To Disable Quest 3 Wear Detection So It Never Changes State Until Powered Off
 
-The first page is for [[Linux Mint 22.3]]
+[[Nobara 44]]
 
-The second page is for [[Debian 13]]
+[[Debian 13]]
 
-The third guide is untested, so use with caution, for [[Windows 11]]
+[[Linux Mint 22.3]]
+
+Untested, so use with caution, for [[Windows 11]]
