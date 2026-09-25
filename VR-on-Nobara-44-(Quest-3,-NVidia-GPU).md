@@ -995,7 +995,7 @@ The Quest-specific udev rule created earlier can also tell the systemd user mana
 Open the existing Quest rule:
 
 ```bash
-sudo kate /etc/udev/rules.d/51-quest3-adb.rules
+kate /etc/udev/rules.d/51-quest3-adb.rules
 ```
 
 Replace its contents with:
