@@ -1271,6 +1271,69 @@ rm ~/.config/autostart/wayvr-wait.desktop
 
 ---
 
+## Recommended Solution: Always launch WayVR in `wait` mode as an App Before WiVRn
+
+Instead of starting WayVR manually from a terminal with:
+
+```bash
+~/Applications/WayVR.AppImage --wait
+```
+
+you can make the normal KDE WayVR app launcher always start WayVR in `wait` mode.
+
+Open the existing local WayVR launcher in Kate:
+
+```bash
+kate ~/.local/share/applications/wayvr.desktop
+```
+
+Find:
+
+```ini
+Exec=/home/free/Applications/WayVR.AppImage
+```
+
+and change it to:
+
+```ini
+Exec=/home/free/Applications/WayVR.AppImage --wait
+```
+
+Save and close Kate.
+
+Refresh KDE's application database:
+
+```bash
+update-desktop-database ~/.local/share/applications
+kbuildsycoca6
+```
+
+You may see a warning similar to:
+
+```text
+kf.config.core: Created a KConfigGroup on an inaccessible config location "/usr/share/desktop-directories/webapps-webapps.directory" "Desktop Entry"
+```
+
+This warning is unrelated to WayVR and can be ignored.
+
+Verify the launcher:
+
+```bash
+grep '^Exec=' ~/.local/share/applications/wayvr.desktop
+```
+
+Expected:
+
+```text
+Exec=/home/free/Applications/WayVR.AppImage --wait
+```
+
+From now on, launching **WayVR normally from the KDE application menu** will start it in `wait` mode.
+
+This is the recommended setup because WayVR can be launched first and remain waiting until WiVRn becomes available. You can then connect the Quest 3 through WiVRn without needing to reopen or restart WayVR.
+
+---
+
 # 29. Beat Saber latest-version pause issue — working fix with BSManager 1.40.8
 
 On the tested Nobara 44 + Quest 3 + WiVRn setup, the current/latest Steam version of Beat Saber launched correctly and rendered correctly, but starting a map immediately left the map permanently paused.
