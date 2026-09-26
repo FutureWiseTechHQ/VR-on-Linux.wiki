@@ -1099,7 +1099,17 @@ The automatic wear-detection override is then removed.
 
 WayVR provides a VR desktop/dashboard and overlay that can run alongside WiVRn.
 
-This guide uses the official **WayVR AppImage**, keeps it in a permanent location under the user's home folder, and creates a proper KDE application launcher so it behaves like a normal installed app.
+This guide uses the official **WayVR AppImage**, keeps it in a permanent location under the user's home folder, and configures WayVR to use **OpenXR explicitly** when running with WiVRn.
+
+> **Important:** When using WayVR with WiVRn, launch WayVR with both:
+>
+> ```bash
+> --openxr --wait
+> ```
+>
+> The `--openxr` option explicitly tells WayVR to use its OpenXR backend. The `--wait` option allows WayVR to start before WiVRn and wait until the OpenXR runtime becomes available.
+
+---
 
 ## Download the WayVR AppImage
 
@@ -1123,6 +1133,66 @@ Make it executable:
 chmod +x ~/Applications/WayVR.AppImage
 ```
 
+---
+
+## Why WayVR should be launched with `--openxr`
+
+WayVR supports both **OpenXR** and **OpenVR**.
+
+WiVRn itself provides an **OpenXR runtime**, so WayVR should be explicitly told to use its OpenXR backend.
+
+The recommended command is:
+
+```bash
+~/Applications/WayVR.AppImage --openxr --wait
+```
+
+Without `--openxr`, WayVR may attempt to initialise through its OpenVR backend instead.
+
+On a WiVRn installation where OpenVR compatibility is provided by OpenComposite, this can result in the following popup:
+
+```text
+OpenComposite DLLMain ERROR: Cannot init VR: unsupported apptype 2
+```
+
+`apptype 2` refers to an OpenVR overlay application. WayVR can operate as an overlay, but this particular OpenVR/OpenComposite path does not support the application type WayVR is attempting to create.
+
+Explicitly starting WayVR with:
+
+```bash
+--openxr
+```
+
+avoids this problem by forcing WayVR to communicate directly with the OpenXR runtime supplied by WiVRn rather than trying to initialise through OpenComposite.
+
+The additional:
+
+```bash
+--wait
+```
+
+option allows WayVR to be started **before WiVRn is connected**. WayVR waits for an OpenXR runtime to become available and then connects when WiVRn starts the VR session.
+
+Therefore, throughout this guide, use:
+
+```bash
+~/Applications/WayVR.AppImage --openxr --wait
+```
+
+rather than:
+
+```bash
+~/Applications/WayVR.AppImage --wait
+```
+
+or:
+
+```bash
+~/Applications/WayVR.AppImage
+```
+
+---
+
 ## Create a real KDE application launcher
 
 Create the local applications directory if it does not already exist:
@@ -1145,7 +1215,7 @@ Version=1.0
 Type=Application
 Name=WayVR
 Comment=VR desktop and overlay for WiVRn
-Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
 Icon=applications-games
 Terminal=false
 StartupNotify=true
@@ -1170,7 +1240,7 @@ For example, if your home directory is:
 then the `Exec` line is:
 
 ```ini
-Exec=/home/free/Applications/WayVR.AppImage
+Exec=/home/free/Applications/WayVR.AppImage --openxr --wait
 ```
 
 > **Important:** The `Exec` path in a `.desktop` launcher must be an absolute path. Do not use `~` there.
@@ -1196,7 +1266,9 @@ A warning similar to:
 kf.config.core: Created a KConfigGroup on an inaccessible config location ...
 ```
 
-may appear during `kbuildsycoca6`. This is unrelated to WayVR and can be ignored if WayVR appears normally in the KDE application menu.
+may appear during `kbuildsycoca6`.
+
+This is unrelated to WayVR and can be ignored if WayVR appears normally in the KDE application menu.
 
 Search the KDE application menu for:
 
@@ -1204,21 +1276,62 @@ Search the KDE application menu for:
 WayVR
 ```
 
-It should now appear and launch like a normal application.
+It should now appear and behave like a normal installed application.
 
-## Start WayVR in wait mode
+Launching it from the KDE menu will actually run:
 
-WayVR can be started before WiVRn and told to wait until the OpenXR runtime becomes available.
+```bash
+/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
+```
+
+---
+
+## Start WayVR before WiVRn
+
+WayVR can be started before WiVRn and told to wait until the WiVRn OpenXR runtime becomes available.
 
 Run:
 
 ```bash
-~/Applications/WayVR.AppImage --wait
+~/Applications/WayVR.AppImage --openxr --wait
 ```
 
-This is useful if you want WayVR ready before connecting the Quest.
+WayVR will remain waiting until WiVRn establishes an OpenXR session.
 
-Once WiVRn becomes available, WayVR can attach to the VR session without needing SteamVR.
+You can then:
+
+1. Start WiVRn normally.
+2. Connect the Quest 3.
+3. Allow WiVRn to establish its OpenXR runtime.
+4. WayVR should automatically attach to the VR session.
+
+SteamVR is not required for this setup.
+
+### Important behaviour when using `--wait`
+
+When WayVR is launched from the KDE application menu using:
+
+```bash
+--openxr --wait
+```
+
+its application icon may appear in the KDE panel briefly and then disappear.
+
+This is expected.
+
+WayVR is still running in the background and waiting for WiVRn's OpenXR runtime.
+
+You can confirm it is running with:
+
+```bash
+pgrep -af WayVR
+```
+
+or by checking KDE System Monitor.
+
+Once the Quest connects through WiVRn, WayVR should become available inside VR.
+
+---
 
 ## Optional: start WayVR automatically at login
 
@@ -1243,8 +1356,8 @@ Paste:
 Version=1.0
 Type=Application
 Name=WayVR Wait
-Comment=Start WayVR and wait for WiVRn
-Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --wait
+Comment=Start WayVR in OpenXR mode and wait for WiVRn
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
 Icon=applications-games
 Terminal=false
 StartupNotify=false
@@ -1259,11 +1372,19 @@ YOURUSERNAME
 
 with your actual username.
 
+For example:
+
+```ini
+Exec=/home/free/Applications/WayVR.AppImage --openxr --wait
+```
+
 Save and close Kate.
 
-WayVR will then start automatically with your KDE session and wait for WiVRn.
+WayVR will then start automatically with the KDE session in **OpenXR wait mode**.
 
-To disable this later, remove:
+It will wait for WiVRn rather than attempting to initialise through OpenVR/OpenComposite.
+
+To disable automatic startup later, remove the autostart entry:
 
 ```bash
 rm ~/.config/autostart/wayvr-wait.desktop
@@ -1271,52 +1392,69 @@ rm ~/.config/autostart/wayvr-wait.desktop
 
 ---
 
-## Recommended Solution: Always launch WayVR in `wait` mode as an App Before WiVRn
+## Recommended configuration
 
-Instead of starting WayVR manually from a terminal with:
-
-```bash
-~/Applications/WayVR.AppImage --wait
-```
-
-you can make the normal KDE WayVR app launcher always start WayVR in `wait` mode.
-
-Open the existing local WayVR launcher in Kate:
+The recommended WayVR configuration for WiVRn is:
 
 ```bash
-kate ~/.local/share/applications/wayvr.desktop
+~/Applications/WayVR.AppImage --openxr --wait
 ```
 
-Find:
-
-```ini
-Exec=/home/free/Applications/WayVR.AppImage
-```
-
-and change it to:
-
-```ini
-Exec=/home/free/Applications/WayVR.AppImage --wait
-```
-
-Save and close Kate.
-
-Refresh KDE's application database:
-
-```bash
-update-desktop-database ~/.local/share/applications
-kbuildsycoca6
-```
-
-You may see a warning similar to:
+The two arguments have different purposes:
 
 ```text
-kf.config.core: Created a KConfigGroup on an inaccessible config location "/usr/share/desktop-directories/webapps-webapps.directory" "Desktop Entry"
+--openxr
 ```
 
-This warning is unrelated to WayVR and can be ignored.
+Forces WayVR to use its OpenXR backend.
 
-Verify the launcher:
+This is important with WiVRn because WiVRn is providing the OpenXR runtime. It also prevents WayVR from accidentally attempting to initialise as an OpenVR overlay through OpenComposite.
+
+```text
+--wait
+```
+
+Allows WayVR to start before WiVRn's OpenXR runtime is available.
+
+Instead of immediately failing because no active VR runtime exists yet, WayVR waits until WiVRn establishes the VR session.
+
+Together:
+
+```bash
+~/Applications/WayVR.AppImage --openxr --wait
+```
+
+provides the most predictable behaviour when WayVR is used with WiVRn.
+
+---
+
+## Fixing `OpenComposite DLLMain ERROR: Cannot init VR: unsupported apptype 2`
+
+If WayVR produces:
+
+```text
+OpenComposite DLLMain ERROR: Cannot init VR: unsupported apptype 2
+```
+
+first make sure an older WayVR process is not still running:
+
+```bash
+pkill -f WayVR.AppImage 2>/dev/null
+```
+
+Then launch WayVR explicitly using OpenXR:
+
+```bash
+~/Applications/WayVR.AppImage --openxr --wait
+```
+
+If this fixes the popup, check any KDE launcher or autostart entry and make sure its `Exec=` line also contains:
+
+```text
+--openxr --wait
+```
+
+For the normal KDE application launcher:
 
 ```bash
 grep '^Exec=' ~/.local/share/applications/wayvr.desktop
@@ -1325,14 +1463,72 @@ grep '^Exec=' ~/.local/share/applications/wayvr.desktop
 Expected:
 
 ```text
-Exec=/home/free/Applications/WayVR.AppImage --wait
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
 ```
 
-From now on, launching **WayVR normally from the KDE application menu** will start it in `wait` mode.
+For the optional KDE autostart entry:
 
-This is the recommended setup because WayVR can be launched first and remain waiting until WiVRn becomes available. You can then connect the Quest 3 through WiVRn without needing to reopen or restart WayVR.
+```bash
+grep '^Exec=' ~/.config/autostart/wayvr-wait.desktop
+```
 
-Note: **This method will have the app show in the panel for a few seconds then disappear**. That is expected. WayVR is running in wait mode, and you can see it is running in the System Monitor, and test it is running by then launching WiVRn and see that it's there
+Expected:
+
+```text
+Exec=/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
+```
+
+For example, with the username `free`:
+
+```text
+Exec=/home/free/Applications/WayVR.AppImage --openxr --wait
+```
+
+Do **not** leave an older launcher using only:
+
+```text
+--wait
+```
+
+because this does not explicitly select WayVR's OpenXR backend.
+
+---
+
+## Final recommended setup
+
+For WiVRn on Nobara KDE, configure the normal WayVR application launcher to run:
+
+```bash
+/home/YOURUSERNAME/Applications/WayVR.AppImage --openxr --wait
+```
+
+Optionally use the same command in the KDE autostart entry.
+
+The resulting startup sequence is:
+
+```text
+KDE login
+   ↓
+WayVR starts with --openxr --wait
+   ↓
+WayVR waits for an OpenXR runtime
+   ↓
+WiVRn starts
+   ↓
+Quest 3 connects
+   ↓
+WiVRn provides the OpenXR runtime
+   ↓
+WayVR attaches to WiVRn
+```
+
+This avoids the OpenVR/OpenComposite path that can produce:
+
+```text
+OpenComposite DLLMain ERROR: Cannot init VR: unsupported apptype 2
+```
+
+and allows WayVR to be ready before the Quest 3 is connected.
 
 ---
 
