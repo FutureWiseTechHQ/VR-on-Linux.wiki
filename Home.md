@@ -4,7 +4,7 @@ NEW: How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU)]]
 
 NEW: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
-OLD: [VR on Linux Mint, now OUTDATED](VR-on-Linux-Mint-v1.2)
+OLDER, Partially Outdated: [VR on Linux Mint](VR-on-Linux-Mint-v1.2)
 
 Cheers!
 
