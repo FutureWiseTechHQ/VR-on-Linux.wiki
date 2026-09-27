@@ -35,6 +35,7 @@
 31. [Useful diagnostics](#31-useful-diagnostics)
 32. [Troubleshooting](#32-troubleshooting)
 33. [Known results from this setup](#33-known-results-from-this-setup)
+34. [VR Streaming - How to Capture Headset View](#34-vr-streaming---how-to-capture-headset-view)
 
 [Final working ADB check](#final-working-adb-check)
 
@@ -2038,3 +2039,115 @@ WiVRn Dashboard
 ```
 
 And PCVR over USB is ready.
+
+---
+
+# 34. VR Streaming - How to Capture Headset View
+
+WiVRn does not currently provide a normal desktop "VR View" window like SteamVR.
+
+A reliable alternative on Nobara 44 is to mirror the Quest 3 display directly over USB using **scrcpy** while WiVRn continues handling the VR connection.
+
+This allows the headset view to appear as a normal desktop window which can then be captured using OBS Studio or an external capture-card setup.
+
+## Install scrcpy
+
+On Nobara 44:
+
+```bash
+sudo dnf install scrcpy
+```
+
+The Quest 3 must be connected by USB and authorised for ADB.
+
+You can confirm that ADB sees the headset with:
+
+```bash
+adb devices -l
+```
+
+## Capture the right-eye VR view
+
+The Quest 3 used for this guide reports a display size of:
+
+```text
+4128x2208
+```
+
+For streaming, the right eye gave the cleaner-looking view.
+
+Run:
+
+```bash
+scrcpy --no-audio --crop=2048:1152:2072:528 --video-bit-rate=40M --max-fps=60
+```
+
+This gives a:
+
+```text
+2048x1152
+16:9
+60 FPS maximum
+40 Mbit/s scrcpy video stream
+```
+
+The scrcpy window can then be maximised on the display being captured.
+
+For the final stream framing, use OBS Studio to make any additional crop required to remove curved lens edges or unwanted borders.
+
+Do not stretch the image. Crop it and then scale it proportionally to the OBS canvas.
+
+For a normal 1080p stream, an OBS canvas of:
+
+```text
+1920x1080
+```
+
+works well.
+
+> Because scrcpy is mirroring the Quest display itself, visually confirm that no Quest camera passthrough is visible before using the source on a live stream.
+
+---
+
+## Optional - Create a Quest 3 VR View app
+
+Instead of entering the scrcpy command manually every time, it can be added to the KDE application menu as a normal app.
+
+This also makes it pinnable to the Nobara 44 KDE taskbar.
+
+Create the application launcher with:
+
+```bash
+mkdir -p ~/.local/share/applications
+
+cat > ~/.local/share/applications/quest-3-vr-view.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Quest 3 VR View
+Comment=Mirror the Quest 3 right-eye VR view for streaming
+Exec=/usr/bin/scrcpy --no-audio --crop=2048:1152:2072:528 --video-bit-rate=40M --max-fps=60
+Icon=video-display
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=true
+EOF
+
+chmod +x ~/.local/share/applications/quest-3-vr-view.desktop
+kbuildsycoca6
+```
+
+The KDE application menu should now contain:
+
+```text
+Quest 3 VR View
+```
+
+Launch it normally from the application menu.
+
+To pin it to the taskbar:
+
+1. Launch **Quest 3 VR View**.
+2. Right-click its icon in the KDE taskbar.
+3. Select **Pin to Task Manager**.
+
+From then on, the Quest 3 streaming view can be launched directly from the taskbar.
