@@ -919,19 +919,24 @@ Paste the following:
 
 ADB=/usr/bin/adb
 
-# If this Quest 3 is not currently connected by USB, there is nothing to do.
-if ! /usr/bin/lsusb -d 2833:5018 >/dev/null 2>&1; then
-    exit 0
-fi
-
-# USB may appear slightly before ADB is ready.
-# Wait for the authorised Quest 3, then force it into the "worn" state.
-for _ in $(seq 1 60); do
-    SERIAL="$("$ADB" devices -l 2>/dev/null | awk '$2=="device" && /model:Quest_3/ {print $1; exit}')"
+# Wait for an authorised Meta Quest 3 to appear in ADB.
+# Do not rely on a specific USB product ID, because that can vary by USB mode.
+for _ in $(seq 1 120); do
+    SERIAL="$("$ADB" devices -l 2>/dev/null |
+        awk '$2=="device" && /model:Quest_3/ {print $1; exit}')"
 
     if [ -n "$SERIAL" ]; then
-        "$ADB" -s "$SERIAL" shell am broadcast \
-            -a com.oculus.vrpowermanager.prox_close >/dev/null 2>&1
+        # Force the Quest into the "worn" state.
+        #
+        # Reassert it several times because WiVRn / the Quest USB connection
+        # can reinitialise shortly after startup and restore proximity handling.
+        for _ in $(seq 1 12); do
+            "$ADB" -s "$SERIAL" shell am broadcast \
+                -a com.oculus.vrpowermanager.prox_close >/dev/null 2>&1
+
+            sleep 5
+        done
+
         exit 0
     fi
 
