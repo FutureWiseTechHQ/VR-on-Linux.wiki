@@ -24,6 +24,11 @@
 
 ### Note
 
+Cabled SteamVR on Nobara looks the same as on Windows. Wifi is worse.
+
+My previous guide which uses WiVRn instead of SteamVR to play SteamVR and other VR games looks far, far better than on Windows, cabled, and it has a WiFi option as well that I believe looks better than the current native SteamVR version (I prefer cables lol). [That's available here](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/VR-on-Nobara-44-%28Quest-3%2C-NVidia-GPU%29-using-WiVRn-%28Not-SteamVR%29)
+
+
 I recommend fully updating your system using the GUI app DNF App Center before starting and taking a timeshift backup.
 
 I did not back anything up and my system is fine, but it's good practice.
