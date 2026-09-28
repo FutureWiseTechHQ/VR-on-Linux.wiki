@@ -36,6 +36,8 @@ _3am, Monday 28th September 2026_
 
 _Total time taken from first install of Nobara 44 to a fully working native SteamVR solution, by way of complex WiVrn testing first: c. 54 hours_
 
+_Total time it will take you to follow and implement this guide: c. 45 minutes up to perhaps 2 hours_
+
 ---
 
 > **Tested configuration**
