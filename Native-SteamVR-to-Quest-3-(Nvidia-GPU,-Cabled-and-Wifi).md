@@ -1,5 +1,27 @@
 # Native SteamVR to Quest 3 (Nvidia GPU, Cabled and Wifi)
 
+## Contents
+
+- [1. Critical rules before you start](#1-critical-rules-before-you-start)
+- [2. Install SteamVR Beta and Steam Link Beta](#2-install-steamvr-beta-and-steam-link-beta)
+- [3. Configure Steam and Remote Play](#3-configure-steam-and-remote-play)
+- [4. Open the required firewalld ports](#4-open-the-required-firewalld-ports)
+- [5. Configure the Quest USB network interface](#5-configure-the-quest-usb-network-interface)
+- [6. First pairing and first USB SteamVR connection](#6-first-pairing-and-first-usb-steamvr-connection)
+- [7. Optional Wi-Fi SteamVR connection (lower quality than cable)](#7-optional-wi-fi-steamvr-connection-lower-quality-than-cable)
+- [8. Only after the first successful connection: change VR settings inside the headset](#8-only-after-the-first-successful-connection-change-vr-settings-inside-the-headset)
+- [9. Normal startup order after setup is complete](#9-normal-startup-order-after-setup-is-complete)
+- [10. If `usb0` disappears or the cable icon stays grey](#10-if-usb0-disappears-or-the-cable-icon-stays-grey)
+- [11. Quick recovery if a game's in-game render multiplier is set too high but SteamVR survives](#11-quick-recovery-if-a-games-in-game-render-multiplier-is-set-too-high-but-steamvr-survives)
+- [12. Full recovery if SteamVR enters a permanent crash / Unblock All loop](#12-full-recovery-if-steamvr-enters-a-permanent-crash--unblock-all-loop)
+- [13. Reinstall the same SteamVR Beta after a full purge](#13-reinstall-the-same-steamvr-beta-after-a-full-purge)
+- [14. What must NOT be deleted during the purge](#14-what-must-not-be-deleted-during-the-purge)
+- [15. Verification commands](#15-verification-commands)
+- [16. Known-good final state](#16-known-good-final-state)
+- [17. Valve reference links](#17-valve-reference-links)
+
+---
+
 > **Tested configuration**
 >
 > - **Nobara 44 KDE**
@@ -20,25 +42,11 @@
 
 ---
 
-## Contents
+### Note
 
-- [1. Critical rules before you start](#1-critical-rules-before-you-start)
-- [2. Install SteamVR Beta and Steam Link Beta](#2-install-steamvr-beta-and-steam-link-beta)
-- [3. Configure Steam and Remote Play](#3-configure-steam-and-remote-play)
-- [4. Open the required firewalld ports](#4-open-the-required-firewalld-ports)
-- [5. Configure the Quest USB network interface](#5-configure-the-quest-usb-network-interface)
-- [6. First pairing and first USB SteamVR connection](#6-first-pairing-and-first-usb-steamvr-connection)
-- [7. Optional Wi-Fi SteamVR connection (lower quality than cable)](#7-optional-wi-fi-steamvr-connection-lower-quality-than-cable)
-- [8. Only after the first successful connection: change VR settings inside the headset](#8-only-after-the-first-successful-connection-change-vr-settings-inside-the-headset)
-- [9. Normal startup order after setup is complete](#9-normal-startup-order-after-setup-is-complete)
-- [10. If `usb0` disappears or the cable icon stays grey](#10-if-usb0-disappears-or-the-cable-icon-stays-grey)
-- [11. Quick recovery if a game's in-game render multiplier is set too high but SteamVR survives](#11-quick-recovery-if-a-games-in-game-render-multiplier-is-set-too-high-but-steamvr-survives)
-- [12. Full recovery if SteamVR enters a permanent crash / Unblock All loop](#12-full-recovery-if-steamvr-enters-a-permanent-crash--unblock-all-loop)
-- [13. Reinstall the same SteamVR Beta after a full purge](#13-reinstall-the-same-steamvr-beta-after-a-full-purge)
-- [14. What must NOT be deleted during the purge](#14-what-must-not-be-deleted-during-the-purge)
-- [15. Verification commands](#15-verification-commands)
-- [16. Known-good final state](#16-known-good-final-state)
-- [17. Valve reference links](#17-valve-reference-links)
+I recommend fully updating your system using the GUI app DNF App Center before starting and taking a timeshift backup.
+
+I did not back anything up and my system is fine, but it's good practice.
 
 ---
 
