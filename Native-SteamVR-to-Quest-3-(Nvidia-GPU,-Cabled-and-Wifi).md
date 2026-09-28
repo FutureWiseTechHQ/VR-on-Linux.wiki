@@ -22,6 +22,19 @@
 
 ---
 
+### Note
+
+I recommend fully updating your system using the GUI app DNF App Center before starting and taking a timeshift backup.
+
+I did not back anything up and my system is fine, but it's good practice.
+
+Cheers
+
+_Future_
+_3am, Monday 28th September 2026_
+
+---
+
 > **Tested configuration**
 >
 > - **Nobara 44 KDE**
@@ -39,14 +52,6 @@
 > Valve added tethered Quest support over USB in SteamVR Beta 2.18.1. At the time this guide was tested, the Quest also needed the **Steam Link Beta** for the cabled method.
 >
 > **The cabled method is strongly recommended for image quality. Wi-Fi works, but the visual quality is noticeably lower than the USB connection on this tested setup.**
-
----
-
-### Note
-
-I recommend fully updating your system using the GUI app DNF App Center before starting and taking a timeshift backup.
-
-I did not back anything up and my system is fine, but it's good practice.
 
 ---
 
