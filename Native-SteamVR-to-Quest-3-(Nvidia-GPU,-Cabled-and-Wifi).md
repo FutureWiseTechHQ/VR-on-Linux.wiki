@@ -18,7 +18,8 @@
 - [14. What must NOT be deleted during the purge](#14-what-must-not-be-deleted-during-the-purge)
 - [15. Verification commands](#15-verification-commands)
 - [16. Known-good final state](#16-known-good-final-state)
-- [17. Valve reference links](#17-valve-reference-links)
+- [17. Optional: Add WayVR as a SteamVR startup overlay for Twitch chat, Twitch streams and YouTube](#17-optional-add-wayvr-as-a-steamvr-startup-overlay-for-twitch-chat-twitch-streams-and-youtube)
+- [18. Valve reference links](#18-valve-reference-links)
 
 ---
 
@@ -1079,7 +1080,549 @@ The most important lessons from the tested setup are:
 
 ---
 
-# 17. Valve reference links
+
+# 17. Optional: Add WayVR as a SteamVR startup overlay for Twitch chat, Twitch streams and YouTube
+
+This section is optional, but it is extremely useful if you want a browser or other app floating inside VR while you play.
+
+I use it for:
+
+- watching a Twitch stream while gaming;
+- watching YouTube while gaming;
+- keeping a Twitch chat window visible while I am streaming;
+- positioning a browser beside, above, below, or otherwise around my normal field of view;
+- pinning a chat/browser window in VR so it can stay available while a game is running.
+
+> [!IMPORTANT]
+> This additional WayVR procedure was tested successfully later than the original SteamVR setup above, on **Sunday 4th October 2026**, using **Nobara 44 KDE**, **Quest 3**, **native/system Steam**, **Steam Link**, **SteamVR 2.18.2** and **WayVR v26.8.0 AppImage**.
+>
+> The main guide above preserves its original tested SteamVR Beta 2.18.1 baseline.
+
+WayVR's current versions no longer automatically register themselves as a SteamVR startup overlay, because starting WayVR directly inside SteamVR's own runtime environment can cause problems.
+
+The workaround below recreates the convenient old SteamVR **Startup Overlay App** behaviour, but launches WayVR through a small `systemd-run --user` wrapper so that WayVR starts in the normal Nobara user environment.
+
+This is the setup that worked successfully for me.
+
+Official WayVR project:
+
+https://github.com/wayvr-org/wayvr
+
+My older dedicated WayVR window/pinning guide is also available here:
+
+https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/How-to-Add-and-Pin-a-Window-in-game-using-WayVR
+
+## 17.1 Install WayVR
+
+Download the latest WayVR AppImage from:
+
+https://github.com/wayvr-org/wayvr/releases
+
+Create an Applications folder if necessary:
+
+```bash
+mkdir -p ~/Applications
+```
+
+Put the WayVR AppImage there and rename it to:
+
+```text
+WayVR.AppImage
+```
+
+so that its final path is:
+
+```text
+~/Applications/WayVR.AppImage
+```
+
+Make it executable:
+
+```bash
+chmod +x ~/Applications/WayVR.AppImage
+```
+
+Verify:
+
+```bash
+ls -l ~/Applications/WayVR.AppImage
+```
+
+You should see executable permissions such as:
+
+```text
+-rwxr-xr-x
+```
+
+## 17.2 Create a SteamVR-safe WayVR startup wrapper
+
+Create a folder for the SteamVR startup integration:
+
+```bash
+mkdir -p "$HOME/Applications/WayVR-SteamVR"
+```
+
+Create the wrapper:
+
+```bash
+cat > "$HOME/Applications/WayVR-SteamVR/launch-wayvr.sh" <<'EOF'
+#!/usr/bin/env bash
+
+exec /usr/bin/systemd-run \
+  --user \
+  --collect \
+  --unit="wayvr-steamvr-$$" \
+  --property=Type=exec \
+  "$HOME/Applications/WayVR.AppImage" --openvr --show
+EOF
+```
+
+Make it executable:
+
+```bash
+chmod +x "$HOME/Applications/WayVR-SteamVR/launch-wayvr.sh"
+```
+
+The important part is that SteamVR does **not** directly start the AppImage inside its own runtime environment.
+
+Instead SteamVR starts this small wrapper, and the wrapper asks the normal per-user systemd environment to start WayVR.
+
+## 17.3 Create the SteamVR WayVR manifest
+
+Create the application manifest:
+
+```bash
+cat > "$HOME/Applications/WayVR-SteamVR/wayvr.vrmanifest" <<EOF
+{
+  "source": "builtin",
+  "applications": [
+    {
+      "app_key": "futurewise.wayvr",
+      "launch_type": "binary",
+      "binary_path_linux": "$HOME/Applications/WayVR-SteamVR/launch-wayvr.sh",
+      "is_dashboard_overlay": true,
+      "strings": {
+        "en_us": {
+          "name": "WayVR",
+          "description": "WayVR desktop overlay"
+        }
+      }
+    }
+  ]
+}
+EOF
+```
+
+Check it:
+
+```bash
+cat "$HOME/Applications/WayVR-SteamVR/wayvr.vrmanifest"
+```
+
+It should contain the absolute path to:
+
+```text
+/home/YOUR-USERNAME/Applications/WayVR-SteamVR/launch-wayvr.sh
+```
+
+The `futurewise.wayvr` application key is simply the unique local SteamVR application key used by this guide.
+
+## 17.4 Register the WayVR manifest with SteamVR
+
+> [!IMPORTANT]
+> **Fully close SteamVR before editing `appconfig.json`.**
+
+On this native/system Steam Nobara setup, SteamVR's application manifest registry is:
+
+```text
+~/.steam/steam/config/appconfig.json
+```
+
+First make a backup:
+
+```bash
+cp "$HOME/.steam/steam/config/appconfig.json" \
+   "$HOME/.steam/steam/config/appconfig.json.backup-$(date +%Y%m%d-%H%M%S)"
+```
+
+Now add the WayVR manifest **without deleting any existing manifest paths**:
+
+```bash
+python3 - <<'PY'
+import json
+import os
+
+path = os.path.expanduser("~/.steam/steam/config/appconfig.json")
+wayvr = os.path.expanduser("~/Applications/WayVR-SteamVR/wayvr.vrmanifest")
+
+with open(path, "r") as f:
+    data = json.load(f)
+
+paths = data.setdefault("manifest_paths", [])
+
+if wayvr not in paths:
+    paths.append(wayvr)
+
+with open(path, "w") as f:
+    json.dump(data, f, indent=3)
+    f.write("\n")
+
+print("WayVR manifest registered.")
+PY
+```
+
+Verify:
+
+```bash
+cat "$HOME/.steam/steam/config/appconfig.json"
+```
+
+Do **not** replace or remove your existing entries.
+
+For example, on my machine the finished file contained the existing Steam and Valheim entries plus:
+
+```text
+/home/free/Applications/WayVR-SteamVR/wayvr.vrmanifest
+```
+
+The important point is simply that the new WayVR manifest appears in the `manifest_paths` list alongside whatever was already there.
+
+## 17.5 Enable WayVR as a SteamVR Startup Overlay App
+
+Start Steam as normal for this guide:
+
+```bash
+steam -pipewire -vrlinkforceenable
+```
+
+Start SteamVR.
+
+Open:
+
+**SteamVR > Settings > Startup / Shutdown > Choose Startup Overlay Apps**
+
+You should now see:
+
+```text
+WayVR
+```
+
+Enable it.
+
+Restart SteamVR.
+
+Return to:
+
+**SteamVR > Settings > Startup / Shutdown > Choose Startup Overlay Apps**
+
+and make sure WayVR still shows as selected/enabled.
+
+> [!NOTE]
+> On my setup, WayVR did not actually remain running while SteamVR was sitting there with no Quest connected.
+>
+> Once the Quest 3 connected through Steam Link and the real HMD session became active, WayVR started and the screen-sharing selector appeared on the Nobara desktop.
+>
+> Therefore, do not assume the setup has failed merely because this command shows nothing before the headset is connected:
+>
+> ```bash
+> pgrep -a -f 'WayVR.AppImage|wayvr'
+> ```
+
+## 17.6 First WayVR screen-sharing setup
+
+Now connect the Quest 3 to SteamVR using the normal procedure in this guide.
+
+On the first successful WayVR startup, KDE/Wayland should display a **screen-sharing selector on the Nobara desktop**.
+
+This is normal.
+
+WayVR uses PipeWire screen capture on Wayland.
+
+If you have more than one monitor, WayVR can request them one at a time.
+
+> [!IMPORTANT]
+> Select the **physical monitor WayVR is asking for**, and follow the requested order.
+>
+> Do not randomly select another screen just to get past the prompt.
+>
+> On my two-monitor system I selected one physical display at a time when requested.
+
+Once accepted, WayVR stores the PipeWire permission/token, so the chooser may not appear again on every launch.
+
+If you ever need to reset the screen-sharing selection:
+
+1. Open the WayVR dashboard/settings.
+2. Select **Clear PipeWire tokens**.
+3. Restart WayVR.
+4. Select the requested monitors again in the correct order.
+
+If the WayVR configuration itself has become badly confused and you want a complete reversible reset, first close WayVR and then move its configuration out of the way:
+
+```bash
+mv ~/.config/wayvr \
+   ~/.config/wayvr.backup-$(date +%Y%m%d-%H%M%S)
+```
+
+WayVR will create a fresh configuration the next time it starts.
+
+## 17.7 Prepare Firefox as a dedicated VR browser BEFORE connecting the headset
+
+> [!IMPORTANT]
+> **Use an application that is NOT already open on the normal desktop.**
+>
+> This matters.
+>
+> If the same application is already running on the ordinary Nobara desktop, launching it from WayVR can result in the existing desktop instance being reused instead of creating the application inside WayVR's own virtual environment.
+
+On my Nobara 44 installation the default browser is **Helium**.
+
+For this job, I recommend installing/using **Firefox** and keeping that Firefox browser/profile **solely for WayVR/VR use**.
+
+That gives you a dedicated browser for things such as:
+
+- Twitch streams;
+- YouTube videos;
+- your own Twitch channel;
+- a Twitch pop-out chat URL;
+- another streamer's chat;
+- any other web page you specifically want available while gaming.
+
+### Configure Firefox first from the normal desktop
+
+Before putting on the Quest:
+
+1. Open Firefox on the normal Nobara desktop.
+2. Log into Twitch, YouTube, or any other service you need.
+3. Navigate to the page you normally want WayVR to open.
+4. Configure Firefox so it either remembers that page/session or opens a specific URL.
+
+For session restore:
+
+**Firefox > Settings > General > Startup**
+
+Enable:
+
+```text
+Open previous windows and tabs
+```
+
+Then leave Firefox on the Twitch, YouTube, Twitch chat, or other page you want it to remember.
+
+Alternatively, if you want Firefox to default to one fixed URL:
+
+**Firefox > Settings > Home**
+
+Set:
+
+```text
+Homepage and new windows
+```
+
+to:
+
+```text
+Custom URLs...
+```
+
+and enter the URL you want.
+
+Examples include:
+
+```text
+https://www.twitch.tv/
+https://www.youtube.com/
+```
+
+or your specific Twitch channel/chat URL.
+
+For a dedicated streaming setup, a Twitch **pop-out chat URL** is particularly useful because the resulting browser window can be kept narrow and positioned beside your normal view.
+
+### NOW COMPLETELY CLOSE FIREFOX
+
+This is the important final preparation step.
+
+Before connecting to SteamVR in the Quest, **Firefox must be closed on the normal Nobara desktop**.
+
+Do not leave a normal desktop Firefox window open.
+
+You can verify that Firefox is no longer running with:
+
+```bash
+pgrep -a firefox
+```
+
+Ideally this should return nothing.
+
+The intended sequence is:
+
+```text
+Configure Firefox on desktop
+        |
+        v
+Close Firefox completely
+        |
+        v
+Start/connect SteamVR + Quest 3
+        |
+        v
+WayVR starts
+        |
+        v
+Launch Firefox FROM INSIDE WayVR
+```
+
+That keeps the Firefox instance associated with the WayVR environment instead of an already-running desktop browser instance.
+
+## 17.8 Launch Firefox inside WayVR
+
+Once connected to SteamVR and WayVR has started:
+
+1. Show the WayVR working set.
+2. On Quest-style controllers, WayVR normally uses a quick **double-tap of B or Y on the left controller** to show/hide the working set.
+3. Open WayVR's application controls/app launcher.
+4. Find **Firefox**.
+5. Launch Firefox **from WayVR**.
+6. Because Firefox was completely closed on the normal desktop beforehand, it should start as the WayVR application/window rather than handing the request to an existing desktop Firefox process.
+7. Firefox should restore the page you configured earlier, or open the homepage/custom URL you configured.
+
+You can now use it for a Twitch stream, YouTube video, Twitch chat, or another web page while you game.
+
+If you are using it mainly for chat, make the browser window narrow/tall if the available WayVR controls allow it.
+
+## 17.9 Position and pin the browser/chat window
+
+WayVR lets you place the window in virtual space.
+
+A Twitch chat window is particularly useful:
+
+- above your normal view;
+- below your normal view;
+- to the left or right of your normal view;
+- positioned near a controller/hand;
+- or otherwise placed where it does not obstruct gameplay.
+
+Enter WayVR's edit controls, grab the window, move and resize it, and use WayVR's pin/anchor/follow controls as desired.
+
+For a streamer, this gives you an in-headset Twitch chat viewer without constantly removing the headset or looking at a physical monitor.
+
+For ordinary gaming, the same method lets you keep a Twitch stream or YouTube video running beside you while you play.
+
+Once the window is positioned how you want it, hide the main WayVR working set if desired and launch your VR game.
+
+## 17.10 Normal startup order when using the WayVR overlay
+
+After the one-time setup above, the normal sequence is:
+
+1. Boot Nobara.
+2. If using Firefox for WayVR, make sure **Firefox is CLOSED on the normal desktop**.
+3. Connect the Quest USB cable if using the cabled method.
+4. Start Steam:
+
+```bash
+steam -pipewire -vrlinkforceenable
+```
+
+5. Start SteamVR.
+6. Make sure WayVR remains enabled under:
+
+```text
+SteamVR > Settings > Startup / Shutdown > Choose Startup Overlay Apps
+```
+
+7. Open Steam Link on Quest 3.
+8. Connect to the PC.
+9. WayVR should start automatically when the active SteamVR/Quest session comes up.
+10. If the screen-sharing chooser appears, select the requested physical display(s).
+11. Show WayVR's working set.
+12. Launch **Firefox from inside WayVR**.
+13. Position/pin the Twitch chat, Twitch stream, YouTube window, or other page.
+14. Launch your VR game.
+
+You should not need to manually run:
+
+```bash
+~/Applications/WayVR.AppImage --openvr --show
+```
+
+during normal use once the Startup Overlay App method is working.
+
+## 17.11 Verify that WayVR started
+
+With the Quest connected to SteamVR, check:
+
+```bash
+pgrep -a -f 'WayVR.AppImage|wayvr'
+```
+
+You should see WayVR running.
+
+You can also inspect its log:
+
+```bash
+tail -n 100 /tmp/wayvr.log
+```
+
+A healthy OpenVR connection should include lines similar to:
+
+```text
+Using OpenVR runtime
+HMD running @ ...
+```
+
+## 17.12 If WayVR is listed in SteamVR but does not start
+
+First confirm that the startup manifest is still registered:
+
+```bash
+cat "$HOME/.steam/steam/config/appconfig.json"
+```
+
+It should contain:
+
+```text
+/Applications/WayVR-SteamVR/wayvr.vrmanifest
+```
+
+as part of the full home-directory path.
+
+Check the wrapper:
+
+```bash
+cat "$HOME/Applications/WayVR-SteamVR/launch-wayvr.sh"
+```
+
+Check the manifest:
+
+```bash
+cat "$HOME/Applications/WayVR-SteamVR/wayvr.vrmanifest"
+```
+
+Make sure WayVR is enabled under:
+
+**SteamVR > Settings > Startup / Shutdown > Choose Startup Overlay Apps**
+
+Then connect the Quest through Steam Link and check again:
+
+```bash
+pgrep -a -f 'WayVR.AppImage|wayvr'
+```
+
+If necessary, the manual fallback is:
+
+```bash
+~/Applications/WayVR.AppImage --openvr --show
+```
+
+Run that only after SteamVR and the Quest connection are already stable.
+
+> [!NOTE]
+> Current WayVR versions intentionally do not self-register for SteamVR autostart because SteamVR's direct autostart environment can cause screen/app problems.
+>
+> The wrapper used in this section is therefore a tested workaround, not a claim that WayVR upstream has restored its old automatic SteamVR registration behaviour.
+
+---
+
+# 18. Valve reference links
 
 Valve SteamVR announcements:
 
@@ -1110,6 +1653,18 @@ Wi-Fi connection also supported as a lower-quality alternative
 ```
 
 Newer SteamVR and Steam Link Beta builds may change version numbers, UI labels, or remove the need for some workarounds.
+
+The optional WayVR startup-overlay procedure in Section 17 was subsequently tested successfully on **4th October 2026** with:
+
+```text
+Nobara 44 KDE
+Meta Quest 3
+SteamVR 2.18.2
+WayVR v26.8.0 AppImage
+WayVR registered as a SteamVR Startup Overlay App
+Firefox launched from inside WayVR for Twitch/chat/video use
+```
+
 
 When updating this wiki, preserve the core safety rules unless they have been explicitly retested on the newer builds.
 
