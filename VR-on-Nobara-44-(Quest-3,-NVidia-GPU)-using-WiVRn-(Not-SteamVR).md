@@ -28,7 +28,7 @@
 24. [Secondary Steam libraries — use a stable mount path](#24-secondary-steam-libraries--use-a-stable-mount-path)
 25. [Update Steam's secondary library path](#25-update-steams-secondary-library-path)
 26. [Disable Quest 3 wear detection temporarily](#26-disable-quest-3-wear-detection-temporarily)
-27. [Disable Quest 3 Wear Detection Permanently](#27-disable-quest-3-wear-detection-permanently)
+27. [Disable Quest 3 Wear Detection Automatically](#27-disable-quest-3-wear-detection-automatically)
 28. [Install and configure WayVR](#28-install-and-configure-wayvr)
 29. [Beat Saber latest-version pause issue — working fix with BSManager 1.40.8](#29-beat-saber-latest-version-pause-issue--working-fix-with-bsmanager-1408)
 30. [Arizona Sunshine Remake black-screen fix with xrizer](#30-arizona-sunshine-remake-black-screen-fix-with-xrizer)
