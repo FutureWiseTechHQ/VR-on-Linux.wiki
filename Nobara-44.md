@@ -4,15 +4,17 @@ This guide disables the Meta Quest 3 proximity / wear-detection behaviour while 
 
 The purpose is to stop the Quest from sleeping, changing state, pausing VR, or otherwise reacting when the headset is temporarily removed from your face during PCVR.
 
-The Linux PC automatically detects an authorised Quest 3 over USB and sends:
+The Linux PC automatically detects an authorised Quest 3 over USB and repeatedly sends:
 
 ```bash
 com.oculus.vrpowermanager.prox_close
 ```
 
-every time the headset connects.
+while the headset remains connected.
 
-When the Quest disconnects or reboots, the watcher waits for it to appear again and automatically reapplies the override.
+The watcher reapplies the override every five seconds. This is intentional: Horizon OS can reset the proximity state while the Quest remains connected, so sending the command only once per connection is not reliable enough.
+
+When the Quest disconnects, the watcher simply waits. When it reconnects or finishes rebooting and returns to ADB, the override is automatically applied again.
 
 > [!IMPORTANT]
 > WiVRn 26.9's native Meta USB connection does **not** require Quest Developer Mode.
@@ -96,6 +98,13 @@ Expected output:
 ```text
 /usr/bin/adb
 ```
+
+> [!IMPORTANT]
+> This guide deliberately uses `/usr/bin/adb`.
+>
+> Do **not** hard-code an old manually downloaded Platform Tools path such as `~/Android/platform-tools/adb` unless that file actually exists.
+>
+> If `command -v adb` returns `/usr/bin/adb`, use the system binary.
 
 ---
 
@@ -262,9 +271,15 @@ adb shell am broadcast -a com.oculus.vrpowermanager.prox_close
 
 The watcher runs in your normal Nobara user session.
 
-It checks every two seconds for an authorised Quest 3.
+It uses the system ADB binary installed by Nobara's `android-tools` package:
 
-It sends `prox_close` only once when the Quest appears rather than repeatedly spamming the headset with the command.
+```text
+/usr/bin/adb
+```
+
+It checks for an authorised Quest 3 and, while the headset is available through ADB, reapplies `prox_close` every five seconds.
+
+This repeated application is deliberate. A one-shot command applied only when the Quest first connects can stop being effective if Horizon OS later resets the proximity state without disconnecting ADB.
 
 Create the local script directory:
 
@@ -279,32 +294,17 @@ cat > ~/.local/bin/quest3-proximity-fix.sh <<'EOF'
 #!/usr/bin/env bash
 
 ADB="/usr/bin/adb"
-applied_to=""
 
 while true; do
     quest_serial="$("$ADB" devices -l 2>/dev/null | awk '$2=="device" && /model:Quest_3/ {print $1; exit}')"
 
     if [ -n "$quest_serial" ]; then
-        if [ "$applied_to" != "$quest_serial" ]; then
-            echo "Quest 3 detected: $quest_serial"
-
-            if "$ADB" -s "$quest_serial" shell am broadcast \
-                -a com.oculus.vrpowermanager.prox_close; then
-                echo "Quest 3 wear detection override applied."
-                applied_to="$quest_serial"
-            else
-                echo "Failed to apply Quest 3 wear detection override."
-            fi
-        fi
-    else
-        if [ -n "$applied_to" ]; then
-            echo "Quest 3 disconnected."
-        fi
-
-        applied_to=""
+        "$ADB" -s "$quest_serial" shell \
+            am broadcast -a com.oculus.vrpowermanager.prox_close \
+            >/dev/null 2>&1
     fi
 
-    sleep 2
+    sleep 5
 done
 EOF
 ```
@@ -325,31 +325,15 @@ Run:
 ~/.local/bin/quest3-proximity-fix.sh
 ```
 
-With an authorised Quest 3 connected, you should see something similar to:
+The watcher intentionally runs silently.
 
-```text
-Quest 3 detected: XXXXXXXXXXXX
-Broadcast completed: result=0
-Quest 3 wear detection override applied.
-```
+Leave it running, remove the Quest from your face, and wait at least 10 to 20 seconds.
 
-The watcher will remain running.
+The headset should remain active rather than reacting to the proximity sensor.
 
-That is normal.
+Because the watcher reapplies `prox_close` every five seconds, it also recovers automatically if Horizon OS resets the proximity state while ADB remains connected.
 
-Remove the Quest from your face and confirm that wear detection no longer changes its state.
-
-Now physically disconnect the Quest USB cable.
-
-You should see:
-
-```text
-Quest 3 disconnected.
-```
-
-Reconnect it.
-
-The watcher should automatically detect it again and reapply the override.
+You can also disconnect and reconnect the Quest USB cable. Once the Quest becomes available to ADB again, the watcher resumes applying the override automatically.
 
 Stop the manual test with:
 
@@ -370,15 +354,16 @@ mkdir -p ~/.config/systemd/user
 Create the service:
 
 ```bash
-cat > ~/.config/systemd/user/quest3-proximity-fix.service <<'EOF'
+cat > ~/.config/systemd/user/quest-wear-disable.service <<'EOF'
 [Unit]
-Description=Quest 3 automatic wear detection override
+Description=Keep Quest 3 awake by overriding wear detection
+After=default.target
 
 [Service]
 Type=simple
 ExecStart=%h/.local/bin/quest3-proximity-fix.sh
 Restart=always
-RestartSec=3
+RestartSec=2
 
 [Install]
 WantedBy=default.target
@@ -394,7 +379,7 @@ systemctl --user daemon-reload
 Enable the service permanently and start it now:
 
 ```bash
-systemctl --user enable --now quest3-proximity-fix.service
+systemctl --user enable --now quest-wear-disable.service
 ```
 
 ---
@@ -404,7 +389,7 @@ systemctl --user enable --now quest3-proximity-fix.service
 Check the service:
 
 ```bash
-systemctl --user status quest3-proximity-fix.service
+systemctl --user status quest-wear-disable.service
 ```
 
 You want:
@@ -421,21 +406,25 @@ q
 
 to leave the status viewer.
 
-View the recent service log:
+The setup is now automatic.
 
-```bash
-journalctl --user -u quest3-proximity-fix.service -n 30 --no-pager
-```
+The watcher itself is intentionally quiet, so an empty or uneventful journal is not a failure.
 
-With an authorised Quest connected, you should see something similar to:
+The important check is that the service remains:
 
 ```text
-Quest 3 detected: ...
-Broadcast completed: result=0
-Quest 3 wear detection override applied.
+Active: active (running)
 ```
 
-The setup is now automatic.
+and that:
+
+```bash
+adb devices -l
+```
+
+continues to show the Quest as `device`.
+
+Remove the headset from your face for at least 10 to 20 seconds to verify the behaviour.
 
 ---
 
@@ -443,22 +432,34 @@ The setup is now automatic.
 
 When you log into Nobara:
 
-1. The `quest3-proximity-fix.service` user service starts.
-2. The watcher checks ADB every two seconds.
-3. It looks specifically for an authorised Quest 3.
-4. When the Quest appears, it sends:
+1. The `quest-wear-disable.service` user service starts.
+2. The service launches `~/.local/bin/quest3-proximity-fix.sh`.
+3. The watcher uses `/usr/bin/adb`.
+4. Every five seconds it checks for an authorised Quest 3.
+5. If the Quest is available through ADB, it sends:
 
 ```text
 com.oculus.vrpowermanager.prox_close
 ```
 
-5. The command is sent only once for that connection.
-6. Removing the headset from your face no longer triggers the normal wear-detection behaviour.
-7. If the USB connection disappears, the watcher clears its state.
-8. When the Quest reconnects, the override is automatically sent again.
-9. If the Quest reboots while connected, the watcher detects it again after ADB returns and reapplies the override.
+6. Repeating the command every five seconds keeps the override applied even if Horizon OS resets the proximity state while the headset remains connected.
+7. Removing the headset from your face therefore does not trigger the normal wear-detection behaviour.
+8. If USB or ADB disconnects, the watcher keeps running and waits.
+9. When the Quest reconnects or finishes rebooting and becomes available through ADB again, the next watcher cycle reapplies the override.
 
 Nothing needs to be manually launched before WiVRn.
+
+WiVRn being connected does **not** prove that ADB is connected. If this fix stops working, always check:
+
+```bash
+adb devices -l
+```
+
+The Quest must appear with status:
+
+```text
+device
+```
 
 ---
 
@@ -467,7 +468,7 @@ Nothing needs to be manually launched before WiVRn.
 Stop the automatic watcher:
 
 ```bash
-systemctl --user stop quest3-proximity-fix.service
+systemctl --user stop quest-wear-disable.service
 ```
 
 Then restore control to the physical proximity sensor:
@@ -485,15 +486,21 @@ Normal Quest wear detection should immediately return.
 Start the watcher again:
 
 ```bash
-systemctl --user start quest3-proximity-fix.service
+systemctl --user start quest-wear-disable.service
 ```
 
-If the Quest is already connected, the watcher should detect it within approximately two seconds and reapply the override.
+If the Quest is already connected and authorised through ADB, the watcher should reapply the override within approximately five seconds.
 
-Check:
+Check that it is running:
 
 ```bash
-journalctl --user -u quest3-proximity-fix.service -n 10 --no-pager
+systemctl --user status quest-wear-disable.service --no-pager
+```
+
+You want:
+
+```text
+Active: active (running)
 ```
 
 ---
@@ -503,7 +510,7 @@ journalctl --user -u quest3-proximity-fix.service -n 10 --no-pager
 Disable and stop the service:
 
 ```bash
-systemctl --user disable --now quest3-proximity-fix.service
+systemctl --user disable --now quest-wear-disable.service
 ```
 
 Then restore normal Quest behaviour:
@@ -516,7 +523,7 @@ If you also want to remove the files:
 
 ```bash
 rm -f ~/.local/bin/quest3-proximity-fix.sh
-rm -f ~/.config/systemd/user/quest3-proximity-fix.service
+rm -f ~/.config/systemd/user/quest-wear-disable.service
 systemctl --user daemon-reload
 ```
 
@@ -629,28 +636,64 @@ adb devices -l
 
 ## Check whether the automatic watcher sees the Quest
 
-Run:
+First confirm ADB itself can see the headset:
 
 ```bash
-journalctl --user -u quest3-proximity-fix.service -f
+adb devices -l
 ```
 
-Now connect the Quest.
-
-You should see:
+You want a line containing:
 
 ```text
-Quest 3 detected: ...
-Quest 3 wear detection override applied.
+device
 ```
 
-Press:
+and normally:
 
 ```text
-Ctrl+C
+model:Quest_3
 ```
 
-to stop following the log.
+Then check the service:
+
+```bash
+systemctl --user status quest-wear-disable.service --no-pager
+```
+
+You want:
+
+```text
+Active: active (running)
+```
+
+The watcher intentionally suppresses the repeated ADB broadcast output, so do not expect a new journal entry every five seconds.
+
+To test the actual Quest command directly, run:
+
+```bash
+adb shell am broadcast -a com.oculus.vrpowermanager.prox_close
+```
+
+Expected output should be similar to:
+
+```text
+Broadcasting: Intent { act=com.oculus.vrpowermanager.prox_close flg=0x400000 }
+Broadcast completed: result=0
+```
+
+If this direct command works but the automatic watcher does not, confirm the script contains:
+
+```text
+ADB="/usr/bin/adb"
+```
+
+and not an obsolete user-local path such as:
+
+```text
+$HOME/Android/platform-tools/adb
+```
+
+On this Nobara 44 setup, the working system ADB binary is `/usr/bin/adb`.
 
 ---
 
@@ -784,6 +827,8 @@ The wear-detection override is intentionally temporary on the Quest itself.
 
 A Quest reboot restores its normal device state.
 
-The Nobara watcher handles this by automatically sending the override again when the authorised Quest becomes available through ADB.
+The Nobara watcher handles this by sending the override every five seconds while the authorised Quest is available through ADB.
+
+This also protects against the Quest resetting the proximity state during an otherwise uninterrupted USB/ADB connection.
 
 This makes the PC-side behaviour effectively automatic without permanently modifying the Quest operating system.
