@@ -882,118 +882,270 @@ The override may also need to be reapplied after a headset reboot.
 
 ---
 
-# 27. Disable Quest 3 Wear Detection Permanently
+# 27. Disable Quest 3 Wear Detection Automatically
 
-This one-time setup makes Nobara 44 automatically force the Quest 3 into the **worn** state whenever the headset becomes available over USB/ADB.
+This one-time setup makes Nobara 44 continuously force an authorised Meta Quest 3 into the **worn** state while the headset is connected and available through USB/ADB.
 
-After completing this section, you should **not need to run `quest-worn`, click anything, or manually reapply the setting** during normal use.
+This is useful for PCVR because removing the Quest from your face can otherwise trigger proximity/wear-detection behaviour that may pause applications, change headset state, or interfere with VR streaming.
 
-It is designed to reapply automatically:
+After completing this section, you should **not need to run a manual wear-detection command during normal use**.
 
-- after rebooting the PC and logging back into Nobara;
-- after rebooting the Quest 3;
-- after unplugging and reconnecting the Quest 3 USB cable;
-- whenever a Meta/Oculus USB device appears and the Quest 3 subsequently becomes available through ADB.
+The setup automatically handles:
 
-This is useful because taking the Quest off your head can otherwise cause state changes that may interfere with game state, headset position, or VR streaming — for example while streaming on Twitch.
+- logging into Nobara;
+- unplugging and reconnecting the Quest 3;
+- rebooting the Quest 3;
+- ADB temporarily disappearing and returning;
+- Horizon OS resetting the proximity state while the USB/ADB connection itself remains active.
 
-> **Important:** Android's ADB authorization itself is a security feature and cannot be bypassed. The PC must already have been authorised once inside the Quest with **Always allow from this computer** enabled. If Meta clears that authorization, you will have to approve the PC again once.
+> **Important:** WiVRn's native Meta USB connection and this ADB-based wear-detection fix are separate systems.
+>
+> WiVRn can be connected and working even when ADB is not.
+>
+> If the wear-detection fix ever stops working, check `adb devices -l` first.
 
-> **Important:** Do not rely on one specific Quest USB product ID for this automation. The Meta/Oculus vendor ID is `2833`, but the product ID exposed by the headset can vary depending on firmware, USB mode, or connection state. The script therefore identifies the headset through ADB using `model:Quest_3` instead.
+> **Important:** This fix requires Quest Developer Mode and an authorised USB debugging connection because it uses ADB.
+>
+> The PC must have been authorised inside the Quest. When prompted, choose **Always allow from this computer**.
 
-## Create the automatic wear-detection script
+> **Important:** The forced-worn state is not a permanent modification to Quest OS.
+>
+> The Nobara service keeps it effectively automatic by reapplying the command every five seconds while the Quest is available through ADB.
 
-Create the local commands directory:
+> **Warning:** With the forced-worn state active, removing the headset from your face will no longer make the Quest behave normally according to its proximity sensor.
+>
+> This can increase battery use and may leave the headset displays active.
+>
+> Manually power the Quest off when you have finished using it.
+
+---
+
+## Confirm the correct ADB installation
+
+This guide uses Nobara's system ADB from the `android-tools` RPM package.
+
+Check:
+
+```bash
+command -v adb
+```
+
+Expected:
+
+```text
+/usr/bin/adb
+```
+
+Check the installed package:
+
+```bash
+rpm -q android-tools
+```
+
+If it is not installed:
+
+```bash
+sudo dnf install android-tools
+```
+
+Do **not** hard-code an old manually downloaded Platform Tools location such as:
+
+```text
+~/Android/platform-tools/adb
+```
+
+unless that file actually exists.
+
+For this Nobara 44 setup, the required ADB binary is:
+
+```text
+/usr/bin/adb
+```
+
+---
+
+## Confirm that ADB can see the Quest 3
+
+Connect the Quest 3 by USB, make sure it is awake, and run:
+
+```bash
+adb devices -l
+```
+
+You want a line containing:
+
+```text
+device
+```
+
+and normally:
+
+```text
+model:Quest_3
+```
+
+For example:
+
+```text
+XXXXXXXXXXXX    device usb:6-2.1 product:eureka model:Quest_3 device:eureka
+```
+
+If the status is:
+
+```text
+unauthorized
+```
+
+put the headset on and approve the USB debugging prompt.
+
+Choose:
+
+```text
+Always allow from this computer
+```
+
+Then run again:
+
+```bash
+adb devices -l
+```
+
+WiVRn being connected does **not** prove that this ADB connection is working.
+
+---
+
+## Test the wear-detection command manually
+
+Before creating the automation, confirm that the Quest accepts the command:
+
+```bash
+adb shell am broadcast -a com.oculus.vrpowermanager.prox_close
+```
+
+Expected output should be similar to:
+
+```text
+Broadcasting: Intent { act=com.oculus.vrpowermanager.prox_close flg=0x400000 }
+Broadcast completed: result=0
+```
+
+Now remove the Quest from your face.
+
+The headset should remain active rather than reacting normally to the physical proximity sensor.
+
+If this direct command works, the Quest-side command and ADB connection are working correctly.
+
+---
+
+## Create the permanent Nobara watcher
+
+Create the local script directory:
 
 ```bash
 mkdir -p ~/.local/bin
 ```
 
-Open the script in Kate:
+Create the watcher:
 
 ```bash
-kate ~/.local/bin/quest-wear-disable-auto
-```
+cat > ~/.local/bin/quest3-proximity-fix.sh <<'EOF'
+#!/usr/bin/env bash
 
-Paste the following:
+ADB="/usr/bin/adb"
 
-```bash
-#!/usr/bin/bash
-
-# Prefer Google's current Platform Tools ADB if installed.
-# Fall back to the system ADB only if neither Google ADB location exists.
-if [ -x "$HOME/.local/share/quest3-adb/platform-tools/adb" ]; then
-    ADB="$HOME/.local/share/quest3-adb/platform-tools/adb"
-elif [ -x "$HOME/Downloads/platform-tools/adb" ]; then
-    ADB="$HOME/Downloads/platform-tools/adb"
-else
-    ADB=/usr/bin/adb
-fi
-
-# Wait for an authorised Meta Quest 3 to appear in ADB.
-# Do not rely on a specific USB product ID, because that can vary by USB mode.
-for _ in $(seq 1 120); do
+while true; do
     SERIAL="$("$ADB" devices -l 2>/dev/null |
         awk '$2=="device" && /model:Quest_3/ {print $1; exit}')"
 
     if [ -n "$SERIAL" ]; then
-        # Force the Quest into the "worn" state.
-        #
-        # Reassert it several times because WiVRn / the Quest USB connection
-        # can reinitialise shortly after startup and restore proximity handling.
-        for _ in $(seq 1 12); do
-            "$ADB" -s "$SERIAL" shell am broadcast \
-                -a com.oculus.vrpowermanager.prox_close >/dev/null 2>&1
-
-            sleep 5
-        done
-
-        exit 0
+        "$ADB" -s "$SERIAL" shell \
+            am broadcast -a com.oculus.vrpowermanager.prox_close \
+            >/dev/null 2>&1
     fi
 
-    sleep 1
+    sleep 5
 done
-
-exit 0
+EOF
 ```
-
-Save the file and close Kate.
 
 Make it executable:
 
 ```bash
-chmod +x ~/.local/bin/quest-wear-disable-auto
+chmod +x ~/.local/bin/quest3-proximity-fix.sh
 ```
+
+### Why the command is repeated every five seconds
+
+Do **not** use a one-shot script that sends `prox_close` only when the Quest first connects.
+
+Horizon OS can reset the proximity state while the Quest remains connected through USB/ADB.
+
+If the command is sent only once, wear detection can therefore become active again without any obvious USB disconnect.
+
+The watcher above deliberately reapplies:
+
+```text
+com.oculus.vrpowermanager.prox_close
+```
+
+every five seconds while an authorised Quest 3 is available through ADB.
+
+This makes the behaviour significantly more reliable.
+
+---
+
+## Test the watcher manually
+
+Run:
+
+```bash
+~/.local/bin/quest3-proximity-fix.sh
+```
+
+The script intentionally runs silently.
+
+Leave it running and remove the Quest from your face for at least 10 to 20 seconds.
+
+The headset should remain active.
+
+You can also unplug and reconnect the Quest USB cable.
+
+Once the Quest becomes available through ADB again, the watcher automatically resumes applying the override.
+
+Stop the manual test with:
+
+```text
+Ctrl+C
+```
+
+---
 
 ## Create the systemd user service
 
-Create the systemd user directory:
+Create the user-service directory:
 
 ```bash
 mkdir -p ~/.config/systemd/user
 ```
 
-Open the service file in Kate:
+Create the service:
 
 ```bash
-kate ~/.config/systemd/user/quest-wear-disable.service
-```
-
-Paste:
-
-```ini
+cat > ~/.config/systemd/user/quest-wear-disable.service <<'EOF'
 [Unit]
-Description=Automatically disable Quest 3 wear detection
+Description=Keep Quest 3 awake by overriding wear detection
+After=default.target
 
 [Service]
-Type=oneshot
-ExecStart=%h/.local/bin/quest-wear-disable-auto
+Type=simple
+ExecStart=%h/.local/bin/quest3-proximity-fix.sh
+Restart=always
+RestartSec=2
 
 [Install]
 WantedBy=default.target
+EOF
 ```
-
-Save the file and close Kate.
 
 Reload the user systemd configuration:
 
@@ -1001,281 +1153,388 @@ Reload the user systemd configuration:
 systemctl --user daemon-reload
 ```
 
-Enable the service so it runs automatically each time your Nobara user session starts:
+Enable the service permanently and start it now:
 
 ```bash
 systemctl --user enable --now quest-wear-disable.service
 ```
 
-## Make it automatically run again whenever the Quest reconnects or reboots
-
-The Quest-specific udev rule created earlier can also tell the systemd user manager to start the wear-detection service whenever a Meta/Oculus USB device appears.
-
-Do **not** restrict this trigger to one Quest USB product ID such as `5018`.
-
-The Meta/Oculus vendor ID is:
-
-```text
-2833
-```
-
-The udev rule should trigger from the vendor ID only. The script itself then verifies that the authorised ADB device is specifically:
-
-```text
-model:Quest_3
-```
-
-Open the existing Quest rule:
-
-```bash
-kate /etc/udev/rules.d/51-quest3-adb.rules
-```
-
-Replace its contents with:
-
-```udev
-ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2833", MODE="0660", TAG+="uaccess", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="quest-wear-disable.service"
-```
-
-Save the file and close Kate.
-
-Reload the udev rules:
-
-```bash
-sudo udevadm control --reload-rules
-```
-
-You do not need to manually trigger the rule now because the systemd service was already started with `--now`.
-
-The new udev rule will be used automatically the next time the Quest USB device reconnects.
-
-## Verify the automatic service
-
-Check that the service is enabled:
-
-```bash
-systemctl --user is-enabled quest-wear-disable.service
-```
-
-Expected:
-
-```text
-enabled
-```
-
-Check its most recent run:
-
-```bash
-systemctl --user status quest-wear-disable.service
-```
-
-Because this is a `Type=oneshot` service, it is normal for it to show as:
-
-```text
-inactive (dead)
-```
-
-after successfully running.
-
-That does **not** mean the service is disabled.
-
-It starts, runs `quest-wear-disable-auto`, sends the wear-detection override when the Quest becomes available through ADB, and then exits.
-
-## Check which ADB the script will use
-
-The script checks for ADB in this order:
-
-```text
-~/.local/share/quest3-adb/platform-tools/adb
-```
-
-then:
-
-```text
-~/Downloads/platform-tools/adb
-```
-
-and finally falls back to:
-
-```text
-/usr/bin/adb
-```
-
-You can check which of those currently exists with:
-
-```bash
-ls -l \
-~/.local/share/quest3-adb/platform-tools/adb \
-~/Downloads/platform-tools/adb \
-/usr/bin/adb 2>/dev/null
-```
-
-If Google's current Platform Tools are installed in either of the first two locations, the script will use them instead of Nobara's packaged `/usr/bin/adb`.
-
-## Test the script manually
-
-With the Quest connected, awake, and already authorised through ADB, run:
-
-```bash
-bash -x ~/.local/bin/quest-wear-disable-auto
-```
-
-You should see the script locate an authorised device reported by ADB as:
-
-```text
-model:Quest_3
-```
-
-The script should then send:
-
-```text
-com.oculus.vrpowermanager.prox_close
-```
-
-repeatedly during the short startup/reinitialisation window.
-
-After the script has applied the override, briefly remove the headset.
-
-The Quest should remain active rather than reacting normally to the physical proximity/wear sensor.
-
-## Test the systemd service manually
-
-Restart the existing service:
+Restart it once to make sure the current script is the process being used:
 
 ```bash
 systemctl --user restart quest-wear-disable.service
 ```
 
-Then inspect its latest status:
+---
+
+## Verify the automatic service
+
+Check:
 
 ```bash
-systemctl --user status quest-wear-disable.service
+systemctl --user status quest-wear-disable.service --no-pager
 ```
 
-Because it is a one-shot service, it may already show:
+You want:
+
+```text
+Active: active (running)
+```
+
+This service is deliberately **not** `Type=oneshot`.
+
+It should remain running in the background for the duration of your Nobara login session.
+
+If it says:
 
 ```text
 inactive (dead)
 ```
 
-after completing.
+then the automatic watcher is not running correctly.
 
-That is normal.
-
-Inspect its recent log with:
+Also confirm the Quest is visible through ADB:
 
 ```bash
-journalctl --user -u quest-wear-disable.service -n 50 --no-pager
+adb devices -l
 ```
+
+You want the Quest status to be:
+
+```text
+device
+```
+
+---
+
+## No udev service trigger is required
+
+An older version of this setup used a udev rule containing:
+
+```text
+SYSTEMD_USER_WANTS
+```
+
+to restart a one-shot service whenever a Meta/Oculus USB device appeared.
+
+That is no longer required.
+
+The current `quest-wear-disable.service` is a permanent background watcher.
+
+It stays running even when no Quest is connected and checks every five seconds for an authorised Quest 3.
+
+Therefore:
+
+- the service does not need to be restarted when the Quest reconnects;
+- the service does not need a USB product ID;
+- the service does not need a udev `SYSTEMD_USER_WANTS` trigger;
+- Quest firmware exposing a different USB product ID does not affect the watcher;
+- the script identifies the headset through ADB using `model:Quest_3`.
+
+If you already have the basic Meta/Oculus ADB permission rule created earlier in this guide, leave that permission rule in place.
+
+For example:
+
+```udev
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2833", MODE="0660", TAG+="uaccess"
+```
+
+Do **not** add a service-start trigger to it for this wear-detection automation.
+
+---
+
+## How the automatic system works
+
+When you log into Nobara:
+
+1. `quest-wear-disable.service` starts automatically.
+2. It launches `~/.local/bin/quest3-proximity-fix.sh`.
+3. The watcher uses `/usr/bin/adb`.
+4. Every five seconds it looks for an authorised ADB device reported as `model:Quest_3`.
+5. If the Quest is available, it sends:
+
+```text
+com.oculus.vrpowermanager.prox_close
+```
+
+6. The command is reapplied every five seconds while the Quest remains available.
+7. If ADB disappears, the watcher stays alive and simply waits.
+8. When ADB returns, the next watcher cycle automatically starts applying the override again.
+9. If Horizon OS resets the proximity state without disconnecting ADB, the next five-second cycle reapplies the forced-worn state.
+
+Nothing needs to be manually launched before WiVRn.
+
+---
 
 ## Test the fully automatic behaviour
 
-With the Quest already authorised through ADB:
-
-1. Reboot the Quest 3 while leaving the USB cable connected.
-2. Wait for the Quest to finish booting.
-3. Do **not** run any ADB or wear-detection commands manually.
-4. The Meta/Oculus USB reconnect event should automatically start `quest-wear-disable.service`.
-5. The script should wait for the authorised Quest 3 to appear through ADB.
-6. Once ADB reports `model:Quest_3`, the script should repeatedly send the forced-worn state during the startup/reinitialisation period.
-7. Wear detection should remain forced into the **worn** state automatically.
-
-You can inspect the service log with:
+With the service enabled and running:
 
 ```bash
-journalctl --user -u quest-wear-disable.service --since today
+systemctl --user status quest-wear-disable.service --no-pager
 ```
 
-## Why the udev rule does not use `ATTR{idProduct}`
-
-An earlier version of this guide used a rule similar to:
-
-```udev
-ATTR{idVendor}=="2833", ATTR{idProduct}=="5018"
-```
-
-That is too restrictive.
-
-A Quest can expose different USB product IDs depending on firmware, USB mode, or connection state. If the headset appears with a different product ID, a rule locked to `5018` will not start the service at all.
-
-The updated rule therefore matches only the Meta/Oculus vendor ID:
+confirm:
 
 ```text
-2833
+Active: active (running)
 ```
 
-The script then performs the more specific identification through ADB:
+Then test all of the following.
+
+### Test 1 — Remove the headset
+
+With the Quest connected and visible in:
+
+```bash
+adb devices -l
+```
+
+remove the headset from your face for at least 10 to 20 seconds.
+
+It should remain active.
+
+### Test 2 — Reconnect USB
+
+Disconnect the Quest USB cable.
+
+Wait a few seconds.
+
+Reconnect it.
+
+Do not manually restart the service.
+
+Once:
+
+```bash
+adb devices -l
+```
+
+shows the Quest as:
+
+```text
+device
+```
+
+the existing watcher should automatically resume applying the override.
+
+### Test 3 — Reboot the Quest
+
+Reboot the Quest while leaving the PC running.
+
+Do not manually restart the service.
+
+After the Quest has finished booting and ADB returns, the watcher should automatically resume applying the forced-worn state.
+
+---
+
+## Troubleshooting
+
+### WiVRn works but wear detection does not
+
+This can happen because WiVRn and ADB are separate.
+
+Run:
+
+```bash
+adb devices -l
+```
+
+If the Quest is missing, `offline`, or `unauthorized`, fix the ADB connection first.
+
+The Quest should appear as:
+
+```text
+device
+```
+
+and normally:
 
 ```text
 model:Quest_3
 ```
 
-This makes the automatic wear-detection override substantially more robust across Quest USB state changes.
+---
 
-## Restore normal wear detection manually if ever required
+### Direct ADB command works but the automatic service does not
 
-The automatic setup deliberately reapplies the forced-worn state whenever the Quest reconnects or the service is run again.
+Test:
 
-If you temporarily want normal Quest proximity-sensor behaviour, first stop the automatic service:
+```bash
+adb shell am broadcast -a com.oculus.vrpowermanager.prox_close
+```
+
+If you get:
+
+```text
+Broadcast completed: result=0
+```
+
+and the headset stays awake, the Quest-side command is working.
+
+Now check the service:
+
+```bash
+systemctl --user status quest-wear-disable.service --no-pager
+```
+
+You want:
+
+```text
+Active: active (running)
+```
+
+Check that the watcher contains the correct ADB path:
+
+```bash
+grep '^ADB=' ~/.local/bin/quest3-proximity-fix.sh
+```
+
+Expected:
+
+```text
+ADB="/usr/bin/adb"
+```
+
+If it points to an obsolete path such as:
+
+```text
+/home/YOUR_USERNAME/Android/platform-tools/adb
+```
+
+replace the watcher with the version in this section and restart the service:
+
+```bash
+systemctl --user restart quest-wear-disable.service
+```
+
+---
+
+### Check the service log
+
+Run:
+
+```bash
+journalctl --user -u quest-wear-disable.service -n 50 --no-pager
+```
+
+The watcher deliberately suppresses the repeated ADB broadcast output, so a quiet journal does **not** mean the command is failing.
+
+The important checks are:
+
+```bash
+systemctl --user status quest-wear-disable.service --no-pager
+```
+
+showing:
+
+```text
+Active: active (running)
+```
+
+and:
+
+```bash
+adb devices -l
+```
+
+showing the Quest as:
+
+```text
+device
+```
+
+---
+
+## Temporarily restore normal Quest wear detection
+
+First stop the automatic watcher:
 
 ```bash
 systemctl --user stop quest-wear-disable.service
 ```
 
-Then send:
+Then restore control to the physical proximity sensor:
 
 ```bash
 adb shell am broadcast -a com.oculus.vrpowermanager.automation_disable
 ```
 
-If your working ADB is Google's Platform Tools rather than `/usr/bin/adb`, use the appropriate full path instead.
+Normal Quest wear-detection behaviour should return.
 
-For example:
+The service is still enabled, so it will start again automatically the next time you log into Nobara unless you disable it.
+
+---
+
+## Re-enable the forced-worn behaviour
+
+Start the service again:
 
 ```bash
-~/.local/share/quest3-adb/platform-tools/adb shell am broadcast \
--a com.oculus.vrpowermanager.automation_disable
+systemctl --user start quest-wear-disable.service
 ```
 
-Be aware that the automatic service can force the Quest back into the **worn** state after the next PC login, Quest USB reconnect, Quest reboot, or manual service restart.
+If the Quest is already connected and authorised through ADB, the watcher should reapply the override within approximately five seconds.
+
+Check:
+
+```bash
+systemctl --user status quest-wear-disable.service --no-pager
+```
+
+You want:
+
+```text
+Active: active (running)
+```
+
+---
 
 ## Disable the automatic behaviour completely
 
-If you later decide you no longer want this automation, disable the user service:
+Disable and stop the service:
 
 ```bash
 systemctl --user disable --now quest-wear-disable.service
 ```
 
-Then remove the automatic systemd trigger from the Quest udev rule.
-
-Open:
+Restore normal Quest wear detection:
 
 ```bash
-kate /etc/udev/rules.d/51-quest3-adb.rules
+adb shell am broadcast -a com.oculus.vrpowermanager.automation_disable
 ```
 
-Change:
-
-```udev
-ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2833", MODE="0660", TAG+="uaccess", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="quest-wear-disable.service"
-```
-
-back to the basic ADB-access rule:
-
-```udev
-SUBSYSTEM=="usb", ATTR{idVendor}=="2833", MODE="0660", TAG+="uaccess"
-```
-
-Save the file and close Kate.
-
-Reload udev:
+If you also want to remove the automation files:
 
 ```bash
-sudo udevadm control --reload-rules
+rm -f ~/.local/bin/quest3-proximity-fix.sh
+rm -f ~/.config/systemd/user/quest-wear-disable.service
+systemctl --user daemon-reload
 ```
 
-The automatic wear-detection override is then removed.
+Do **not** remove the basic Quest ADB udev permission rule if other parts of this guide still use ADB with the Quest.
+
+---
+
+## Security and behaviour notes
+
+This wear-detection automation does **not** require:
+
+- opening firewall ports;
+- ADB over Wi-Fi;
+- Wireless Debugging;
+- Avahi;
+- mDNS.
+
+ADB communication for this setup is performed over the USB connection.
+
+Only authorise USB debugging on PCs you trust.
+
+The forced-worn state itself is temporary on the Quest.
+
+A Quest reboot restores its normal device state until the Nobara watcher sees the authorised Quest through ADB again and reapplies the override.
+
+Because the PC-side watcher runs continuously and reapplies the command every five seconds, normal use is effectively automatic.
 
 ---
 
