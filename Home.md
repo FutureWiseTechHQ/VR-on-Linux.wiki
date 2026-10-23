@@ -17,10 +17,6 @@ You can find me on Twitch and my music at the links below:
 
 ### Outdated Guides
 
-
-
-Nobara's version only applies for WiVRn not native SteamVR: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
-
 [VR on Linux Mint](VR-on-Linux-Mint-v1.2) - Outdated because of Steam and SteamVR updates.
 
 
