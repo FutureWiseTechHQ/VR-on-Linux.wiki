@@ -10,9 +10,11 @@ What I'm currently using and probably will stick to, now that I have two ways to
 
 [[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]]
 
+
 ### How to Disable Quest 3 Wear Detection on Linux
 
 [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
+
 
 ### Nobara 44
 
@@ -21,6 +23,7 @@ Note: I left Nobara as my gaming Linux distro due to the fact that it's a small 
 How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 
 [[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
+
 
 *FutureWise*
 
