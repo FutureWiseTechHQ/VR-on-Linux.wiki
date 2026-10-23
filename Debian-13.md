@@ -1,5 +1,3 @@
-Go back home: [[How To Disable Quest 3 Wear Detection on Linux Mint, Debian, and Windows]]
-
 ## Contents
 
 - [How it works](#how-it-works)
