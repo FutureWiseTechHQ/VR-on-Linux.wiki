@@ -4,6 +4,6 @@ How To Disable Quest 3 Wear Detection So It Never Changes State Until Powered Of
 
 [[How to Disable Quest 3 Wear Detection on Debian 13]]
 
-[[Linux Mint 22.3]]
+[[How to Disable Quest 3 Wear Detection on Linux Mint 22.3]]
 
 Untested, so use with caution, for [[Windows 11]]
