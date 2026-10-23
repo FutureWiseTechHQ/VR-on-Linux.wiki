@@ -1,8 +1,8 @@
 # Welcome to the VR on Linux wiki
 
-**LATEST**: [[Native SteamVR to Quest 3 (Nvidia GPU, Cabled and Wifi)]]
+[[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
 
-Also Current: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
+[[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
 *FutureWise*
 
