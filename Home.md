@@ -25,7 +25,7 @@ How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 [[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
 
 
-### Outdated Guides
+### Linux Mint 22.3
 
 [VR on Linux Mint](VR-on-Linux-Mint-v1.2) - Outdated because of Steam and SteamVR updates.
 
