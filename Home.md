@@ -2,6 +2,8 @@
 
 **LATEST**: [[Native SteamVR to Quest 3 (Nvidia GPU, Cabled and Wifi)]]
 
+Also Current: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
+
 *FutureWise*
 
 You can find me on Twitch and my music at the links below:
