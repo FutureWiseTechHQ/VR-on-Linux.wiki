@@ -4,6 +4,8 @@
 
 [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
+How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
+
 *FutureWise*
 
 You can find me on Twitch and my music at the links below:
@@ -13,13 +15,13 @@ You can find me on Twitch and my music at the links below:
 - [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
 - [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
 
-### Older, Outdated or Superceded Guides
+### Outdated Guides
 
-OLDER (much more complicated than native SteamVR): How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
+
 
 Nobara's version only applies for WiVRn not native SteamVR: [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
-OLDER, Partially Outdated: [VR on Linux Mint](VR-on-Linux-Mint-v1.2)
+[VR on Linux Mint](VR-on-Linux-Mint-v1.2) - Outdated because of Steam and SteamVR updates.
 
 
 ## License
