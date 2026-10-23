@@ -304,5 +304,6 @@ Then complete the connection in the headset and switch headset Wi-Fi off during 
 - [Official WiVRn project and documentation](https://github.com/WiVRn/WiVRn)
 - [WiVRn Flathub page](https://flathub.org/apps/io.github.wivrn.wivrn)
 - [How to Disable Quest 3 Wear Detection on Debian 13](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/How-to-Disable-Quest-3-Wear-Detection-on-Debian-13)
+- [Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Native-SteamVR-on-Debian-13-with-a-headset-SteamLink-app-%28Cabled-not-just-Wireless%29)
 
 The main cabled connection method above follows the official WiVRn README's manual wired procedure using `adb reverse` on TCP port 9757. It is separate from Steam Link's USB transport and from manual USB Ethernet/IP configuration.
