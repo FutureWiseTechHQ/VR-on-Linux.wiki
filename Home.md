@@ -20,7 +20,7 @@ What I'm currently using and probably will stick to, now that I have two ways to
 
 Note: I left Nobara as my gaming Linux distro due to the fact that it's a small hobbyist gaming distro and their updater app recently broke, causing me to search for a far more stable long-term good OS/distro.
 
-How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
+[[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 
 [[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
 
