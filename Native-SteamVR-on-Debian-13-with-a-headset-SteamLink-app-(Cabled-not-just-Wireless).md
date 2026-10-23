@@ -346,5 +346,4 @@ The exact cause of success is not isolated. Consider this a tested experimental 
 
 - [Native SteamVR to Quest 3 (NVIDIA GPU, Cabled and Wi-Fi)](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Native-SteamVR-to-Quest-3-%28Nvidia-GPU%2C-Cabled-and-Wifi%29)
 - [VR on Linux Mint v1.2](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/VR-on-Linux-Mint-v1.2)
-- [Linux Mint 22.3](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Linux-Mint-22.3)
 - [How to Disable Quest 3 Wear Detection on Debian 13](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/How-to-Disable-Quest-3-Wear-Detection-on-Debian-13)
