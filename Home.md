@@ -25,12 +25,6 @@ How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 [[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
 
 
-*FutureWise*
-
-- [My artist page on Youtube](https://www.youtube.com/@FutureWiseMusic)
-- [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
-- [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
-
 ### Outdated Guides
 
 [VR on Linux Mint](VR-on-Linux-Mint-v1.2) - Outdated because of Steam and SteamVR updates.
@@ -58,3 +52,9 @@ When sharing or adapting it, you must:
 
 ..and **Please**, do not charge money for this guide, even if adapted, for it is shared freely for anyone who wants to learn.
 
+
+*FutureWise*
+
+- [My artist page on Youtube](https://www.youtube.com/@FutureWiseMusic)
+- [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
+- [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
