@@ -27,9 +27,6 @@ How To Play [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 
 *FutureWise*
 
-You can find me on Twitch and my music at the links below:
-
-- [FutureWise on Twitch](https://www.twitch.tv/futurewise_)
 - [My artist page on Youtube](https://www.youtube.com/@FutureWiseMusic)
 - [FutureWise on Spotify](https://open.spotify.com/artist/3FLi3imFEXzPKbar4FvP1N)
 - [FutureWise on Apple Music](https://music.apple.com/us/artist/futurewise/6778175185)
