@@ -1,6 +1,6 @@
 How To Disable Quest 3 Wear Detection So It Never Changes State Until Powered Off
 
-[[Nobara 44]]
+[[How to Disable Quest 3 Wear Detection on Nobara 44]]
 
 [[How to Disable Quest 3 Wear Detection on Debian 13]]
 
