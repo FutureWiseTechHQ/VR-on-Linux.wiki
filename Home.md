@@ -8,7 +8,7 @@ What I'm currently using and probably will stick to, now that I have two ways to
 
 [[WiVRn VR on Debian 13 (Cabled not just Wireless)]]
 
-[[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]]
+Experimental (works for me) [[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]]
 
 
 ### How to Disable Quest 3 Wear Detection on Linux
