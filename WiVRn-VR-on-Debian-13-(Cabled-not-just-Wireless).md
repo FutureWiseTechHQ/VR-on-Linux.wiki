@@ -18,7 +18,7 @@
 - [8. Graphics, codec and latency notes](#8-graphics-codec-and-latency-notes)
 - [9. Troubleshooting](#9-troubleshooting)
 - [10. Quick reference: cabled connection](#10-quick-reference-cabled-connection)
-- [11. References and related author guides](#11-references-and-related-author-guides)
+- [11. How to get WayVR working with WiVRn](#11-how-to-get-wayvr-working-with-wivrn)
 
 ## Read this first
 
@@ -299,11 +299,8 @@ adb shell am start -a android.intent.action.VIEW -d "wivrn+tcp://localhost" org.
 
 Then complete the connection in the headset and switch headset Wi-Fi off during the wired test. If using an APK from a different channel, substitute the correct package ID from Section 5.3.
 
-## 11. References and related author guides
+## 11. How to get WayVR working with WiVRn
 
-- [Official WiVRn project and documentation](https://github.com/WiVRn/WiVRn)
-- [WiVRn Flathub page](https://flathub.org/apps/io.github.wivrn.wivrn)
-- [How to Disable Quest 3 Wear Detection on Debian 13](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/How-to-Disable-Quest-3-Wear-Detection-on-Debian-13)
-- [Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/Native-SteamVR-on-Debian-13-with-a-headset-SteamLink-app-%28Cabled-not-just-Wireless%29)
+See: [WayVR on Debian 13 KDE with WiVRn (Wireless or USB Cabled)](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/WayVR-on-Debian-13-KDE-with-WiVRn-%28Wireless-or-USB-Cabled%29)
 
 The main cabled connection method above follows the official WiVRn README's manual wired procedure using `adb reverse` on TCP port 9757. It is separate from Steam Link's USB transport and from manual USB Ethernet/IP configuration.
