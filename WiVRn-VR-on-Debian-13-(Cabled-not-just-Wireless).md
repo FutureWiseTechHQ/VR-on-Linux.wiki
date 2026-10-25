@@ -303,4 +303,6 @@ Then complete the connection in the headset and switch headset Wi-Fi off during 
 
 See: [WayVR on Debian 13 KDE with WiVRn (Wireless or USB Cabled)](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/WayVR-on-Debian-13-KDE-with-WiVRn-%28Wireless-or-USB-Cabled%29)
 
+---
+
 The main cabled connection method above follows the official WiVRn README's manual wired procedure using `adb reverse` on TCP port 9757. It is separate from Steam Link's USB transport and from manual USB Ethernet/IP configuration.
