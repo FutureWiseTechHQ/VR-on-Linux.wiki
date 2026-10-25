@@ -8,6 +8,8 @@ What I'm currently using and probably will stick to, now that I have two ways to
 
 [[WiVRn VR on Debian 13 (Cabled not just Wireless)]]
 
+[[WayVR on Debian 13 KDE with WiVRn (Wireless or USB-Cabled)]]
+
 [[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]] - Cabled is currently BROKEN!! LOOKING INTO IT... BUT, Wi-Fi still works just fine.
 
 
