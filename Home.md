@@ -10,7 +10,7 @@ What I'm currently using and probably will stick to, now that I have two ways to
 
 [[WayVR on Debian 13 KDE with WiVRn (Wireless or USB-Cabled)]]
 
-[[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]] - Cabled is currently BROKEN!! LOOKING INTO IT... BUT, Wi-Fi still works just fine.
+[[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]] - Wi-Fi works just fine but cabled is currently a dead-end, so use WiVRn if you want to play cabled VR on Debian 13, currently.
 
 
 ### How to Disable Quest 3 Wear Detection on Linux
