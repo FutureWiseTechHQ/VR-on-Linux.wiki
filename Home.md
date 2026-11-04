@@ -2,17 +2,6 @@
 
 ## Latest Guides
 
-### Debian 13
-
-What I'm currently using and probably will stick to, now that I have two ways to play VR on it and it's very stable as an OS / distro:
-
-[[WiVRn VR on Debian 13 (Cabled not just Wireless)]]
-
-[[WayVR on Debian 13 KDE with WiVRn (Wireless or USB-Cabled)]]
-
-[[Native SteamVR on Debian 13 with a headset SteamLink app (Cabled not just Wireless)]] - Wi-Fi works just fine but cabled is currently a dead-end, so use WiVRn if you want to play cabled VR on Debian 13, currently.
-
-
 ### How to Disable Quest 3 Wear Detection on Linux
 
 [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
