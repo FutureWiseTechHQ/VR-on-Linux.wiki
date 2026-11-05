@@ -6,7 +6,7 @@
 **By FutureOnVR — consolidated and updated 5 November 2026**  
 **Based on the original [VR on Linux Mint v1.2 wiki](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/VR-on-Linux-Mint-v1.2), first published/updated 30 April 2026.**
 
-> This is the **ALVR / SteamVR** route. Other VR runtimes are deliberately excluded from this edition. The older UEVR game tutorials and WayVR/streaming material are retained, but earlier aggressive bitrate and supersampling recommendations are clearly marked as historical rather than the proven November starting point.
+> This is the **ALVR / SteamVR** route as WiVRn requires Wayland, not X11. The older UEVR game tutorials and WayVR/streaming material are retained, but earlier aggressive bitrate and supersampling recommendations are clearly marked as historical rather than the proven November starting point.
 
 ---
 
