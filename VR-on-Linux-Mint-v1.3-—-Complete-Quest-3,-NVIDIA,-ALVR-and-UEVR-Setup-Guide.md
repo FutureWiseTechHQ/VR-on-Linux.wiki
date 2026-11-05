@@ -69,7 +69,7 @@
 
 ## 1. Acknowledgements and scope
 
-This guide was created for playing PCVR on a Quest 3 from Linux Mint with a dedicated NVIDIA GPU, without needing Windows for the actual session. Credit goes to the ALVR and SteamVR teams, the UEVR/REFramework and WayVR developers, Dortamur's Satisfactory mod work, the Linux VR community, and the testers and players who supplied fixes, examples and feedback. Thanks also to those who helped track the November 2026 streaming and compositor problems.
+This guide was created for playing PCVR on a Quest 3 from Linux Mint with a dedicated NVIDIA GPU, without needing Windows for the actual session. Credit goes to the ALVR and SteamVR teams, the UEVR/REFramework and WayVR developers, Dortamur's Satisfactory mod work, the Linux VR community, including DipiVR who was the first person to open my eyes to the reality of being able to play (and stream!) VR on Linux!
 
 **Tested environment on 5 November 2026:** Linux Mint 22.3 Cinnamon/X11; Ryzen 7 9800X3D; Gigabyte X870E AORUS ELITE WIFI7 ICE; NVIDIA RTX 5080; proprietary NVIDIA 595.99.02; Steam installed natively with its Debian/Ubuntu path at `~/.steam/debian-installation`; SteamVR public build reporting 2.18.4; ALVR **nightly** streamer and matching Quest APK; Quest 3 via a USB-C cable; integrated AMD graphics disabled in BIOS during final tests. The final stream reported smooth movement at a 72 Hz starting point. 
 
