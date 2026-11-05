@@ -6,8 +6,6 @@
 **By FutureOnVR — consolidated and updated 5 November 2026**  
 **Based on the original [VR on Linux Mint v1.2 wiki](https://github.com/FutureWiseTechHQ/VR-on-Linux/wiki/VR-on-Linux-Mint-v1.2), first published/updated 30 April 2026.**
 
-> **November 2026 update:** This version consolidates the formerly separate Mint guide chapters into a single copy-and-pasteable GitHub Wiki page and adds the full November 5 troubleshooting and recovery procedure. The confirmed breakthrough was **a completely clean installation of current/public SteamVR 2.18.4, restoration of `cap_sys_nice=eip` on `vrcompositor-launcher`, and a matching ALVR nightly client and streamer over Quest 3 USB-C**. The final user test reported: **"it's finally smooth"**. This shows the combination worked; we cannot prove from that single test which individual change eliminated the stutter. The controllers and performance of every game were not separately re-verified after the final recovery.
->
 > This is the **ALVR / SteamVR** route. Other VR runtimes are deliberately excluded from this edition. The older UEVR game tutorials and WayVR/streaming material are retained, but earlier aggressive bitrate and supersampling recommendations are clearly marked as historical rather than the proven November starting point.
 
 ---
