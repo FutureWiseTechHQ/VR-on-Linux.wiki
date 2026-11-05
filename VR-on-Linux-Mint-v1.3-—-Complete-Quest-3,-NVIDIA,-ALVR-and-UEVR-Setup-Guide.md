@@ -146,23 +146,10 @@ sudo dpkg --add-architecture i386
 sudo apt update
 ```
 
-5. Install Steam and the 32-bit NVIDIA userspace packages matching your system. First inspect what is available:
+5. Install Steam using Mint's native package manager:
 
 ```bash
-apt-cache search '^libnvidia-gl-[0-9]+$'
-apt-cache policy libnvidia-gl-595:i386
-```
-
-If your Mint repositories actually offer the version matching the running driver, you can install it, for example:
-
-```bash
-sudo apt install libnvidia-gl-595:i386
-```
-
-If that package does not exist on your exact distribution/driver packaging, do **not** force another version; use Driver Manager/repository packages that match `nvidia-smi`. Also ensure Vulkan works and the NVIDIA ICD exists:
-
-```bash
-ls -l /usr/share/vulkan/icd.d/nvidia_icd.json
+sudo apt install steam-installer steam-devices
 ```
 
 6. When both the Ryzen integrated graphics and RTX 5080 are enabled, ALVR can list `NVIDIA` **and** `radv` and can report AMD VA-API support. This does not by itself prove AMD is rendering or encoding the VR stream. The tested user opted to disable integrated graphics in BIOS, which simplified the detection message. That is **optional**. Ensure both monitors are connected to the dedicated GPU first; use BIOS **Advanced Mode → Settings / IO Ports → Integrated Graphics → Disabled** if the option exists on your revision; save with F10. BIOS wording varies. If you keep the iGPU active, use explicit NVIDIA GPU selection only where needed (section 13).
