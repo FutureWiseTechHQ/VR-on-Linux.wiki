@@ -4,7 +4,7 @@
 
 ### Linux Mint - The Recommended Solution
 
-[[How to Get Reliable native Cabled SteamVR with Nvidia GPU and Quest 3 on Linux Mint 22.3]]
+[[VR on Linux Mint v1.3 — Complete Quest 3, NVIDIA, ALVR and UEVR Setup Guide]]
 
 ---
 
