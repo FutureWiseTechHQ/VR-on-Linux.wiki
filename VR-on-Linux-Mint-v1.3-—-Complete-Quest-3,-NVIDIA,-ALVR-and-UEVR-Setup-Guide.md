@@ -1,4 +1,4 @@
-# VR on Linux Mint v1.3 — Complete Quest 3, NVIDIA, ALVR and UEVR Guide
+# VR on Linux Mint v1.3 — Complete Quest 3, NVIDIA, ALVR and UEVR Setup Guide
 
 ### SteamVR-native games, wired and wireless ALVR, WayVR overlays, Satisfactory with Dortamur's enhancements, GTA San Andreas Definitive Edition with UEVR, and Resident Evil 2 with REFramework
 
