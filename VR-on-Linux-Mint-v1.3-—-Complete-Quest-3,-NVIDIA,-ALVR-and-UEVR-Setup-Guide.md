@@ -126,7 +126,7 @@ sudo reboot
 ## 5. Install and verify NVIDIA drivers, Vulkan and 32-bit support
 
 1. Open **Menu → Administration → Driver Manager**.
-2. Select the supported proprietary NVIDIA option, apply changes and reboot. On the tested setup the driver was **595.99.02**. The old Mint guide used examples from branch 580, but do **not** install `libnvidia-gl-580` if your installed NVIDIA branch is 595.
+2. Select the supported "nvidia-driver-595-open (recommended)" option, apply changes and reboot. On the tested setup the driver was **595.99.02**. The old Mint guide used examples from branch 580, but do **not** install `libnvidia-gl-580` if your installed NVIDIA branch is 595.
 3. Verify:
 
 ```bash
