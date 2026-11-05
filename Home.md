@@ -2,10 +2,17 @@
 
 ## Latest Guides
 
+### Linux Mint - The Recommended Solution
+
+[[How to Get Reliable native Cabled SteamVR with Nvidia GPU and Quest 3 on Linux Mint 22.3]]
+
+---
+
 ### How to Disable Quest 3 Wear Detection on Linux
 
 [[How To Disable Quest 3 Wear Detection on (Linux) Nobara 44, Debian 13, Mint 13, and Windows]]
 
+---
 
 ### Nobara 44
 
