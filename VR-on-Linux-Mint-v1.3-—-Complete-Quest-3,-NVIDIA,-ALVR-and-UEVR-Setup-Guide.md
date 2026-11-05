@@ -102,12 +102,16 @@ This guide was created for playing PCVR on a Quest 3 from Linux Mint with a dedi
 Open Terminal. Check firewall defaults before enabling them:
 
 ```bash
-sudo ufw status verbose
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
 sudo ufw enable
 sudo ufw status verbose
 ```
+
+It should say:
+- Status: active
+- Logging: on (low)
+- Default: deny (incoming), allow (outgoing), disabled (routed)
+- New profiles: skip
+
 
 > Caution: If remotely administering a PC over SSH, allow SSH *before* enabling a deny-incoming firewall. ALVR's wizard can create its required rules later. Do not turn off the firewall as a general VR workaround.
 
