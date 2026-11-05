@@ -18,7 +18,7 @@
 2. [Prepare a Linux Mint installation USB](#2-prepare-a-linux-mint-installation-usb)
 3. [Install Linux Mint and configure storage](#3-install-linux-mint-and-configure-storage)
 4. [Update Mint and configure the firewall](#4-update-mint-and-configure-the-firewall)
-5. [Install and verify NVIDIA drivers, Vulkan and 32-bit support](#5-install-and-verify-nvidia-drivers-vulkan-and-32-bit-support)
+5. [Install the Nvidia Driver and Steam](#5-install-the-nvidia-driver-and-steam)
 6. [Optional Mint hardening and terminal shortcuts](#6-optional-mint-hardening-and-terminal-shortcuts)
 7. [Install native Steam and a clean public SteamVR](#7-install-native-steam-and-a-clean-public-steamvr)
 
@@ -123,7 +123,7 @@ sudo apt full-upgrade -y
 sudo reboot
 ```
 
-## 5. Install and verify NVIDIA drivers, Vulkan and 32-bit support
+## 5. Install the Nvidia Driver and Steam
 
 1. Open **Menu → Administration → Driver Manager**.
 2. Select the supported "nvidia-driver-595-open (recommended)" option, apply changes and reboot. On the tested setup the driver was **595.99.02**. The old Mint guide used examples from branch 580, but do **not** install `libnvidia-gl-580` if your installed NVIDIA branch is 595.
