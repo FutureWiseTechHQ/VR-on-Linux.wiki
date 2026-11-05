@@ -402,28 +402,132 @@ The original guide retained a wireless workflow, though the November **successfu
 7. Connect from Quest; wait until the client leaves "Searching for streamer" and SteamVR appears in-headset. Click **Launch SteamVR** manually if auto-launch is disabled.
 8. Do not assume a Wi-Fi discovery entry implies the **active video connection** is wireless. USB clients and mDNS discovery can coexist; inspect ALVR's active session and USB state.
 
+
 ## 15. Connect ALVR over wired USB-C
 
-This is the route that ultimately worked in November 2026.
+This is the wired USB-C connection procedure that ultimately worked on Linux Mint 22.3 with the Quest 3 and ALVR nightly in November 2026.
 
-1. Have native Steam installed and launch it normally.
-2. Start the **matching nightly ALVR streamer** Dashboard on Mint.
-3. Ensure ALVR **Devices → Wired Connection = ON** and its **Connection → Wired Client Type = GitHub** when using the GitHub-sideloaded APK.
-4. Plug the Quest 3 into the PC using a working USB-C data cable/port.
-5. Put on the headset; accept the USB connection notification and, if requested, authorise USB debugging. **This notification mattered:** the device previously failed ADB with `insufficient permissions`, but unplugging/replugging and tapping the headset notification immediately fixed it.
-6. Run:
+### CRITICAL — Authorise the Quest 3 USB Connection Every Time
 
-```bash
-adb devices
+**DO NOT SKIP THE USB NOTIFICATION PROCEDURE. IT WAS VITAL TO GETTING MY WIRED ALVR CONNECTION WORKING RELIABLY.**
+
+Every time you connect or reconnect your Quest 3 using USB-C, check the headset's notifications and authorise the USB connection before attempting to stream.
+
+### Complete Step-by-Step Connection Procedure
+
+1. **Launch Steam on Linux Mint.** Use the native Steam installation and launch it normally, never with `sudo`.
+
+2. **Launch the ALVR nightly Dashboard** on Linux Mint. Make sure the streamer version matches the ALVR nightly APK installed on your Quest 3.
+
+3. **Check ALVR's wired connection settings:**
+   - Open **Devices** and ensure **Wired Connection** is enabled.
+   - Open **Settings → Connection** and set **Wired Client Type** to **GitHub**, assuming you installed the Quest APK downloaded from GitHub.
+   - Ensure your Quest 3 is listed as a trusted device, or trust it when prompted.
+
+4. **Connect the Quest 3 to your PC** using a working USB-C data cable and USB port.
+
+5. **Immediately put on the Quest 3 headset and open its Notifications panel.**
+
+6. **Find the USB connection notification** indicating that the headset has been connected to a computer.
+
+7. **Click the USB notification and allow your computer to access the Quest 3's files.** This is an essential step in the connection procedure that successfully worked for me.
+
+8. **Return to the Linux Mint desktop and check the file manager.** A file manager window should open showing the Quest 3's internal storage. If no window opens automatically, open your file manager manually and check whether the Quest 3 is available under connected devices. Confirm that you can browse its storage.
+
+9. **If the Quest 3 asks you to allow USB debugging, accept the request.** You can select **Always allow from this computer** if you trust your PC.
+
+10. **Verify ADB connectivity** by opening a Linux Mint terminal and running:
+
+    ```bash
+    adb devices
+    ```
+
+    The expected output resembles:
+
+    ```text
+    List of devices attached
+    YOUR_QUEST_SERIAL_NUMBER    device
+    ```
+
+    The important part is the word `device`. If the status is `unauthorized`, accept the USB debugging prompt inside the headset.
+
+11. **Launch the ALVR nightly client inside the Quest 3.**
+
+12. **Check the ALVR Dashboard on your PC.** If the Quest 3 appears as an untrusted device, trust it. Verify that the wired connection is enabled and the headset is detected.
+
+13. **Launch SteamVR** using the ALVR Dashboard's **Launch SteamVR** button, or connect through the headset's ALVR client as appropriate.
+
+14. **Wait for the Quest 3 to establish its streaming connection.** The ALVR client should leave the **Searching for streamer** screen and display SteamVR inside the headset.
+
+15. **Confirm the connection is genuinely working:**
+    - SteamVR is visible inside the Quest 3.
+    - Head movements are reflected smoothly in VR.
+    - Both Quest 3 controllers are detected and respond correctly.
+    - ALVR's streaming statistics indicate that video is being delivered.
+
+    **IMPORTANT:** ALVR reporting `Server connected`, or SteamVR displaying a green headset outline on the desktop, does not necessarily mean the Quest 3 is receiving video.
+
+### If the Wired Connection Fails
+
+During my November 2026 testing, ADB displayed the following error:
+
+```text
+adb: error: insufficient permissions for device: missing udev rules?
+user is in the plugdev group
 ```
 
-Verify `device`. If no device is listed, revisit the Quest USB notification and cable rather than tweaking SteamVR settings.
-7. Open the ALVR nightly Quest app. It should leave "Searching for streamer" once the wired session actually establishes.
-8. In ALVR Dashboard, Trust the detected Quest if required, then click **Launch SteamVR** or connect from the client.
-9. Confirm SteamVR is visible **in the headset**, and check controllers. A SteamVR desktop green headset outline and ALVR `Server connected` alone are not enough.
-10. Do not confuse `client.wired` with numbered `*.client.local.` wireless-discovery names. The wireless entry may appear intermittently and is not, by itself, evidence the picture is using Wi-Fi.
-11. We **attempted** `adb reverse tcp:9943 tcp:9943`, but ADB denied access at that moment. After physically reconnecting USB and accepting the notification, ALVR connected without any confirmed manual ADB reverse forwarding. **Do not list that reverse command as a required ALVR installation step.**
-12. If the connection fails, close the Quest ALVR client, detach/re-attach USB, accept its notification, verify `adb devices`, reopen client, and restart the ALVR stream. Change only one variable per test.
+Despite the error mentioning missing udev rules, **I did not need to install additional udev packages to resolve this particular failure.**
+
+The solution was:
+
+1. Close the ALVR client inside the Quest 3.
+2. Unplug the USB-C cable from the Quest 3.
+3. Reconnect the USB-C cable.
+4. **Put on the Quest 3 and open its Notifications panel.**
+5. **Click the USB connection notification and authorise file access again.**
+6. Return to Linux Mint and confirm the Quest 3's storage is accessible through the file manager.
+7. Accept any USB debugging request inside the Quest.
+8. Run:
+
+   ```bash
+   adb devices
+   ```
+
+9. Confirm that the Quest 3 appears with the status `device`.
+10. Reopen the ALVR client inside the headset and reconnect the streaming session.
+
+**This procedure restored USB access and allowed ALVR to establish its wired streaming connection successfully.**
+
+If the problem persists after following these steps, check the USB cable, port, ADB authorisation and ALVR logs before changing SteamVR or NVIDIA settings.
+
+### Important Technical Notes
+
+**USB notification and file access:** During my testing, accepting the Quest 3's USB notification was essential to restoring the working connection. Repeat this check every time the USB-C cable is connected or reconnected, whenever the headset presents the notification.
+
+**File manager access versus ADB:** Being able to browse Quest 3 storage in Linux Mint confirms USB file-transfer access. Running `adb devices` and receiving `device` separately confirms ADB authorisation. Neither check alone guarantees that ALVR is streaming video, but both are useful connection diagnostics.
+
+**Wired versus wireless discovery:** ALVR may occasionally display a numbered wireless device such as `3926.client.local.` even when your Quest 3 is physically connected over USB-C. This does not automatically mean the video stream has switched to Wi-Fi. ALVR's wired connection may appear as `client.wired`.
+
+**Manual ADB reverse forwarding:** During troubleshooting, I attempted:
+
+```bash
+adb reverse tcp:9943 tcp:9943
+```
+
+However, ADB reported insufficient permissions at that moment. After reconnecting USB-C and accepting the Quest's notification, ALVR connected successfully without any confirmed need for manual port forwarding.
+
+**Therefore, the `adb reverse` command is NOT a required step in this tested wired ALVR setup.**
+
+**SteamVR and ALVR troubleshooting:** If the Quest 3 connects but SteamVR is severely stuttering, first consult Section 18 to check the SteamVR compositor's `cap_sys_nice=eip` scheduling capability before changing bitrates, codecs, drivers or SteamVR installations.
+
+### Daily Connection Reminder
+
+**EVERY TIME YOU CONNECT THE QUEST 3:**
+
+**USB-C cable → Quest 3 Notifications → Click USB notification → Allow file access → Confirm Quest 3 appears in Linux Mint's file manager → Accept USB debugging if prompted → Verify ADB → Open ALVR → Connect to SteamVR.**
+
+This is the procedure that worked for me on Linux Mint 22.3.
+
 
 ## 16. The known-smooth November 2026 settings
 
@@ -450,6 +554,10 @@ In an earlier 100 Mbps experiment, **HEVC** produced about **55 ms total latency
 The old v1.2 **1,000 Mbps** recommendation and **250%/300%** SteamVR resolution recommendations were historical experiments, **not** demonstrated stable in the November 2026 recovery. Test increases carefully, one parameter at a time, and watch headset motion smoothness as well as codec latency/FPS.
 
 ## 17. Reference: daily wired and wireless startup
+
+
+**CRITICAL USB-C REMINDER:** Every time you connect or reconnect the Quest 3, put on the headset, check Notifications, and click the USB connection notification to allow file access. Confirm that Linux Mint can access the Quest 3's storage through its file manager. Accept any USB debugging prompt and verify `adb devices` reports `device` before troubleshooting ALVR. This procedure was essential to restoring our working wired connection.
+
 
 **Wired — recommended proven path**
 
