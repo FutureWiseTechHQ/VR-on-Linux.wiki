@@ -6,6 +6,8 @@
 
 [[VR on Linux Mint v1.3 — Complete Quest 3, NVIDIA, ALVR and UEVR Setup Guide]]
 
+> Written/updated Thursday 5th November 2026.
+
 ---
 
 ### How to Disable Quest 3 Wear Detection on Linux
