@@ -9,16 +9,11 @@
 
 ### Nobara 44
 
-Note: I left Nobara as my gaming Linux distro due to the fact that it's a small hobbyist gaming distro and their updater app recently broke, causing me to search for a far more stable long-term good OS/distro.
+Note: Nobara is less stable due to it having more frequent updates and sometimes things breaking, than Linux Mint, which after months wandering from distro to distro (Fedora, Nobara, Debian, Kubuntu), simply needed a little more effort on my part, which I learned from trying those distros, for VR to work well again on Linux Mint!!!! Guide above incoming. -- Future, Thu 5th Nov 2026.
 
 [[VR on Nobara 44 (Quest 3, NVidia GPU) using WiVRn (Not SteamVR)]]
 
 [[Native SteamVR on Nobara 44 Linux (Quest 3, Cabled not just Wireless)]]
-
-
-### Linux Mint 22.3
-
-[VR on Linux Mint](VR-on-Linux-Mint-v1.2) - Outdated because of Steam and SteamVR updates.
 
 
 ## License
