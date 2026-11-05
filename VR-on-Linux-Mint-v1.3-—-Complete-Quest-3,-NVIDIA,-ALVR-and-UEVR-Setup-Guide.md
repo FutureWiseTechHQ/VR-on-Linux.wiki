@@ -152,7 +152,7 @@ sudo apt update
 sudo apt install steam-installer steam-devices
 ```
 
-6. When both the Ryzen integrated graphics and RTX 5080 are enabled, ALVR can list `NVIDIA` **and** `radv` and can report AMD VA-API support. This does not by itself prove AMD is rendering or encoding the VR stream. The I opted to disable integrated graphics in BIOS, which simplified the detection message. That is **optional**. Ensure both monitors are connected to the dedicated GPU first; use BIOS **Advanced Mode → Settings / IO Ports → Integrated Graphics → Disabled** if the option exists on your revision; save with F10. BIOS wording varies. If you keep the iGPU active, use explicit NVIDIA GPU selection only where needed (section 13).
+6. When both the Ryzen integrated graphics and RTX 5080 are enabled, ALVR can list `NVIDIA` **and** `radv` and can report AMD VA-API support. This does not by itself prove AMD is rendering or encoding the VR stream. I opted to disable integrated graphics in BIOS, which simplified the detection message. That is **optional**. Ensure both monitors are connected to the dedicated GPU first; use BIOS **Advanced Mode → Settings / IO Ports → Integrated Graphics → Disabled** if the option exists on your revision; save with F10. BIOS wording varies. If you keep the iGPU active, use explicit NVIDIA GPU selection only where needed (section 13).
 
 **Expected on the tested GPU:** ALVR identified the NVIDIA RTX 5080 and supported H.264/HEVC profiles. A VA-API message `nvidia_drv_video.so ... va_openDriver() returns -1` is *not* proof NVENC is broken: NVIDIA NVENC does not need this VA-API driver. An integrated AMD VA-API encoder being detected is similarly not proof that ALVR's actual stream uses AMD.
 
