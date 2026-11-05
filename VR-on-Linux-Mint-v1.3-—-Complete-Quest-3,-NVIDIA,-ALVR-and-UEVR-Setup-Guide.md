@@ -18,7 +18,7 @@
 2. [Prepare a Linux Mint installation USB](#2-prepare-a-linux-mint-installation-usb)
 3. [Install Linux Mint and configure storage](#3-install-linux-mint-and-configure-storage)
 4. [Update Mint and configure the firewall](#4-update-mint-and-configure-the-firewall)
-5. [Install the Nvidia Driver and Steam](#5-install-the-nvidia-driver-and-steam)
+5. [Install the Nvidia Driver and Enable 32-bit Architecture](#5-install-the-nvidia-driver-and-enable-32-bit-architecture)
 6. [Optional Mint hardening and terminal shortcuts](#6-optional-mint-hardening-and-terminal-shortcuts)
 7. [Install native Steam and a clean public SteamVR](#7-install-native-steam-and-a-clean-public-steamvr)
 
@@ -123,7 +123,7 @@ sudo apt full-upgrade -y
 sudo reboot
 ```
 
-## 5. Install the Nvidia Driver and Steam
+## 5. Install the Nvidia Driver and Enable 32-bit Architecture
 
 1. Open **Menu → Administration → Driver Manager**.
 2. Select the supported "nvidia-driver-595-open (recommended)" option, apply changes and reboot. On the tested setup the driver was **595.99.02**. The old Mint guide used examples from branch 580, but do **not** install `libnvidia-gl-580` if your installed NVIDIA branch is 595.
@@ -146,13 +146,7 @@ sudo dpkg --add-architecture i386
 sudo apt update
 ```
 
-5. Install Steam using Mint's native package manager:
-
-```bash
-sudo apt install steam-installer steam-devices
-```
-
-6. When both the Ryzen integrated graphics and RTX 5080 are enabled, ALVR can list `NVIDIA` **and** `radv` and can report AMD VA-API support. This does not by itself prove AMD is rendering or encoding the VR stream. I opted to disable integrated graphics in BIOS, which simplified the detection message. Ensure both monitors are connected to the dedicated GPU first; use BIOS **Advanced Mode → Settings / IO Ports → Integrated Graphics → Disabled** if the option exists on your revision; save with F10. BIOS wording varies. If you keep the iGPU active, use explicit NVIDIA GPU selection only where needed (section 13).
+5. When both the Ryzen integrated graphics and RTX 5080 are enabled, ALVR can list `NVIDIA` **and** `radv` and can report AMD VA-API support. This does not by itself prove AMD is rendering or encoding the VR stream. I opted to disable integrated graphics in BIOS, which simplified the detection message. Ensure both monitors are connected to the dedicated GPU first; use BIOS **Advanced Mode → Settings / IO Ports → Integrated Graphics → Disabled** if the option exists on your revision; save with F10. BIOS wording varies. If you keep the iGPU active, use explicit NVIDIA GPU selection only where needed (section 13).
 
 **Expected on the tested GPU:** ALVR identified the NVIDIA RTX 5080 and supported H.264/HEVC profiles. A VA-API message `nvidia_drv_video.so ... va_openDriver() returns -1` is *not* proof NVENC is broken: NVIDIA NVENC does not need this VA-API driver. An integrated AMD VA-API encoder being detected is similarly not proof that ALVR's actual stream uses AMD.
 
